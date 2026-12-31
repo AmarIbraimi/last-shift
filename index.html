@@ -411,7 +411,7 @@ transformedNormal = normalMatrix * transformedNormal;
 	totalEmissiveRadiance *= emissiveColor.rgb;
 #endif`,$5=`#ifdef USE_EMISSIVEMAP
 	uniform sampler2D emissiveMap;
-#endif`,e4="gl_FragColor = linearToOutputTexel( gl_FragColor );",t4=`vec4 LinearTransferOETF( in vec4 value ) {
+#endif`,ex="gl_FragColor = linearToOutputTexel( gl_FragColor );",tx=`vec4 LinearTransferOETF( in vec4 value ) {
 	return value;
 }
 vec4 sRGBTransferEOTF( in vec4 value ) {
@@ -419,7 +419,7 @@ vec4 sRGBTransferEOTF( in vec4 value ) {
 }
 vec4 sRGBTransferOETF( in vec4 value ) {
 	return vec4( mix( pow( value.rgb, vec3( 0.41666 ) ) * 1.055 - vec3( 0.055 ), value.rgb * 12.92, vec3( lessThanEqual( value.rgb, vec3( 0.0031308 ) ) ) ), value.a );
-}`,n4=`#ifdef USE_ENVMAP
+}`,nx=`#ifdef USE_ENVMAP
 	#ifdef ENV_WORLDPOS
 		vec3 cameraToFrag;
 		if ( isOrthographic ) {
@@ -446,7 +446,7 @@ vec4 sRGBTransferOETF( in vec4 value ) {
 			outgoingLight += envColor.xyz * specularStrength * reflectivity;
 		#endif
 	#endif
-#endif`,a4=`#ifdef USE_ENVMAP
+#endif`,ax=`#ifdef USE_ENVMAP
 	uniform float envMapIntensity;
 	uniform mat3 envMapRotation;
 	uniform samplerCube envMap;
@@ -456,7 +456,7 @@ vec4 sRGBTransferOETF( in vec4 value ) {
 			return ENVMAP_MAX_LOD * r * ( 2.0 - r );
 		}
 	#endif
-#endif`,i4=`#ifdef USE_ENVMAP
+#endif`,ix=`#ifdef USE_ENVMAP
 	uniform float reflectivity;
 	#if defined( USE_BUMPMAP ) || defined( USE_NORMALMAP ) || defined( PHONG ) || defined( LAMBERT )
 		#define ENV_WORLDPOS
@@ -467,7 +467,7 @@ vec4 sRGBTransferOETF( in vec4 value ) {
 	#else
 		varying vec3 vReflect;
 	#endif
-#endif`,s4=`#ifdef USE_ENVMAP
+#endif`,sx=`#ifdef USE_ENVMAP
 	#if defined( USE_BUMPMAP ) || defined( USE_NORMALMAP ) || defined( PHONG ) || defined( LAMBERT )
 		#define ENV_WORLDPOS
 	#endif
@@ -478,7 +478,7 @@ vec4 sRGBTransferOETF( in vec4 value ) {
 		varying vec3 vReflect;
 		uniform float refractionRatio;
 	#endif
-#endif`,r4=`#ifdef USE_ENVMAP
+#endif`,rx=`#ifdef USE_ENVMAP
 	#ifdef ENV_WORLDPOS
 		vWorldPosition = worldPosition.xyz;
 	#else
@@ -495,18 +495,18 @@ vec4 sRGBTransferOETF( in vec4 value ) {
 			vReflect = refract( cameraToVertex, worldNormal, refractionRatio );
 		#endif
 	#endif
-#endif`,o4=`#ifdef USE_FOG
+#endif`,ox=`#ifdef USE_FOG
 	vFogDepth = - mvPosition.z;
-#endif`,l4=`#ifdef USE_FOG
+#endif`,lx=`#ifdef USE_FOG
 	varying float vFogDepth;
-#endif`,h4=`#ifdef USE_FOG
+#endif`,hx=`#ifdef USE_FOG
 	#ifdef FOG_EXP2
 		float fogFactor = 1.0 - exp( - fogDensity * fogDensity * vFogDepth * vFogDepth );
 	#else
 		float fogFactor = smoothstep( fogNear, fogFar, vFogDepth );
 	#endif
 	gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor );
-#endif`,c4=`#ifdef USE_FOG
+#endif`,cx=`#ifdef USE_FOG
 	uniform vec3 fogColor;
 	varying float vFogDepth;
 	#ifdef FOG_EXP2
@@ -515,7 +515,7 @@ vec4 sRGBTransferOETF( in vec4 value ) {
 		uniform float fogNear;
 		uniform float fogFar;
 	#endif
-#endif`,d4=`#ifdef USE_GRADIENTMAP
+#endif`,dx=`#ifdef USE_GRADIENTMAP
 	uniform sampler2D gradientMap;
 #endif
 vec3 getGradientIrradiance( vec3 normal, vec3 lightDirection ) {
@@ -527,12 +527,12 @@ vec3 getGradientIrradiance( vec3 normal, vec3 lightDirection ) {
 		vec2 fw = fwidth( coord ) * 0.5;
 		return mix( vec3( 0.7 ), vec3( 1.0 ), smoothstep( 0.7 - fw.x, 0.7 + fw.x, coord.x ) );
 	#endif
-}`,u4=`#ifdef USE_LIGHTMAP
+}`,ux=`#ifdef USE_LIGHTMAP
 	uniform sampler2D lightMap;
 	uniform float lightMapIntensity;
-#endif`,f4=`LambertMaterial material;
+#endif`,fx=`LambertMaterial material;
 material.diffuseColor = diffuseColor.rgb;
-material.specularStrength = specularStrength;`,m4=`varying vec3 vViewPosition;
+material.specularStrength = specularStrength;`,mx=`varying vec3 vViewPosition;
 struct LambertMaterial {
 	vec3 diffuseColor;
 	float specularStrength;
@@ -546,7 +546,7 @@ void RE_IndirectDiffuse_Lambert( const in vec3 irradiance, const in vec3 geometr
 	reflectedLight.indirectDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );
 }
 #define RE_Direct				RE_Direct_Lambert
-#define RE_IndirectDiffuse		RE_IndirectDiffuse_Lambert`,p4=`uniform bool receiveShadow;
+#define RE_IndirectDiffuse		RE_IndirectDiffuse_Lambert`,px=`uniform bool receiveShadow;
 uniform vec3 ambientLightColor;
 vec3 getAmbientLightIrradiance( const in vec3 ambientLightColor ) {
 	vec3 irradiance = ambientLightColor;
@@ -677,7 +677,7 @@ vec3 getIndirectLightRadiance( const in vec3 lookupVec, const in vec3 lookupNorm
 	#endif
 	return radiance;
 }
-#include <lightprobes_pars_fragment>`,g4=`#ifdef USE_ANISOTROPY
+#include <lightprobes_pars_fragment>`,gx=`#ifdef USE_ANISOTROPY
 	vec3 getAnisotropyBentNormal( const in vec3 viewDir, const in vec3 normal, const in float roughness, const in vec3 bitangent, const in float anisotropy ) {
 		vec3 bentNormal = cross( bitangent, viewDir );
 		bentNormal = normalize( cross( bentNormal, bitangent ) );
@@ -735,8 +735,8 @@ vec3 getIndirectLightRadiance( const in vec3 lookupVec, const in vec3 lookupNorm
 			}
 		#endif
 	#endif
-#endif`,b4=`ToonMaterial material;
-material.diffuseColor = diffuseColor.rgb;`,w4=`varying vec3 vViewPosition;
+#endif`,bx=`ToonMaterial material;
+material.diffuseColor = diffuseColor.rgb;`,wx=`varying vec3 vViewPosition;
 struct ToonMaterial {
 	vec3 diffuseColor;
 };
@@ -748,11 +748,11 @@ void RE_IndirectDiffuse_Toon( const in vec3 irradiance, const in vec3 geometryPo
 	reflectedLight.indirectDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );
 }
 #define RE_Direct				RE_Direct_Toon
-#define RE_IndirectDiffuse		RE_IndirectDiffuse_Toon`,y4=`BlinnPhongMaterial material;
+#define RE_IndirectDiffuse		RE_IndirectDiffuse_Toon`,yx=`BlinnPhongMaterial material;
 material.diffuseColor = diffuseColor.rgb;
 material.specularColor = specular;
 material.specularShininess = shininess;
-material.specularStrength = specularStrength;`,v4=`varying vec3 vViewPosition;
+material.specularStrength = specularStrength;`,vx=`varying vec3 vViewPosition;
 struct BlinnPhongMaterial {
 	vec3 diffuseColor;
 	vec3 specularColor;
@@ -769,7 +769,7 @@ void RE_IndirectDiffuse_BlinnPhong( const in vec3 irradiance, const in vec3 geom
 	reflectedLight.indirectDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );
 }
 #define RE_Direct				RE_Direct_BlinnPhong
-#define RE_IndirectDiffuse		RE_IndirectDiffuse_BlinnPhong`,x4=`PhysicalMaterial material;
+#define RE_IndirectDiffuse		RE_IndirectDiffuse_BlinnPhong`,xx=`PhysicalMaterial material;
 material.diffuseColor = diffuseColor.rgb;
 material.diffuseContribution = diffuseColor.rgb * ( 1.0 - metalnessFactor );
 material.metalness = metalnessFactor;
@@ -870,7 +870,7 @@ material.roughness = min( material.roughness, 1.0 );
 	material.alphaT = mix( pow2( material.roughness ), 1.0, pow2( material.anisotropy ) );
 	material.anisotropyT = tbn[ 0 ] * anisotropyV.x + tbn[ 1 ] * anisotropyV.y;
 	material.anisotropyB = tbn[ 1 ] * anisotropyV.x - tbn[ 0 ] * anisotropyV.y;
-#endif`,k4=`uniform sampler2D dfgLUT;
+#endif`,kx=`uniform sampler2D dfgLUT;
 struct PhysicalMaterial {
 	vec3 diffuseColor;
 	vec3 diffuseContribution;
@@ -1284,7 +1284,7 @@ vec3 computeMultiBounceOcclusion( const in float visibility, const in vec3 albed
 	vec3 b = - 4.7951 * albedo + 0.6417;
 	vec3 c = 2.7552 * albedo + 0.6903;
 	return max( vec3( visibility ), ( ( visibility * a + b ) * visibility + c ) * visibility );
-}`,M4=`
+}`,Mx=`
 vec3 geometryPosition = - vViewPosition;
 vec3 geometryNormal = normal;
 vec3 geometryViewDir = ( isOrthographic ) ? vec3( 0, 0, 1 ) : normalize( vViewPosition );
@@ -1449,7 +1449,7 @@ IncidentLight directLight;
 	#ifdef USE_CLEARCOAT
 		clearcoatRadiance += getIndirectLightRadiance( reflect( - geometryViewDir, geometryClearcoatNormal ), geometryClearcoatNormal, material.clearcoatRoughness );
 	#endif
-#endif`,S4=`#if defined( RE_IndirectDiffuse )
+#endif`,Sx=`#if defined( RE_IndirectDiffuse )
 	#ifdef USE_LIGHTMAP
 		vec4 lightMapTexel = texture2D( lightMap, vLightMapUv );
 		vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapIntensity;
@@ -1479,12 +1479,12 @@ IncidentLight directLight;
 	#ifdef USE_CLEARCOAT
 		clearcoatRadiance += getIBLRadiance( geometryViewDir, geometryClearcoatNormal, material.clearcoatRoughness );
 	#endif
-#endif`,T4=`#if defined( RE_IndirectDiffuse )
+#endif`,Tx=`#if defined( RE_IndirectDiffuse )
 	RE_IndirectDiffuse( irradiance, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
 #endif
 #if defined( RE_IndirectSpecular )
 	RE_IndirectSpecular( radiance, clearcoatRadiance, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
-#endif`,A4=`#if NUM_LIGHT_PROBE_GRIDS > 0
+#endif`,Ax=`#if NUM_LIGHT_PROBE_GRIDS > 0
 uniform highp sampler3D probesSH[ NUM_LIGHT_PROBE_GRIDS ];
 uniform vec3 probesMin[ NUM_LIGHT_PROBE_GRIDS ];
 uniform vec3 probesMax[ NUM_LIGHT_PROBE_GRIDS ];
@@ -1534,27 +1534,27 @@ vec3 getLightProbeGridIrradiance( highp sampler3D probesSH, vec3 probesMin, vec3
 	result += c8 * 0.429043 * ( x * x - y * y );
 	return max( result, vec3( 0.0 ) );
 }
-#endif`,E4=`#if defined( USE_LOGARITHMIC_DEPTH_BUFFER )
+#endif`,Ex=`#if defined( USE_LOGARITHMIC_DEPTH_BUFFER )
 	gl_FragDepth = vIsPerspective == 0.0 ? gl_FragCoord.z : log2( vFragDepth ) * logDepthBufFC * 0.5;
-#endif`,I4=`#if defined( USE_LOGARITHMIC_DEPTH_BUFFER )
+#endif`,Ix=`#if defined( USE_LOGARITHMIC_DEPTH_BUFFER )
 	uniform float logDepthBufFC;
 	varying float vFragDepth;
 	varying float vIsPerspective;
-#endif`,D4=`#ifdef USE_LOGARITHMIC_DEPTH_BUFFER
+#endif`,Dx=`#ifdef USE_LOGARITHMIC_DEPTH_BUFFER
 	varying float vFragDepth;
 	varying float vIsPerspective;
-#endif`,R4=`#ifdef USE_LOGARITHMIC_DEPTH_BUFFER
+#endif`,Rx=`#ifdef USE_LOGARITHMIC_DEPTH_BUFFER
 	vFragDepth = 1.0 + gl_Position.w;
 	vIsPerspective = float( isPerspectiveMatrix( projectionMatrix ) );
-#endif`,z4=`#ifdef USE_MAP
+#endif`,zx=`#ifdef USE_MAP
 	vec4 sampledDiffuseColor = texture2D( map, vMapUv );
 	#ifdef DECODE_VIDEO_TEXTURE
 		sampledDiffuseColor = sRGBTransferEOTF( sampledDiffuseColor );
 	#endif
 	diffuseColor *= sampledDiffuseColor;
-#endif`,P4=`#ifdef USE_MAP
+#endif`,Px=`#ifdef USE_MAP
 	uniform sampler2D map;
-#endif`,N4=`#if defined( USE_MAP ) || defined( USE_ALPHAMAP )
+#endif`,Nx=`#if defined( USE_MAP ) || defined( USE_ALPHAMAP )
 	#if defined( USE_POINTS_UV )
 		vec2 uv = vUv;
 	#else
@@ -1566,7 +1566,7 @@ vec3 getLightProbeGridIrradiance( highp sampler3D probesSH, vec3 probesMin, vec3
 #endif
 #ifdef USE_ALPHAMAP
 	diffuseColor.a *= texture2D( alphaMap, uv ).g;
-#endif`,C4=`#if defined( USE_POINTS_UV )
+#endif`,Cx=`#if defined( USE_POINTS_UV )
 	varying vec2 vUv;
 #else
 	#if defined( USE_MAP ) || defined( USE_ALPHAMAP )
@@ -1578,19 +1578,19 @@ vec3 getLightProbeGridIrradiance( highp sampler3D probesSH, vec3 probesMin, vec3
 #endif
 #ifdef USE_ALPHAMAP
 	uniform sampler2D alphaMap;
-#endif`,L4=`float metalnessFactor = metalness;
+#endif`,Lx=`float metalnessFactor = metalness;
 #ifdef USE_METALNESSMAP
 	vec4 texelMetalness = texture2D( metalnessMap, vMetalnessMapUv );
 	metalnessFactor *= texelMetalness.b;
-#endif`,B4=`#ifdef USE_METALNESSMAP
+#endif`,Bx=`#ifdef USE_METALNESSMAP
 	uniform sampler2D metalnessMap;
-#endif`,F4=`#ifdef USE_INSTANCING_MORPH
+#endif`,Fx=`#ifdef USE_INSTANCING_MORPH
 	float morphTargetInfluences[ MORPHTARGETS_COUNT ];
 	float morphTargetBaseInfluence = texelFetch( morphTexture, ivec2( 0, gl_InstanceID ), 0 ).r;
 	for ( int i = 0; i < MORPHTARGETS_COUNT; i ++ ) {
 		morphTargetInfluences[i] =  texelFetch( morphTexture, ivec2( i + 1, gl_InstanceID ), 0 ).r;
 	}
-#endif`,U4=`#if defined( USE_MORPHCOLORS )
+#endif`,Ux=`#if defined( USE_MORPHCOLORS )
 	#if defined( USE_COLOR_ALPHA )
 		vColor *= morphTargetBaseInfluence;
 	#elif defined( USE_COLOR )
@@ -1603,12 +1603,12 @@ vec3 getLightProbeGridIrradiance( highp sampler3D probesSH, vec3 probesMin, vec3
 			if ( morphTargetInfluences[ i ] != 0.0 ) vColor.rgb += getMorph( gl_VertexID, i, 2 ).rgb * morphTargetInfluences[ i ];
 		#endif
 	}
-#endif`,O4=`#ifdef USE_MORPHNORMALS
+#endif`,Ox=`#ifdef USE_MORPHNORMALS
 	objectNormal *= morphTargetBaseInfluence;
 	for ( int i = 0; i < MORPHTARGETS_COUNT; i ++ ) {
 		if ( morphTargetInfluences[ i ] != 0.0 ) objectNormal += getMorph( gl_VertexID, i, 1 ).xyz * morphTargetInfluences[ i ];
 	}
-#endif`,H4=`#ifdef USE_MORPHTARGETS
+#endif`,Hx=`#ifdef USE_MORPHTARGETS
 	#ifndef USE_INSTANCING_MORPH
 		uniform float morphTargetBaseInfluence;
 		uniform float morphTargetInfluences[ MORPHTARGETS_COUNT ];
@@ -1622,12 +1622,12 @@ vec3 getLightProbeGridIrradiance( highp sampler3D probesSH, vec3 probesMin, vec3
 		ivec3 morphUV = ivec3( x, y, morphTargetIndex );
 		return texelFetch( morphTargetsTexture, morphUV, 0 );
 	}
-#endif`,W4=`#ifdef USE_MORPHTARGETS
+#endif`,Wx=`#ifdef USE_MORPHTARGETS
 	transformed *= morphTargetBaseInfluence;
 	for ( int i = 0; i < MORPHTARGETS_COUNT; i ++ ) {
 		if ( morphTargetInfluences[ i ] != 0.0 ) transformed += getMorph( gl_VertexID, i, 0 ).xyz * morphTargetInfluences[ i ];
 	}
-#endif`,G4=`float faceDirection = gl_FrontFacing ? 1.0 : - 1.0;
+#endif`,Gx=`float faceDirection = gl_FrontFacing ? 1.0 : - 1.0;
 #ifdef FLAT_SHADED
 	vec3 fdx = dFdx( vViewPosition );
 	vec3 fdy = dFdy( vViewPosition );
@@ -1668,7 +1668,7 @@ vec3 getLightProbeGridIrradiance( highp sampler3D probesSH, vec3 probesMin, vec3
 		tbn2[1] *= faceDirection;
 	#endif
 #endif
-vec3 nonPerturbedNormal = normal;`,V4=`#ifdef USE_NORMALMAP_OBJECTSPACE
+vec3 nonPerturbedNormal = normal;`,Vx=`#ifdef USE_NORMALMAP_OBJECTSPACE
 	normal = texture2D( normalMap, vNormalMapUv ).xyz * 2.0 - 1.0;
 	#ifdef FLIP_SIDED
 		normal = - normal;
@@ -1686,19 +1686,19 @@ vec3 nonPerturbedNormal = normal;`,V4=`#ifdef USE_NORMALMAP_OBJECTSPACE
 	normal = normalize( tbn * mapN );
 #elif defined( USE_BUMPMAP )
 	normal = perturbNormalArb( - vViewPosition, normal, dHdxy_fwd(), faceDirection );
-#endif`,K4=`#ifndef FLAT_SHADED
+#endif`,Kx=`#ifndef FLAT_SHADED
 	varying vec3 vNormal;
 	#ifdef USE_TANGENT
 		varying vec3 vTangent;
 		varying vec3 vBitangent;
 	#endif
-#endif`,q4=`#ifndef FLAT_SHADED
+#endif`,qx=`#ifndef FLAT_SHADED
 	varying vec3 vNormal;
 	#ifdef USE_TANGENT
 		varying vec3 vTangent;
 		varying vec3 vBitangent;
 	#endif
-#endif`,X4=`#ifndef FLAT_SHADED
+#endif`,Xx=`#ifndef FLAT_SHADED
 	vNormal = normalize( transformedNormal );
 	#ifdef USE_TANGENT
 		vTangent = normalize( transformedTangent );
@@ -1707,7 +1707,7 @@ vec3 nonPerturbedNormal = normal;`,V4=`#ifdef USE_NORMALMAP_OBJECTSPACE
 			vBitangent = - vBitangent;
 		#endif
 	#endif
-#endif`,Z4=`#ifdef USE_NORMALMAP
+#endif`,Zx=`#ifdef USE_NORMALMAP
 	uniform sampler2D normalMap;
 	uniform vec2 normalScale;
 #endif
@@ -1729,13 +1729,13 @@ vec3 nonPerturbedNormal = normal;`,V4=`#ifdef USE_NORMALMAP_OBJECTSPACE
 		float scale = ( det == 0.0 ) ? 0.0 : inversesqrt( det );
 		return mat3( T * scale, B * scale, N );
 	}
-#endif`,Y4=`#ifdef USE_CLEARCOAT
+#endif`,Yx=`#ifdef USE_CLEARCOAT
 	vec3 clearcoatNormal = nonPerturbedNormal;
-#endif`,j4=`#ifdef USE_CLEARCOAT_NORMALMAP
+#endif`,jx=`#ifdef USE_CLEARCOAT_NORMALMAP
 	vec3 clearcoatMapN = texture2D( clearcoatNormalMap, vClearcoatNormalMapUv ).xyz * 2.0 - 1.0;
 	clearcoatMapN.xy *= clearcoatNormalScale;
 	clearcoatNormal = normalize( tbn2 * clearcoatMapN );
-#endif`,J4=`#ifdef USE_CLEARCOATMAP
+#endif`,Jx=`#ifdef USE_CLEARCOATMAP
 	uniform sampler2D clearcoatMap;
 #endif
 #ifdef USE_CLEARCOAT_NORMALMAP
@@ -1744,18 +1744,18 @@ vec3 nonPerturbedNormal = normal;`,V4=`#ifdef USE_NORMALMAP_OBJECTSPACE
 #endif
 #ifdef USE_CLEARCOAT_ROUGHNESSMAP
 	uniform sampler2D clearcoatRoughnessMap;
-#endif`,Q4=`#ifdef USE_IRIDESCENCEMAP
+#endif`,Qx=`#ifdef USE_IRIDESCENCEMAP
 	uniform sampler2D iridescenceMap;
 #endif
 #ifdef USE_IRIDESCENCE_THICKNESSMAP
 	uniform sampler2D iridescenceThicknessMap;
-#endif`,_4=`#ifdef OPAQUE
+#endif`,_x=`#ifdef OPAQUE
 diffuseColor.a = 1.0;
 #endif
 #ifdef USE_TRANSMISSION
 diffuseColor.a *= material.transmissionAlpha;
 #endif
-gl_FragColor = vec4( outgoingLight, diffuseColor.a );`,$4=`vec3 packNormalToRGB( const in vec3 normal ) {
+gl_FragColor = vec4( outgoingLight, diffuseColor.a );`,$x=`vec3 packNormalToRGB( const in vec3 normal ) {
 	return normalize( normal ) * 0.5 + 0.5;
 }
 vec3 unpackRGBToNormal( const in vec3 rgb ) {
@@ -1834,9 +1834,9 @@ float perspectiveDepthToViewZ( const in float depth, const in float near, const 
 	#else
 		return ( near * far ) / ( ( far - near ) * depth - far );
 	#endif
-}`,ex=`#ifdef PREMULTIPLIED_ALPHA
+}`,e4=`#ifdef PREMULTIPLIED_ALPHA
 	gl_FragColor.rgb *= gl_FragColor.a;
-#endif`,tx=`vec4 mvPosition = vec4( transformed, 1.0 );
+#endif`,t4=`vec4 mvPosition = vec4( transformed, 1.0 );
 #ifdef USE_BATCHING
 	mvPosition = batchingMatrix * mvPosition;
 #endif
@@ -1844,22 +1844,22 @@ float perspectiveDepthToViewZ( const in float depth, const in float near, const 
 	mvPosition = instanceMatrix * mvPosition;
 #endif
 mvPosition = modelViewMatrix * mvPosition;
-gl_Position = projectionMatrix * mvPosition;`,nx=`#ifdef DITHERING
+gl_Position = projectionMatrix * mvPosition;`,n4=`#ifdef DITHERING
 	gl_FragColor.rgb = dithering( gl_FragColor.rgb );
-#endif`,ax=`#ifdef DITHERING
+#endif`,a4=`#ifdef DITHERING
 	vec3 dithering( vec3 color ) {
 		float grid_position = rand( gl_FragCoord.xy );
 		vec3 dither_shift_RGB = vec3( 0.25 / 255.0, -0.25 / 255.0, 0.25 / 255.0 );
 		dither_shift_RGB = mix( 2.0 * dither_shift_RGB, -2.0 * dither_shift_RGB, grid_position );
 		return color + dither_shift_RGB;
 	}
-#endif`,ix=`float roughnessFactor = roughness;
+#endif`,i4=`float roughnessFactor = roughness;
 #ifdef USE_ROUGHNESSMAP
 	vec4 texelRoughness = texture2D( roughnessMap, vRoughnessMapUv );
 	roughnessFactor *= texelRoughness.g;
-#endif`,sx=`#ifdef USE_ROUGHNESSMAP
+#endif`,s4=`#ifdef USE_ROUGHNESSMAP
 	uniform sampler2D roughnessMap;
-#endif`,rx=`#if NUM_SPOT_LIGHT_COORDS > 0
+#endif`,r4=`#if NUM_SPOT_LIGHT_COORDS > 0
 	varying vec4 vSpotLightCoord[ NUM_SPOT_LIGHT_COORDS ];
 #endif
 #if NUM_SPOT_LIGHT_MAPS > 0
@@ -2113,7 +2113,7 @@ gl_Position = projectionMatrix * mvPosition;`,nx=`#ifdef DITHERING
 	}
 	#endif
 	#endif
-#endif`,ox=`#if NUM_SPOT_LIGHT_COORDS > 0
+#endif`,o4=`#if NUM_SPOT_LIGHT_COORDS > 0
 	uniform mat4 spotLightMatrix[ NUM_SPOT_LIGHT_COORDS ];
 	varying vec4 vSpotLightCoord[ NUM_SPOT_LIGHT_COORDS ];
 #endif
@@ -2158,7 +2158,7 @@ gl_Position = projectionMatrix * mvPosition;`,nx=`#ifdef DITHERING
 		};
 		uniform PointLightShadow pointLightShadows[ NUM_POINT_LIGHT_SHADOWS ];
 	#endif
-#endif`,lx=`#if ( defined( USE_SHADOWMAP ) && ( NUM_DIR_LIGHT_SHADOWS > 0 || NUM_SUN_LIGHT_SHADOWS > 0 || NUM_POINT_LIGHT_SHADOWS > 0 ) ) || ( NUM_SPOT_LIGHT_COORDS > 0 )
+#endif`,l4=`#if ( defined( USE_SHADOWMAP ) && ( NUM_DIR_LIGHT_SHADOWS > 0 || NUM_SUN_LIGHT_SHADOWS > 0 || NUM_POINT_LIGHT_SHADOWS > 0 ) ) || ( NUM_SPOT_LIGHT_COORDS > 0 )
 	#ifdef HAS_NORMAL
 		vec3 shadowWorldNormal = transformNormalByInverseViewMatrix( transformedNormal, viewMatrix );
 	#else
@@ -2198,7 +2198,7 @@ gl_Position = projectionMatrix * mvPosition;`,nx=`#ifdef DITHERING
 		vSpotLightCoord[ i ] = spotLightMatrix[ i ] * shadowWorldPosition;
 	}
 	#pragma unroll_loop_end
-#endif`,hx=`float getShadowMask() {
+#endif`,h4=`float getShadowMask() {
 	float shadow = 1.0;
 	#ifdef USE_SHADOWMAP
 	#if NUM_SUN_LIGHT_SHADOWS > 0
@@ -2239,12 +2239,12 @@ gl_Position = projectionMatrix * mvPosition;`,nx=`#ifdef DITHERING
 	#endif
 	#endif
 	return shadow;
-}`,cx=`#ifdef USE_SKINNING
+}`,c4=`#ifdef USE_SKINNING
 	mat4 boneMatX = getBoneMatrix( skinIndex.x );
 	mat4 boneMatY = getBoneMatrix( skinIndex.y );
 	mat4 boneMatZ = getBoneMatrix( skinIndex.z );
 	mat4 boneMatW = getBoneMatrix( skinIndex.w );
-#endif`,dx=`#ifdef USE_SKINNING
+#endif`,d4=`#ifdef USE_SKINNING
 	uniform mat4 bindMatrix;
 	uniform mat4 bindMatrixInverse;
 	uniform highp sampler2D boneTexture;
@@ -2259,7 +2259,7 @@ gl_Position = projectionMatrix * mvPosition;`,nx=`#ifdef DITHERING
 		vec4 v4 = texelFetch( boneTexture, ivec2( x + 3, y ), 0 );
 		return mat4( v1, v2, v3, v4 );
 	}
-#endif`,ux=`#ifdef USE_SKINNING
+#endif`,u4=`#ifdef USE_SKINNING
 	vec4 skinVertex = bindMatrix * vec4( transformed, 1.0 );
 	vec4 skinned = vec4( 0.0 );
 	skinned += boneMatX * skinVertex * skinWeight.x;
@@ -2267,7 +2267,7 @@ gl_Position = projectionMatrix * mvPosition;`,nx=`#ifdef DITHERING
 	skinned += boneMatZ * skinVertex * skinWeight.z;
 	skinned += boneMatW * skinVertex * skinWeight.w;
 	transformed = ( bindMatrixInverse * skinned ).xyz;
-#endif`,fx=`#ifdef USE_SKINNING
+#endif`,f4=`#ifdef USE_SKINNING
 	mat4 skinMatrix = mat4( 0.0 );
 	skinMatrix += skinWeight.x * boneMatX;
 	skinMatrix += skinWeight.y * boneMatY;
@@ -2278,17 +2278,17 @@ gl_Position = projectionMatrix * mvPosition;`,nx=`#ifdef DITHERING
 	#ifdef USE_TANGENT
 		objectTangent = vec4( skinMatrix * vec4( objectTangent, 0.0 ) ).xyz;
 	#endif
-#endif`,mx=`float specularStrength;
+#endif`,m4=`float specularStrength;
 #ifdef USE_SPECULARMAP
 	vec4 texelSpecular = texture2D( specularMap, vSpecularMapUv );
 	specularStrength = texelSpecular.r;
 #else
 	specularStrength = 1.0;
-#endif`,px=`#ifdef USE_SPECULARMAP
+#endif`,p4=`#ifdef USE_SPECULARMAP
 	uniform sampler2D specularMap;
-#endif`,gx=`#if defined( TONE_MAPPING )
+#endif`,g4=`#if defined( TONE_MAPPING )
 	gl_FragColor.rgb = toneMapping( gl_FragColor.rgb );
-#endif`,bx=`#ifndef saturate
+#endif`,b4=`#ifndef saturate
 #define saturate( a ) clamp( a, 0.0, 1.0 )
 #endif
 uniform float toneMappingExposure;
@@ -2385,7 +2385,7 @@ vec3 NeutralToneMapping( vec3 color ) {
 	float g = 1. - 1. / ( Desaturation * ( peak - newPeak ) + 1. );
 	return mix( color, vec3( newPeak ), g );
 }
-vec3 CustomToneMapping( vec3 color ) { return color; }`,wx=`#ifdef USE_TRANSMISSION
+vec3 CustomToneMapping( vec3 color ) { return color; }`,w4=`#ifdef USE_TRANSMISSION
 	material.transmission = transmission;
 	material.transmissionAlpha = 1.0;
 	material.thickness = thickness;
@@ -2406,7 +2406,7 @@ vec3 CustomToneMapping( vec3 color ) { return color; }`,wx=`#ifdef USE_TRANSMISS
 		material.attenuationColor, material.attenuationDistance );
 	material.transmissionAlpha = mix( material.transmissionAlpha, transmitted.a, material.transmission );
 	totalDiffuse = mix( totalDiffuse, transmitted.rgb, material.transmission );
-#endif`,yx=`#ifdef USE_TRANSMISSION
+#endif`,y4=`#ifdef USE_TRANSMISSION
 	uniform float transmission;
 	uniform float thickness;
 	uniform float attenuationDistance;
@@ -2532,7 +2532,7 @@ vec3 CustomToneMapping( vec3 color ) { return color; }`,wx=`#ifdef USE_TRANSMISS
 		float transmittanceFactor = ( transmittance.r + transmittance.g + transmittance.b ) / 3.0;
 		return vec4( ( 1.0 - F ) * attenuatedColor, 1.0 - ( 1.0 - transmittedLight.a ) * transmittanceFactor );
 	}
-#endif`,vx=`#if defined( USE_UV ) || defined( USE_ANISOTROPY )
+#endif`,v4=`#if defined( USE_UV ) || defined( USE_ANISOTROPY )
 	varying vec2 vUv;
 #endif
 #ifdef USE_MAP
@@ -2605,7 +2605,7 @@ vec3 CustomToneMapping( vec3 color ) { return color; }`,wx=`#ifdef USE_TRANSMISS
 #ifdef USE_THICKNESSMAP
 	uniform mat3 thicknessMapTransform;
 	varying vec2 vThicknessMapUv;
-#endif`,xx=`#if defined( USE_UV ) || defined( USE_ANISOTROPY )
+#endif`,x4=`#if defined( USE_UV ) || defined( USE_ANISOTROPY )
 	varying vec2 vUv;
 #endif
 #ifdef USE_MAP
@@ -2703,7 +2703,7 @@ vec3 CustomToneMapping( vec3 color ) { return color; }`,wx=`#ifdef USE_TRANSMISS
 #ifdef USE_THICKNESSMAP
 	uniform mat3 thicknessMapTransform;
 	varying vec2 vThicknessMapUv;
-#endif`,kx=`#if defined( USE_UV ) || defined( USE_ANISOTROPY )
+#endif`,k4=`#if defined( USE_UV ) || defined( USE_ANISOTROPY )
 	vUv = vec3( uv, 1 ).xy;
 #endif
 #ifdef USE_MAP
@@ -2777,7 +2777,7 @@ vec3 CustomToneMapping( vec3 color ) { return color; }`,wx=`#ifdef USE_TRANSMISS
 #endif
 #ifdef USE_THICKNESSMAP
 	vThicknessMapUv = ( thicknessMapTransform * vec3( THICKNESSMAP_UV, 1 ) ).xy;
-#endif`,Mx=`#if defined( USE_ENVMAP ) || defined( DISTANCE ) || defined ( USE_SHADOWMAP ) || defined ( USE_TRANSMISSION ) || NUM_SPOT_LIGHT_COORDS > 0
+#endif`,M4=`#if defined( USE_ENVMAP ) || defined( DISTANCE ) || defined ( USE_SHADOWMAP ) || defined ( USE_TRANSMISSION ) || NUM_SPOT_LIGHT_COORDS > 0
 	vec4 worldPosition = vec4( transformed, 1.0 );
 	#ifdef USE_BATCHING
 		worldPosition = batchingMatrix * worldPosition;
@@ -2786,12 +2786,12 @@ vec3 CustomToneMapping( vec3 color ) { return color; }`,wx=`#ifdef USE_TRANSMISS
 		worldPosition = instanceMatrix * worldPosition;
 	#endif
 	worldPosition = modelMatrix * worldPosition;
-#endif`;const Sx=`varying vec2 vUv;
+#endif`;const S4=`varying vec2 vUv;
 uniform mat3 uvTransform;
 void main() {
 	vUv = ( uvTransform * vec3( uv, 1 ) ).xy;
 	gl_Position = vec4( position.xy, 1.0, 1.0 );
-}`,Tx=`uniform sampler2D t2D;
+}`,T4=`uniform sampler2D t2D;
 uniform float backgroundIntensity;
 varying vec2 vUv;
 void main() {
@@ -2803,14 +2803,14 @@ void main() {
 	gl_FragColor = texColor;
 	#include <tonemapping_fragment>
 	#include <colorspace_fragment>
-}`,Ax=`varying vec3 vWorldDirection;
+}`,A4=`varying vec3 vWorldDirection;
 #include <common>
 void main() {
 	vWorldDirection = transformDirection( position, modelMatrix );
 	#include <begin_vertex>
 	#include <project_vertex>
 	gl_Position.z = gl_Position.w;
-}`,Ex=`uniform float backgroundBlurriness;
+}`,E4=`uniform float backgroundBlurriness;
 uniform float backgroundIntensity;
 uniform mat3 backgroundRotation;
 varying vec3 vWorldDirection;
@@ -2858,14 +2858,14 @@ void main() {
 	gl_FragColor = texColor;
 	#include <tonemapping_fragment>
 	#include <colorspace_fragment>
-}`,Ix=`varying vec3 vWorldDirection;
+}`,I4=`varying vec3 vWorldDirection;
 #include <common>
 void main() {
 	vWorldDirection = transformDirection( position, modelMatrix );
 	#include <begin_vertex>
 	#include <project_vertex>
 	gl_Position.z = gl_Position.w;
-}`,Dx=`uniform samplerCube tCube;
+}`,D4=`uniform samplerCube tCube;
 uniform float tFlip;
 uniform float opacity;
 varying vec3 vWorldDirection;
@@ -2875,7 +2875,7 @@ void main() {
 	gl_FragColor.a *= opacity;
 	#include <tonemapping_fragment>
 	#include <colorspace_fragment>
-}`,Rx=`#include <common>
+}`,R4=`#include <common>
 #include <batching_pars_vertex>
 #include <uv_pars_vertex>
 #include <displacementmap_pars_vertex>
@@ -2902,7 +2902,7 @@ void main() {
 	#include <logdepthbuf_vertex>
 	#include <clipping_planes_vertex>
 	vHighPrecisionZW = gl_Position.zw;
-}`,zx=`#if DEPTH_PACKING == 3200
+}`,z4=`#if DEPTH_PACKING == 3200
 	uniform float opacity;
 #endif
 #include <common>
@@ -2940,7 +2940,7 @@ void main() {
 	#elif DEPTH_PACKING == 3203
 		gl_FragColor = vec4( packDepthToRG( fragCoordZ ), 0.0, 1.0 );
 	#endif
-}`,Px=`#define DISTANCE
+}`,P4=`#define DISTANCE
 varying vec3 vWorldPosition;
 #include <common>
 #include <batching_pars_vertex>
@@ -2967,7 +2967,7 @@ void main() {
 	#include <worldpos_vertex>
 	#include <clipping_planes_vertex>
 	vWorldPosition = worldPosition.xyz;
-}`,Nx=`#define DISTANCE
+}`,N4=`#define DISTANCE
 uniform vec3 referencePosition;
 uniform float nearDistance;
 uniform float farDistance;
@@ -2990,13 +2990,13 @@ void main() {
 	dist = ( dist - nearDistance ) / ( farDistance - nearDistance );
 	dist = saturate( dist );
 	gl_FragColor = vec4( dist, 0.0, 0.0, 1.0 );
-}`,Cx=`varying vec3 vWorldDirection;
+}`,C4=`varying vec3 vWorldDirection;
 #include <common>
 void main() {
 	vWorldDirection = transformDirection( position, modelMatrix );
 	#include <begin_vertex>
 	#include <project_vertex>
-}`,Lx=`uniform sampler2D tEquirect;
+}`,L4=`uniform sampler2D tEquirect;
 varying vec3 vWorldDirection;
 #include <common>
 void main() {
@@ -3005,7 +3005,7 @@ void main() {
 	gl_FragColor = texture2D( tEquirect, sampleUV );
 	#include <tonemapping_fragment>
 	#include <colorspace_fragment>
-}`,Bx=`uniform float scale;
+}`,B4=`uniform float scale;
 attribute float lineDistance;
 varying float vLineDistance;
 #include <common>
@@ -3027,7 +3027,7 @@ void main() {
 	#include <logdepthbuf_vertex>
 	#include <clipping_planes_vertex>
 	#include <fog_vertex>
-}`,Fx=`uniform vec3 diffuse;
+}`,F4=`uniform vec3 diffuse;
 uniform float opacity;
 uniform float dashSize;
 uniform float totalSize;
@@ -3055,7 +3055,7 @@ void main() {
 	#include <colorspace_fragment>
 	#include <fog_fragment>
 	#include <premultiplied_alpha_fragment>
-}`,Ux=`#include <common>
+}`,U4=`#include <common>
 #include <batching_pars_vertex>
 #include <uv_pars_vertex>
 #include <envmap_pars_vertex>
@@ -3087,7 +3087,7 @@ void main() {
 	#include <worldpos_vertex>
 	#include <envmap_vertex>
 	#include <fog_vertex>
-}`,Ox=`uniform vec3 diffuse;
+}`,O4=`uniform vec3 diffuse;
 uniform float opacity;
 #ifndef FLAT_SHADED
 	varying vec3 vNormal;
@@ -3135,7 +3135,7 @@ void main() {
 	#include <fog_fragment>
 	#include <premultiplied_alpha_fragment>
 	#include <dithering_fragment>
-}`,Hx=`#define LAMBERT
+}`,H4=`#define LAMBERT
 varying vec3 vViewPosition;
 #include <common>
 #include <batching_pars_vertex>
@@ -3174,7 +3174,7 @@ void main() {
 	#include <envmap_vertex>
 	#include <shadowmap_vertex>
 	#include <fog_vertex>
-}`,Wx=`#define LAMBERT
+}`,W4=`#define LAMBERT
 uniform vec3 diffuse;
 uniform vec3 emissive;
 uniform float opacity;
@@ -3231,7 +3231,7 @@ void main() {
 	#include <fog_fragment>
 	#include <premultiplied_alpha_fragment>
 	#include <dithering_fragment>
-}`,Gx=`#define MATCAP
+}`,G4=`#define MATCAP
 varying vec3 vViewPosition;
 #include <common>
 #include <batching_pars_vertex>
@@ -3265,7 +3265,7 @@ void main() {
 	#include <clipping_planes_vertex>
 	#include <fog_vertex>
 	vViewPosition = - mvPosition.xyz;
-}`,Vx=`#define MATCAP
+}`,V4=`#define MATCAP
 uniform vec3 diffuse;
 uniform float opacity;
 uniform sampler2D matcap;
@@ -3311,7 +3311,7 @@ void main() {
 	#include <fog_fragment>
 	#include <premultiplied_alpha_fragment>
 	#include <dithering_fragment>
-}`,Kx=`#define NORMAL
+}`,K4=`#define NORMAL
 #if defined( FLAT_SHADED ) || defined( USE_BUMPMAP ) || defined( USE_NORMALMAP_TANGENTSPACE )
 	varying vec3 vViewPosition;
 #endif
@@ -3344,7 +3344,7 @@ void main() {
 #if defined( FLAT_SHADED ) || defined( USE_BUMPMAP ) || defined( USE_NORMALMAP_TANGENTSPACE )
 	vViewPosition = - mvPosition.xyz;
 #endif
-}`,qx=`#define NORMAL
+}`,q4=`#define NORMAL
 uniform float opacity;
 #if defined( FLAT_SHADED ) || defined( USE_BUMPMAP ) || defined( USE_NORMALMAP_TANGENTSPACE )
 	varying vec3 vViewPosition;
@@ -3365,7 +3365,7 @@ void main() {
 	#ifdef OPAQUE
 		gl_FragColor.a = 1.0;
 	#endif
-}`,Xx=`#define PHONG
+}`,X4=`#define PHONG
 varying vec3 vViewPosition;
 #include <common>
 #include <batching_pars_vertex>
@@ -3404,7 +3404,7 @@ void main() {
 	#include <envmap_vertex>
 	#include <shadowmap_vertex>
 	#include <fog_vertex>
-}`,Zx=`#define PHONG
+}`,Z4=`#define PHONG
 uniform vec3 diffuse;
 uniform vec3 emissive;
 uniform vec3 specular;
@@ -3463,7 +3463,7 @@ void main() {
 	#include <fog_fragment>
 	#include <premultiplied_alpha_fragment>
 	#include <dithering_fragment>
-}`,Yx=`#define STANDARD
+}`,Y4=`#define STANDARD
 varying vec3 vViewPosition;
 #ifdef USE_TRANSMISSION
 	varying vec3 vWorldPosition;
@@ -3506,7 +3506,7 @@ void main() {
 #ifdef USE_TRANSMISSION
 	vWorldPosition = worldPosition.xyz;
 #endif
-}`,jx=`#define STANDARD
+}`,j4=`#define STANDARD
 #ifdef PHYSICAL
 	#define IOR
 	#define USE_SPECULAR
@@ -3639,7 +3639,7 @@ void main() {
 	#include <fog_fragment>
 	#include <premultiplied_alpha_fragment>
 	#include <dithering_fragment>
-}`,Jx=`#define TOON
+}`,J4=`#define TOON
 varying vec3 vViewPosition;
 #include <common>
 #include <batching_pars_vertex>
@@ -3676,7 +3676,7 @@ void main() {
 	#include <worldpos_vertex>
 	#include <shadowmap_vertex>
 	#include <fog_vertex>
-}`,Qx=`#define TOON
+}`,Q4=`#define TOON
 uniform vec3 diffuse;
 uniform vec3 emissive;
 uniform float opacity;
@@ -3728,7 +3728,7 @@ void main() {
 	#include <fog_fragment>
 	#include <premultiplied_alpha_fragment>
 	#include <dithering_fragment>
-}`,_x=`uniform float size;
+}`,_4=`uniform float size;
 uniform float scale;
 #include <common>
 #include <color_pars_vertex>
@@ -3759,7 +3759,7 @@ void main() {
 	#include <clipping_planes_vertex>
 	#include <worldpos_vertex>
 	#include <fog_vertex>
-}`,$x=`uniform vec3 diffuse;
+}`,$4=`uniform vec3 diffuse;
 uniform float opacity;
 #include <common>
 #include <color_pars_fragment>
@@ -3872,7 +3872,7 @@ void main() {
 	#include <tonemapping_fragment>
 	#include <colorspace_fragment>
 	#include <fog_fragment>
-}`,_t={alphahash_fragment:T5,alphahash_pars_fragment:A5,alphamap_fragment:E5,alphamap_pars_fragment:I5,alphatest_fragment:D5,alphatest_pars_fragment:R5,aomap_fragment:z5,aomap_pars_fragment:P5,batching_pars_vertex:N5,batching_vertex:C5,begin_vertex:L5,beginnormal_vertex:B5,bsdfs:F5,iridescence_fragment:U5,bumpmap_pars_fragment:O5,clipping_planes_fragment:H5,clipping_planes_pars_fragment:W5,clipping_planes_pars_vertex:G5,clipping_planes_vertex:V5,color_fragment:K5,color_pars_fragment:q5,color_pars_vertex:X5,color_vertex:Z5,common:Y5,defaultnormal_vertex:j5,displacementmap_pars_vertex:J5,displacementmap_vertex:Q5,emissivemap_fragment:_5,emissivemap_pars_fragment:$5,colorspace_fragment:e4,colorspace_pars_fragment:t4,envmap_fragment:n4,envmap_common_pars_fragment:a4,envmap_pars_fragment:i4,envmap_pars_vertex:s4,envmap_physical_pars_fragment:g4,envmap_vertex:r4,fog_vertex:o4,fog_pars_vertex:l4,fog_fragment:h4,fog_pars_fragment:c4,gradientmap_pars_fragment:d4,lightmap_pars_fragment:u4,lights_lambert_fragment:f4,lights_lambert_pars_fragment:m4,lights_pars_begin:p4,lights_toon_fragment:b4,lights_toon_pars_fragment:w4,lights_phong_fragment:y4,lights_phong_pars_fragment:v4,lights_physical_fragment:x4,lights_physical_pars_fragment:k4,lights_fragment_begin:M4,lights_fragment_maps:S4,lights_fragment_end:T4,lightprobes_pars_fragment:A4,logdepthbuf_fragment:E4,logdepthbuf_pars_fragment:I4,logdepthbuf_pars_vertex:D4,logdepthbuf_vertex:R4,map_fragment:z4,map_pars_fragment:P4,map_particle_fragment:N4,map_particle_pars_fragment:C4,metalnessmap_fragment:L4,metalnessmap_pars_fragment:B4,morphinstance_vertex:F4,morphcolor_vertex:U4,morphnormal_vertex:O4,morphtarget_pars_vertex:H4,morphtarget_vertex:W4,normal_fragment_begin:G4,normal_fragment_maps:V4,normal_pars_fragment:K4,normal_pars_vertex:q4,normal_vertex:X4,normalmap_pars_fragment:Z4,clearcoat_normal_fragment_begin:Y4,clearcoat_normal_fragment_maps:j4,clearcoat_pars_fragment:J4,iridescence_pars_fragment:Q4,opaque_fragment:_4,packing:$4,premultiplied_alpha_fragment:ex,project_vertex:tx,dithering_fragment:nx,dithering_pars_fragment:ax,roughnessmap_fragment:ix,roughnessmap_pars_fragment:sx,shadowmap_pars_fragment:rx,shadowmap_pars_vertex:ox,shadowmap_vertex:lx,shadowmask_pars_fragment:hx,skinbase_vertex:cx,skinning_pars_vertex:dx,skinning_vertex:ux,skinnormal_vertex:fx,specularmap_fragment:mx,specularmap_pars_fragment:px,tonemapping_fragment:gx,tonemapping_pars_fragment:bx,transmission_fragment:wx,transmission_pars_fragment:yx,uv_pars_fragment:vx,uv_pars_vertex:xx,uv_vertex:kx,worldpos_vertex:Mx,background_vert:Sx,background_frag:Tx,backgroundCube_vert:Ax,backgroundCube_frag:Ex,cube_vert:Ix,cube_frag:Dx,depth_vert:Rx,depth_frag:zx,distance_vert:Px,distance_frag:Nx,equirect_vert:Cx,equirect_frag:Lx,linedashed_vert:Bx,linedashed_frag:Fx,meshbasic_vert:Ux,meshbasic_frag:Ox,meshlambert_vert:Hx,meshlambert_frag:Wx,meshmatcap_vert:Gx,meshmatcap_frag:Vx,meshnormal_vert:Kx,meshnormal_frag:qx,meshphong_vert:Xx,meshphong_frag:Zx,meshphysical_vert:Yx,meshphysical_frag:jx,meshtoon_vert:Jx,meshtoon_frag:Qx,points_vert:_x,points_frag:$x,shadow_vert:ek,shadow_frag:tk,sprite_vert:nk,sprite_frag:ak};class Yp extends fa{constructor(e=1,n={}){super(e,e,n),this.isWebGLCubeRenderTarget=!0;const a={width:e,height:e,depth:1},i=[a,a,a,a,a,a];this.texture=new bw(i),this._setTextureOptions(n),this.texture.isRenderTargetTexture=!0}fromEquirectangularTexture(e,n){this.texture.type=n.type,this.texture.colorSpace=n.colorSpace,this.texture.generateMipmaps=n.generateMipmaps,this.texture.minFilter=n.minFilter,this.texture.magFilter=n.magFilter;const a={uniforms:{tEquirect:{value:null}},vertexShader:`
+}`,_t={alphahash_fragment:T5,alphahash_pars_fragment:A5,alphamap_fragment:E5,alphamap_pars_fragment:I5,alphatest_fragment:D5,alphatest_pars_fragment:R5,aomap_fragment:z5,aomap_pars_fragment:P5,batching_pars_vertex:N5,batching_vertex:C5,begin_vertex:L5,beginnormal_vertex:B5,bsdfs:F5,iridescence_fragment:U5,bumpmap_pars_fragment:O5,clipping_planes_fragment:H5,clipping_planes_pars_fragment:W5,clipping_planes_pars_vertex:G5,clipping_planes_vertex:V5,color_fragment:K5,color_pars_fragment:q5,color_pars_vertex:X5,color_vertex:Z5,common:Y5,defaultnormal_vertex:j5,displacementmap_pars_vertex:J5,displacementmap_vertex:Q5,emissivemap_fragment:_5,emissivemap_pars_fragment:$5,colorspace_fragment:ex,colorspace_pars_fragment:tx,envmap_fragment:nx,envmap_common_pars_fragment:ax,envmap_pars_fragment:ix,envmap_pars_vertex:sx,envmap_physical_pars_fragment:gx,envmap_vertex:rx,fog_vertex:ox,fog_pars_vertex:lx,fog_fragment:hx,fog_pars_fragment:cx,gradientmap_pars_fragment:dx,lightmap_pars_fragment:ux,lights_lambert_fragment:fx,lights_lambert_pars_fragment:mx,lights_pars_begin:px,lights_toon_fragment:bx,lights_toon_pars_fragment:wx,lights_phong_fragment:yx,lights_phong_pars_fragment:vx,lights_physical_fragment:xx,lights_physical_pars_fragment:kx,lights_fragment_begin:Mx,lights_fragment_maps:Sx,lights_fragment_end:Tx,lightprobes_pars_fragment:Ax,logdepthbuf_fragment:Ex,logdepthbuf_pars_fragment:Ix,logdepthbuf_pars_vertex:Dx,logdepthbuf_vertex:Rx,map_fragment:zx,map_pars_fragment:Px,map_particle_fragment:Nx,map_particle_pars_fragment:Cx,metalnessmap_fragment:Lx,metalnessmap_pars_fragment:Bx,morphinstance_vertex:Fx,morphcolor_vertex:Ux,morphnormal_vertex:Ox,morphtarget_pars_vertex:Hx,morphtarget_vertex:Wx,normal_fragment_begin:Gx,normal_fragment_maps:Vx,normal_pars_fragment:Kx,normal_pars_vertex:qx,normal_vertex:Xx,normalmap_pars_fragment:Zx,clearcoat_normal_fragment_begin:Yx,clearcoat_normal_fragment_maps:jx,clearcoat_pars_fragment:Jx,iridescence_pars_fragment:Qx,opaque_fragment:_x,packing:$x,premultiplied_alpha_fragment:e4,project_vertex:t4,dithering_fragment:n4,dithering_pars_fragment:a4,roughnessmap_fragment:i4,roughnessmap_pars_fragment:s4,shadowmap_pars_fragment:r4,shadowmap_pars_vertex:o4,shadowmap_vertex:l4,shadowmask_pars_fragment:h4,skinbase_vertex:c4,skinning_pars_vertex:d4,skinning_vertex:u4,skinnormal_vertex:f4,specularmap_fragment:m4,specularmap_pars_fragment:p4,tonemapping_fragment:g4,tonemapping_pars_fragment:b4,transmission_fragment:w4,transmission_pars_fragment:y4,uv_pars_fragment:v4,uv_pars_vertex:x4,uv_vertex:k4,worldpos_vertex:M4,background_vert:S4,background_frag:T4,backgroundCube_vert:A4,backgroundCube_frag:E4,cube_vert:I4,cube_frag:D4,depth_vert:R4,depth_frag:z4,distance_vert:P4,distance_frag:N4,equirect_vert:C4,equirect_frag:L4,linedashed_vert:B4,linedashed_frag:F4,meshbasic_vert:U4,meshbasic_frag:O4,meshlambert_vert:H4,meshlambert_frag:W4,meshmatcap_vert:G4,meshmatcap_frag:V4,meshnormal_vert:K4,meshnormal_frag:q4,meshphong_vert:X4,meshphong_frag:Z4,meshphysical_vert:Y4,meshphysical_frag:j4,meshtoon_vert:J4,meshtoon_frag:Q4,points_vert:_4,points_frag:$4,shadow_vert:ek,shadow_frag:tk,sprite_vert:nk,sprite_frag:ak};class Yp extends fa{constructor(e=1,n={}){super(e,e,n),this.isWebGLCubeRenderTarget=!0;const a={width:e,height:e,depth:1},i=[a,a,a,a,a,a];this.texture=new bw(i),this._setTextureOptions(n),this.texture.isRenderTargetTexture=!0}fromEquirectangularTexture(e,n){this.texture.type=n.type,this.texture.colorSpace=n.colorSpace,this.texture.generateMipmaps=n.generateMipmaps,this.texture.minFilter=n.minFilter,this.texture.magFilter=n.magFilter;const a={uniforms:{tEquirect:{value:null}},vertexShader:`
 
 				varying vec3 vWorldDirection;
 
@@ -4501,7 +4501,7 @@ with the same name`),-7.95,1.4,-7.02,1.7,.5,"n","#e8e2c8","#1c1c1c",void 0,13),I
 PFORTE – AUSWEIS ZEIGEN`,`BLACKWOOD RESEARCH STATION
 GATE – SHOW PASS`),-20,1.75,-3.96,1.8,.5,"s","#c8c4b0","#222"),ue(t,"gatedesk",-20.4,.85,-3.5,1.7,.3,.7,["Pförtnerpult","Gatekeeper's desk"],null),ue(t,"hatch",-21.2,.08,-.8,1,.2,.9,["Rostige Klappe","Rusty hatch"],null,{reach:2.6}),t.box("rust","gate",-21.2,.005,-.8,1,.03,.9,{solid:!1,faces:"unsew"}),ue(t,"gateboard",-21.95,1.4,-2.2,.1,.8,1,["Schlüsselbrett","Key board"],null),t.box("wood","gate",-21.95,1.1,-2.2,.04,.7,1,{solid:!1}),t.door("front","x",7,8.2,1.7,{slide:!0,auto:!0,glass:!0,tex:"glass",lockMsg:["Abgeschlossen.","Locked."]}),t.getD("front").mesh.position.z=7.1,t.door("sales_storage","x",-7,-6,1.4,{tex:"doorGrey",dir:1}),t.door("sales_corr","x",-7,8.6,1.1,{tex:"doorGrey"}),t.door("corr_storage","z",-2,-7.8,1,{tex:"doorGrey"}),t.door("cold","z",-2,-12,1.1,{tex:"doorSteel",heavy:!0}),t.door("fuse","x",-8.6,-.5,.95,{dir:-1,tex:"doorGrey"}),t.door("security","x",-8.6,2.2,.95,{dir:-1,tex:"doorGrey",locked:!0,key:"seckey"}),t.door("office","x",-8.6,5,.95,{dir:-1,tex:"door",locked:!0,lockMsg:["Viktors Büro. Abgeschlossen.","Viktor's office. Locked."]}),t.door("staff","x",-8.6,8,.95,{dir:-1,tex:"doorGrey"}),t.door("wc","x",-12,8.6,.9,{tex:"doorGrey"}),t.door("loading","x",-14,-7.5,1.9,{tex:"doorSteel",h:2.45,locked:!0,key:"shopkey",dir:-1}),t.door("exit","z",10,-7.8,1,{tex:"doorSteel",locked:!0,lockMsg:["Der Notausgang ist mit einer Kette gesichert. Das ist verboten.","The emergency exit is chained shut. That is illegal."]}),t.door("gate","z",-18,-2,.95,{tex:"door",locked:!0,key:"gate",lockMsg:["Morsch, aber zu.","Rotten, but shut."]});const I=(x,k,w,A,R,D=[0,1,2,3])=>{const N={n:[0,-.02],s:[0,.02],e:[.02,0],w:[-.02,0]}[R];t.box("plain",k,w+N[0],1.15,A+N[1],.1,.14,.1,{solid:!1,tint:[.9,.9,.85]}),ue(t,x,w+N[0]*2,1.22,A+N[1]*2,.2,.22,.2,["Lichtschalter","Light switch"],()=>{const z=t.byId[k],P=z.lv[D[0]]<.5;D.forEach(W=>z.lv[W]=P?1:0),S.play("key",{v:.5})})};I("sw_storage","storage",-6.95,-7.05,"n"),I("sw_sales","sales",9.4,-6.95,"s"),I("sw_staff","staff",7.3,-8.65,"n"),I("sw_sec","security",2.95,-8.65,"n"),I("sw_office","office",5.75,-8.65,"n"),I("sw_wc","wc",9.3,-12.05,"n");for(const[x,k]of[[-6.6,4.4],[-1.4,4.4],[3.7,4]]){const w=new Jt(new wa(k,1.6),ba(ys("glass"),{opacity:.09,side:ua}));w.position.set(x,1.65,7),t.scene.add(w);for(const A of[x-k/2,x,x+k/2])t.box("metal","sales",A,.85,7,.07,1.6,.1,{solid:!1})}t1(t,[[-10,-14,10,7],[-22,-4,-18,0]]);const E=(x,k,w,A)=>{if(T.items.includes("b_"+x))return;const R=t.mesh([["plain",D=>D.box(0,0,0,.12,.015,.05,{tint:[.95,.92,.8]})]],k,w,A,{ry:e.r(0,3)});ue(t,"badge_"+x,k,w+.03,A,.22,.16,.22,["Namensschild","Name badge"],()=>{R.visible=!1,t.rmI("badge_"+x),h.sys.badge?.(x)})};E("miriam06",7,1.87,-10.5),E("paul08",-.6,.72,-13.45),E("anja10",5.6,.05,-18.8),E("weber04",-19.8,.76,-3.4),Mu(t);{const x=Math.PI;Wh(t,"till",3.35,3.8,0,.6,3.35,3.02,[3.35,.45,3.42,1,.7,.16],["Unter dem Tresen verstecken","Hide under the counter"]),Wh(t,"office",4.95,-12.25,x,.52,4.95,-11.35,[4.95,.35,-11.85,1.2,.6,.2],["Unter dem Schreibtisch verstecken","Hide under the desk"]),Wh(t,"monitor",1.5,-12.1,-x/2,.52,2.2,-12.1,[1.85,.35,-12.1,.2,.6,1.2],["Unter dem Pult verstecken","Hide under the console"]),Wh(t,"stall",9.4,-13.55,x/2,2.12,9.15,-12.95,[9.4,.6,-13.45,.5,1,.5],["Auf den Klodeckel steigen","Climb onto the toilet lid"]);const k=-2.56,w=-10.93,A=.84,R=.84,D=1.5,N=new re(t,"storage",k,w,x/2+x),z=.02,P={bev:0};N.box("cardboard",0,0,-R/2+z/2,A,D,z,{...P,fit:!0}).box("cardboard",-A/2+z/2,0,0,z,D,R,{...P,fit:!0}).box("cardboard",A/2-z/2,0,0,z,D,R,{...P,fit:!0}).box("cardboard",0,D-z,0,A,z,R,{...P,fit:!0}),t.solid(k,w,R,A,0,D);const[W,,V]=N.p(-A/2+.01,0,R/2-.012),Z=t.mesh([["cardboard",K=>{const j=A-.02;K.box(j/2,.02,0,j,.98,z,{...P,fit:!0}).box(j/2,1.2,0,j,D-1.23,z,{...P,fit:!0}).box(.13,1,0,.26,.2,z,P).box(j-.13,1,0,.26,.2,z,P)}],["plain",K=>K.box(A/2,.5,z/2+.004,.42,.2,.004,{tint:[.86,.84,.76],bev:0}).box(A/2,.62,z/2+.007,.34,.03,.003,{tint:[.15,.2,.3],bev:0}).box(A/2-.05,.55,z/2+.007,.24,.018,.003,{tint:[.2,.2,.2],bev:0}).box(A/2-.02,.52,z/2+.007,.3,.012,.003,{tint:[.5,.15,.12],bev:0})]],W,0,V,{ry:x*1.5});Wh(t,"crate",k,w,x/2,1.1,k-.85,w,[k-.36,.75,w,.2,1.4,.8],["In den Karton steigen","Climb into the box"],Z,-1.7)}Object.assign(t.spots,{spawn:[8.2,11,0],enter:[8.2,9.2,Math.PI],inside:[8.2,5.6,Math.PI],cashier:[3.3,2.75],counter:[3.7,4.75,Math.PI],leave:[8.2,12,0],road:[-6,21.6,0],door_out:[8.2,7.75,Math.PI],door_in:[8.2,6.1,0],office_desk:[5.1,-12.3,0],storage_mid:[-5.6,-10.4,0],dock:[-7.5,-15.2,Math.PI],dock_in:[-7.4,-12.8,0],stop:[-6,21.1,0],far:[-14,23,0],till_behind:[3.4,2.7,0],window:[-1.4,8.2,Math.PI],woods:[-2.2,-21.8,0],woods2:[3,-22.5,0],across:[2,27.4,Math.PI],coldspot:[-.9,-12.2,0],trap:[-3.1,-8.2,Math.PI],sec_in:[2.6,-9.6,Math.PI]});for(const x of u)t.spots[x.id]=[x.x,x.z,x.face];return t.spots.drinks=[-8.6,-1,-Math.PI/2],t.spots.fridge=[.5,-5.5,Math.PI],t.spots.produce=[6.6,.1,Math.PI],md(t,"storage",14,21,[-8.6,-12.8,-2.6,-8]),f.build(),t.finish(.4),t}const zT=[{id:"bench",t:[["Die Bank unter der Linde ist bis auf einen Platz nass. Dort hat der Regen wohl nicht hingereicht.","The bench under the lime tree is wet except for one spot. The rain must have missed it."],["Jemand hat die Armlehne mit einem Taschentuch abgetrocknet und das Tuch liegen lassen.","Someone dried the armrest with a handkerchief and left it behind."],["Der trockene Platz ist wieder da. Breiter als gestern.","The dry spot is still there. Wider than yesterday."],["Auf dem trockenen Platz liegen zwei Abdrücke. Einer ist kleiner. Als ob jemand mit einem Kind dort gesessen hätte.","There are two prints in the dry spot. One is smaller. As if someone had been sitting there with a child."]]},{id:"swing",t:[["Die Schaukel quietscht, wenn der Wind durch die Siedlung fährt. Wenigstens funktioniert noch etwas hier.","The swing creaks when the wind moves through the estate. At least something still works around here."],["Die Kette ist an einer Seite neu. Das silberne Glied passt nicht zum Rest.","One side of the chain is new. The silver link does not match the rest."],["Die Schaukel bewegt sich noch, obwohl der Wind nachgelassen hat. Vermutlich war es ein Stoss vom Bus.","The swing is still moving although the wind has dropped. Probably a jolt from the bus."],["Die neue Kette ist heute auf der anderen Seite. Vielleicht wird sie öfter repariert, als ich dachte.","The new chain is on the other side today. Perhaps it gets repaired more often than I thought."]]},{id:"phonebooth",t:[["Die Telefonkabine steht hier, seit ich denken kann. Früher musste man abends anstehen.","This phone box has been here as long as I can remember. People used to queue outside at night."],["Im Telefonbuch fehlen die letzten Seiten. Sauber herausgetrennt, nicht herausgerissen.","The last pages are missing from the phone book. Neatly cut out, not torn."],["Das Hörerkabel ist durchgeschnitten. Als ich die Tür öffne, höre ich trotzdem ein Freizeichen.","The receiver cord has been cut. When I open the door, I still hear a dialling tone."],["Das Freizeichen hört auf, sobald ich meinen Namen denke. Zufall. Ich bin nur müde.","The dialling tone stops as soon as I think my name. Coincidence. I am just tired."]]},{id:"parkedcar",t:[["Der alte Golf steht schon seit Wochen auf zwei Parkplätzen. Wenigstens kommt hier selten jemand vorbei.","The old Golf has been taking up two spaces for weeks. At least hardly anyone comes by."],["Im Auto liegt ein Kindersitz, aber sonst ist es ausgeräumt. Keine Karte, keine Tasche, nichts.","There is a child seat in the car, but everything else has been cleared out. No map, no bag, nothing."],["Die Scheiben sind von innen beschlagen. Der Wagen steht doch schon lange hier.","The windows are steamed up from the inside. The car has been here for ages, though."],["Auf dem Kindersitz liegt ein frischer Abdruck. Die Türen sind nach wie vor verriegelt.","There is a fresh impression on the child seat. The doors are still locked."]]},{id:"streetlamp",t:[["Die dritte Lampe flackert immer kurz, wenn ein Bus vorbeifährt. Vibrationen, vermutlich.","The third lamp flickers whenever a bus goes past. Vibrations, probably."],["Unter der Lampe liegen Mücken auf dem Trottoir. Die anderen Laternen haben keine.","There are insects on the pavement beneath the lamp. The other lights have none."],["Das Flackern folgt keinem Bus mehr. Es folgt mir bis zum nächsten Licht.","The flickering no longer follows any bus. It follows me as far as the next light."],["Wenn ich stehen bleibe, steht mein Schatten nicht still. Erst ein Atemzug später.","When I stop, my shadow keeps moving. Just for one breath."]]},{id:"trashcans",t:[["Die Tonnen stehen eine Woche zu früh draussen. Vermutlich hat wieder jemand den Kalender falsch gelesen.","The bins have been out a week early. Someone must have read the calendar wrong again."],["Auf unserer Tonne klebt ein Zettel: «Keine Zeitungen». Wer wirft denn bitte Zeitungen in den Restmüll?","There is a note on our bin: NO NEWSPAPERS. Who puts newspapers in the general waste anyway?"],["Der Zettel ist weg. Dafür liegt eine frische Zeitung obenauf. Noch vom selben Tag.","The note is gone. A fresh newspaper is lying on top instead. From the same day."],["Die Tonne ist leer. Trotzdem verschiebt sich der Deckel, wenn ich vorbeigehe. Vielleicht die Katze.","The bin is empty. Even so, the lid shifts when I walk past. Perhaps it is the cat."]]},{id:"busstop9",t:[["Linie 9, Richtung Lindenweg. Um diese Zeit kommt nur noch Daniel.","Route 9 towards Lindenweg. Daniel is the only driver at this hour."],["Im Fahrplan ist der letzte Kurs durchgestrichen. Mit Kugelschreiber, nicht von der Verwaltung.","The last service has been crossed out on the timetable. In ballpoint, not by the transport company."],["Die Durchsage am anderen Ende der Strasse nennt unsere Haltestelle. Hier gibt es gar keine Durchsage.","The announcement at the other end of the street names our stop. There is no announcement system here."],["Der Fahrplan zeigt für morgen eine Haltestelle mehr. Der Name ist zu klein, um ihn zu lesen.","The timetable shows one extra stop tomorrow. The name is too small to read."]]},{id:"doorbells",t:[["Die Hälfte der Klingelschilder ist unleserlich. Alle kennen hier trotzdem alle.","Half the doorbell labels are illegible. Everyone here still knows everyone else."],["Unter meinem Namen schaut ein älteres Schild hervor. Derselbe Nachname, andere Schrift.","An older label sticks out from under mine. Same surname, different handwriting."],["Eine Klingel ist warm. Als hätte jemand lange daraufgedrückt.","One of the bells is warm. As if someone had been holding it down."],["Das alte Schild liegt heute über meinem. Mein Name steht noch darunter. Nur etwas verschoben.","The old label is on top of mine today. My name is still underneath. Just shifted slightly."]]},{id:"cat",t:[["Die Katze vom Haus nebenan sitzt auf dem Briefkasten. Sie wartet wohl wieder auf die Nachbarin.","The cat from next door is sitting on the letterbox. Probably waiting for the neighbour again."],["Sie lässt sich nicht streicheln, aber sie folgt mir bis zur Treppe. Ein faires Geschäft.","She will not let me stroke her, but she follows me to the stairs. A fair arrangement."],["Die Katze sitzt heute mit dem Rücken zum Haus. Sie schaut zur Telefonkabine.","The cat is facing away from the house today. She is watching the phone box."],["Als ich näher komme, macht sie einen weiten Bogen um etwas auf dem Weg. Ich sehe dort nichts.","When I approach, she takes a wide berth around something on the path. I cannot see anything there."]]},{id:"streetair",t:[["Regen, nasses Laub, kalter Asphalt. Nach der Schicht riecht selbst die frische Luft nach Bodenreiniger.","Rain, wet leaves, cold tarmac. After a shift, even fresh air smells of floor cleaner."],["Vom Wald her riecht es nach Harz. Der Lindenweg liegt genau richtig dafür.","There is a smell of resin from the woods. Lindenweg is in just the right place for it."],["Der Regen hat kurz aufgehört. Die Strasse klingt jetzt weiter als sonst.","The rain has stopped for a moment. The street sounds wider than usual now."],["Ich atme aus und sehe meinen Atem nicht. Es ist doch kalt genug dafür.","I breathe out and cannot see my breath. It is certainly cold enough."]]}],Hc=(t,e)=>{let n=0;return()=>{const a=T.flags,i=zT.find(s=>s.id===t).t;if(a["st_"+t+"_n"]!==T.ch){a["st_"+t+"_n"]=T.ch;const s=a["st_"+t]=Math.min((a["st_"+t]??-1)+1,i.length-1);L(...i[s])}else L(...e[Math.min(n++,e.length-1)])}},os=[36,-9,92,22],dh=[62,-5.2],PT=t=>{t.room({id:"lane",r:os,h:10,indoor:!1,color:[1,.86,.62],amb:[.15,.175,.24],step:"asphalt",gain:4.2});for(const e of[46,60.5,76])eu(t,"lane",e,1.3,5.6,1,{p:1.4});eu(t,"lane",70,14.5,3.6,.5,{p:.7,g:1}),t.lamp("lane",dh[0],dh[1]-.2,{y:2.75,g:2,p:.55,r:3,w:.7,d:.2})};function NT(t){const e=t.byId.lane.idx,n=new gt(14),a=(d,f,m,p,b,g=0,v=1.6,M)=>t.g(d).quad([f,g,b],[p-f,0,0],[0,0,m-b],{room:e,seg:v,tint:M});a("concrete",os[0],-5.4,os[2],1.9,0,1.6,[.8,.8,.8]),a("asphalt",os[0],1.9,os[2],8.1),a("concrete",os[0],8.1,os[2],10.2,0,1.6,[.8,.8,.8]),a("grass",os[0],10.2,os[2],22);for(const[d,f]of[[14,36],[92,142]])a("concrete",d,-5.4,f,1.9,0,8,[.8,.8,.8]),a("asphalt",d,1.9,f,8.1,0,8),a("grass",d,8.1,f,70,0,8);a("grass",os[0],22,os[2],70,0,8);for(const d of[1.9,8.1])t.box("concrete","lane",78,0,d,128,.12,.2,{solid:!1,tint:[1.1,1.1,1.1]});for(let d=15;d<130;d+=3)t.box("plain","lane",d,.004,5,1.5,.008,.12,{solid:!1,faces:"u",tint:[.75,.75,.68]});a("asphalt",66,10.2,74,19,.006);const i=(d,f,m,p,b,g)=>{const v=new gt(b),M=f-d,I=(d+f)/2,E=m*2.9+1,x=-5.4;t.g(p).quad([d,0,x],[M,0,0],[0,E,0],{room:e,seg:1.6,tint:g}),t.box("concrete","lane",I,0,x,M,.7,.14,{solid:!1,tint:[.62,.62,.6]}),t.box("concrete","lane",I,E,x,M+.3,.22,.7,{solid:!1,tint:[.7,.7,.66]}),t.solid(I,x-.4,M,1,0,4);const k=Math.floor(M/2.7);for(let w=0;w<m;w++)for(let A=0;A<k;A++){const R=d+(A+.5)*M/k,D=1.15+w*2.9;if(w===0&&Math.abs(R-dh[0])<1.9)continue;const N=v.chance(.16),z=N?v.pick([[1.15,.82,.42],[.95,.75,.5],[.5,.62,.95]]):[.035,.04,.05];t.g(N?"plain":"glass").quad([R-.55,D,x+.012],[1.1,0,0],[0,1.4,0],{room:e,tint:z,glow:N?3:void 0,seg:0});for(const P of[-1,1])t.box("plain","lane",R+P*.55,D-.02,x+.02,.07,1.46,.08,{solid:!1,tint:[.62,.6,.54]});for(const P of[0,.94,1.4])t.box("plain","lane",R,D+P-.02,x+.02,1.14,.06,.07,{solid:!1,tint:[.62,.6,.54]});t.box("plain","lane",R,D,x+.02,.05,1.4,.06,{solid:!1,tint:[.62,.6,.54]}),t.box("concrete","lane",R,D-.1,x+.1,1.3,.07,.24,{solid:!1}),N&&v.chance(.5)&&t.box("fabric","lane",R+v.pick([-.3,.3]),D,x+.02,.5,1.36,.02,{solid:!1,tint:[.5,.4,.3]})}for(const w of[d+.1])t.g("metalDark").rod([w,0,x+.1],[w,E,x+.1],.055,8,{room:e})};t.byId.lane.lv[3]=1,i(52,72,4,"brick",3),i(72,84,3,"plaster",5,[.42,.42,.38]),i(84,104,4,"brick",7,[.8,.75,.7]),i(104,134,3,"plaster",8,[.36,.36,.34]),i(40,52,3,"plaster",9,[.45,.4,.34]),i(20,40,4,"brick",11,[.85,.8,.8]),i(14,20,3,"plaster",12,[.34,.34,.33]);const[s,r]=dh;t.box("concrete","lane",s,0,r+.35,2,.1,1,{solid:!1}),t.box("metalDark","lane",s,2.6,r+.3,2.4,.09,1.2,{solid:!1}),t.g("door").quad([s-.5,.1,r+.02],[1,0,0],[0,2.15,0],{room:e,fit:!0});for(const d of[-1,1])t.box("woodDark","lane",s+d*.56,.1,r,.12,2.25,.16,{solid:!1});t.box("woodDark","lane",s,2.25,r,1.24,.14,.16,{solid:!1}),t.sign("lane","14",s+.95,1.95,r-.17,.3,.3,"s","#27425e","#f4f4ee"),ue(t,"upstairs",s,1.2,r+.05,1.1,2.2,.25,["Hineingehen und hinauffahren","Go in and take the lift up"],()=>h.sys.lift?.(!0),{reach:2.6});{const d=new re(t,"lane",s-1.1,r-.14);d.box("metal",0,1.1,0,.34,.62,.05,{tint:[1,.95,.8]});for(let f=0;f<6;f++)d.box("plain",-.06,1.16+f*.088,.028,.18,.05,.006,{tint:[.9,.88,.78],bev:0}).ball("metal",.1,1.185+f*.088,.03,.016,[1.2,1.2,1.2],.016,.008)}ue(t,"doorbells",s-1.1,1.4,r-.1,.4,.7,.12,["Klingelschilder","Doorbells"],Hc("doorbells",[["Sechs Klingeln. Fünf Namen. Bei «Berger» steht darunter noch einer, durchgestrichen.",'Six bells. Five names. Under "Berger" there is another one, crossed out.'],["Der durchgestrichene Name ist auch «Berger».",'The crossed-out name is also "Berger".']])),yy(t,"lane",79.2,.7,0,"LINDENWEG"),ue(t,"busstop9",79.2,1.2,.4,2.8,2.2,1.4,["Fahrplan lesen","Read the timetable"],()=>L("Linie 9, Altenau nach Blackwood. Hin alle dreissig Minuten. Für die Rückfahrt gibt es keine Spalte.","Line 9, Altenau to Blackwood. Every thirty minutes out. There is no column for the way back."),{reach:3});{const d=new re(t,"lane",56.2,-4.3);for(let f=0;f<4;f++)d.box("wood",0,.44,-.16+f*.11,1.7,.035,.09);for(const f of[.62,.76])d.box("wood",0,f,-.24,1.7,.1,.03);for(const f of[-.7,.7])d.rod("metalDark",[f,0,.16],[f,.44,.16],.025).rod("metalDark",[f,0,-.2],[f,.88,-.26],.025);d.solid(1.7,.5,.5)}const o=[["Kalte Luft. Regen auf Asphalt. Oben brennt noch Licht in meiner Küche.","Cold air. Rain on tarmac. The light is still on in my kitchen up there."],["Drei Atemzüge lang ist alles normal.","For three breaths, everything is normal."],["Jemand hat meinen Vorhang bewegt. Ich wohne allein.","Somebody moved my curtain. I live alone."],["Der Regen setzt für eine Sekunde aus. Überall gleichzeitig.","The rain stops for one second. Everywhere at once."]],l=Hc("streetair",o);ue(t,"bench",56.2,.7,-4.2,1.7,.9,.5,["Hinsetzen und Luft schnappen","Sit down and get some air"],()=>me(async()=>{const d=h.pl;if(d.seat)return;d.seat={x:56.2,y:1.16,z:-4.05,yaw:Math.PI},d.yaw=Math.PI,d.pitch=0,S.play("breath",{v:.25}),d.stamina=1,await y(1.6),l();let f=0;await Q(m=>(f+=m)>1&&["fwd","back","left","right","use"].some(p=>_e.down(p))||!!h.bot),d.seat=null,d.x=56.2,d.z=-3.5}));{const d=new re(t,"lane",48.3,-4.4),f=[.75,.62,.1];for(const m of[-1,1])for(const p of[-1,1])d.box("metal",m*.44,0,p*.44,.07,2.3,.07,{tint:f});d.box("metal",0,2.3,0,1.02,.16,1.02,{tint:f}).box("metalDark",0,0,0,.95,.05,.95).box("metal",0,0,-.44,.9,2.3,.04,{tint:[.5,.5,.5]}).box("metalDark",0,1.05,-.34,.4,.6,.16).lathe("metal",-.1,1.2,-.25,[[.05,0],[.05,.02]]).rod("plain",[-.26,1.25,-.24],[-.26,1.48,-.24],.022,[.05,.05,.05]),t.solid(48.3,-4.4,1,1,0,2.3,!0);for(const m of[-1,1]){const p=new Jt(new wa(.84,2.1),ba(ys("glass"),{opacity:.2,side:ua}));p.position.set(48.3+m*.44,1.15,-4.4),p.rotation.y=Math.PI/2,p.material.lit.value.set(.5,.55,.6),t.scene.add(p)}}{let d=0;ue(t,"phonebooth",48.3,1.3,-3.98,.9,2,.3,["Hörer abnehmen","Pick up the receiver"],()=>{S.play("key",{v:.6});const f=[["Freizeichen. Es klingt nach Atem, der sich Mühe gibt.","A dial tone. It sounds like breath trying its best."],["«… Kunde vierhundertelf. Bitte bleiben Sie in der Nähe.»",'"… customer four hundred and eleven. Please stay nearby."'],["Tot. Das Kabel ist durchgeschnitten. Seit Jahren, dem Rost nach.","Dead. The cord has been cut. Years ago, by the rust."]];d===1&&S.play("reverseTalk",{v:.3}),L(...f[Math.min(d++,2)])})}for(const[d,f,m]of[[50.5,3,[.32,.08,.07]],[55.8,3,[.16,.2,.3]],[69.5,3,[.42,.42,.4]],[86.4,3,[.1,.17,.13]]])t.mesh($m(m),d,0,f,{ry:Math.PI/2}),t.solid(d,f,4.1,1.75,0,1.4);ue(t,"parkedcar",55.8,.9,3,3.6,1.2,1.9,["Parkiertes Auto","Parked car"],Hc("parkedcar",[["Die Scheiben sind von innen beschlagen.","The windows are fogged up from the inside."],["Jemand hat von innen eine Fünf auf das Glas gemalt.","Someone has drawn a five on the glass from the inside."]])),t.data.bins=[wy(new re(t,"lane",74.4,-4.4),[.2,.32,.42])],s1(new re(t,"lane",58,-4.6),[.24,.34,.26]),t.solid(58,-4.6,.4,.4,0,.7),ue(t,"trashcans",74.4,.8,-4,1.6,1.2,.5,["Container","Dumpster"],(()=>{const d=Hc("trashcans",[["Obenauf liegt ein Kassenbon. Blackwood Market. Datum von morgen.","There is a receipt on top. Blackwood Market. Tomorrow's date."]]);return()=>{const f=t.data.bins[0];f.want||(f.to(1),me(async()=>{await y(.8),d(),await y(3.2),f.to(0,2.6)}))}})());{const d=new re(t,"lane",70,14.8);for(const p of[-1.7,1.7])d.rod("metal",[p,0,-.8],[p,2.4,0],.04,[.6,.2,.15]).rod("metal",[p,0,.8],[p,2.4,0],.04,[.6,.2,.15]);d.rod("metal",[-1.8,2.4,0],[1.8,2.4,0],.045,[.6,.2,.15]);const f=[-.75,.75].map(p=>t.mesh([["metalDark",g=>{for(const v of[-.2,.2])g.rod([v,0,0],[v,-1.85,0],.008,5)}],["wood",g=>g.box(0,-1.9,0,.46,.04,.2)]],70+p,2.4,14.8));let m=0;t.updaters.push(p=>{m+=p;const b=qn(h.pl.x,h.pl.z,70,14.8)<4.2?0:1;f.k=(f.k??1)+(b-(f.k??1))*Math.min(1,p*(b?.2:6)),f[0].rotation.x=Math.sin(m*2.1)*.42*f.k}),Yn(t,"swing",70,1.2,14.8,3.2,2,.6,["Schaukel","Swing"],["Sie hat sofort aufgehört, als ich kam.","It stopped the moment I got here."],["Der Sitz ist trocken. Es regnet seit Stunden.","The seat is dry. It has been raining for hours."]),d.box("wood",-5.5,0,1.2,2.2,.28,.1).box("wood",-5.5,0,3.4,2.2,.28,.1).box("wood",-6.6,0,2.3,.1,.28,2.2).box("wood",-4.4,0,2.3,.1,.28,2.2),a("cardboard",63.4,16,65.6,18.2,.02,.8,[.8,.75,.6])}for(let d=36;d<92;d+=2){t.g("metalDark").rod([d,0,20.6],[d,1.5,20.6],.03,6,{room:e});for(const f of[.5,.95,1.4])t.g("metalDark").rod([d,f,20.6],[d+2,f,20.6],.012,5,{room:e})}t.solid(64,21,58,.8,0,3,!0),S0(t,"lane",[[42,12.5,1.1],[51,13.4,1.2],[60,12.2,1],[80,13,1.25],[88,12.4,1.1]]);const u=[];for(let d=0;d<230;d++)u.push([n.r(14,134),n.r(22.5,52),n.r(.9,1.7)]);S0(t,"lane",u,!1);for(const d of[-1,1]){const f=d<0?40:90;ep(new re(t,"lane",f,5,Math.PI/2)),t.solid(f-.4*-d,6,.5,36,0,3,!0);for(const m of[-2.6,9.4]){const p=new re(t,"lane",f,m,Math.PI/2);for(const b of[.35,.75])p.box("warn",0,b,0,3.6,.2,.04,{fit:!0,seg:0});for(const b of[-1.6,1.6])p.box("metalDark",b,0,0,.06,1.1,.06)}t.sign("lane",O(`STRASSE GESPERRT
 UNTERSPÜLUNG`,`ROAD CLOSED
-SUBSIDENCE`),f,1.25,7.4,1.5,.5,d<0?"e":"w","#d0aa18","#111")}md(t,"lane",60,31,[42,-5,88,9.8]);{const d=[.09,.085,.09],f=t.mesh([["fabric",p=>{p.ball(0,.13,0,.1,.14,.13,12,{tint:d}).ball(0,.3,.07,.062,.055,.06,12,{tint:d});for(const b of[-1,1])p.rod([b*.035,.33,.07],[b*.045,.385,.065],.02,6,{tint:d,r2:.002});p.rod([.05,.05,-.1],[.2,-.05,-.12],.018,6,{tint:d})}],["plain",p=>{for(const b of[-1,1])p.ball(b*.024,.31,.124,.009,.009,.004,8,{tint:[2.2,2,.5]})}]],58,.73,-4.6);let m=!1;Yn(t,"cat",58,.95,-4.6,.4,.5,.4,["Katze","Cat"],["Sie sieht nicht mich an. Sie sieht über meine Schulter.","It is not looking at me. It is looking over my shoulder."]),t.updaters.push(()=>{if(m||h.pl.x<40)return;qn(h.pl.x,h.pl.z,58,-4.6)<1.15&&(m=!0,f.visible=!1,t.rmI("cat"),S.play("twig",{at:{x:58,y:.5,z:-4.6},v:.4}))})}{const d=t.mesh($m([.13,.13,.15]),140,0,6.6,{ry:-Math.PI/2});d.visible=!1;let f=9,m=!1;const p=new Jt(new wa(7,3),new Vi({color:16769704,transparent:!0,opacity:.16,depthWrite:!1,blending:w0,map:CT()}));p.rotation.x=-Math.PI/2,p.visible=!1,t.scene.add(p),t.updaters.push(b=>{if(h.pl.x<40){m=!1,d.visible=p.visible=!1,S.stop("lanecar");return}if(!m){(f-=b)<0&&h.pl.z<4.8&&(m=!0,d.position.x=138,d.visible=p.visible=!0,S.loop("lanecar","engine",{v:.5,at:{x:138,y:.6,z:6.6}}));return}h.pl.z>4.6&&h.pl.z<9&&h.pl.x<d.position.x&&d.position.x-h.pl.x<14||(d.position.x-=b*13),p.position.set(d.position.x-5.4,.03,6.6),S.loops.get("lanecar")?.move({x:d.position.x,y:.6,z:6.6}),d.position.x<16&&(m=!1,d.visible=p.visible=!1,S.stop("lanecar"),f=ke.r(25,60))})}}let Nf;const CT=()=>{if(Nf)return Nf;const t=document.createElement("canvas");t.width=128,t.height=64;const e=t.getContext("2d"),n=e.createRadialGradient(112,32,2,80,32,60);return n.addColorStop(0,"#fff"),n.addColorStop(1,"#000"),e.fillStyle=n,e.fillRect(0,0,128,64),Nf=new Wp(t)};function LT(t){T.ch<1||h.nightActive||!ke.chance(.6)||me(async()=>{if(await y(ke.r(5,14)),h.pl.x<40||h.lv!==t)return;const e=h.pl.x+ke.pick([-9,9]),n=xe("watcher",Math.max(43,Math.min(87,e)),12,Math.PI,{npc:T.ch>=4?"double":"nameless",copy:!0});n.noBlink=!0,n.stiff=!0;let a=0;await Q(i=>{n.lookAt={x:h.pl.x,y:1.6,z:h.pl.z},n.faceTo(h.pl.x,h.pl.z);const s=qn(n.x,n.z,h.pl.x,h.pl.z),r=Math.cos(h.pl.yaw-Math.atan2(-(n.x-h.pl.x),-(n.z-h.pl.z)));return r>.9&&(a+=i),h.pl.x<40||s<7||a>2.2&&r<.3||a>9}),n.remove()})}function BT(){const t=new Zs("home"),e=[1,.82,.55];t.room({id:"street",r:[-16,-9,-0,19],h:9,indoor:!1,color:[1,.8,.5],amb:[.05,.06,.09]}),t.room({id:"living",r:[0,3,5,7],gain:2.5,h:2.6,floor:"wood",wall:"wallpaper",ceil:"plaster",color:e,step:"wood",reverb:.06}),t.room({id:"kitchen",r:[0,0,5,3],gain:2.5,h:2.6,floor:"floorTile",wall:"plaster",ceil:"plaster",color:[.95,1,.85],step:"tile",reverb:.1,walls:"nwe"}),t.room({id:"hall",r:[5,2.4,9,3.8],gain:2.5,h:2.6,floor:"wood",wall:"wallpaper",ceil:"plaster",color:e,step:"wood",reverb:.08}),t.room({id:"bath",r:[5,0,7.8,2.4],gain:2.5,h:2.6,floor:"bathTile",wall:"bathTile",ceil:"plaster",color:[.9,1,.95],step:"tile",reverb:.35}),t.room({id:"bed",r:[5,3.8,9,7],gain:2.5,h:2.6,floor:"carpet",wall:"plaster",ceil:"plaster",color:e,step:"carpet",reverb:.04}),t.room({id:"stairs",r:[9,1,12.4,5.2],gain:2.5,h:2.9,floor:"concrete",wall:"plasterGreen",ceil:"concrete",color:[.95,1,.8],step:"concrete",reverb:.4}),PT(t),t.byId.living.walls="nsew",t.open("x",3,2.85,4.3,2.3),t.open("z",0,5,1.8,2.2,.8),t.open("z",5,3.39,.76),t.open("x",2.4,6.3,.85),t.open("x",3.8,7,.85),t.open("z",9,3.1,.95),t.open("z",0,1.5,1,2.1,1.1),t.lamp("living",2.5,5,{p:.85,w:.3,d:.3,r:3}),t.lamp("living",.5,6.5,{y:1.35,g:1,p:.5,w:.1,d:.1,r:2}),t.lamp("kitchen",2.5,1.4,{p:.85,w:.9,r:3}),t.lamp("hall",7,3.1,{p:.7,w:.2,d:.2,r:2.4}),t.lamp("bath",6.4,1.2,{p:.9,w:.4,r:2.6}),t.lamp("bed",7,5.4,{p:.75,w:.25,d:.25,r:2.8}),t.lamp("bed",6.02,6.525,{y:2.02,p:.5,w:.08,d:.08,r:2,mesh:!1}),t.g("metalDark").rod([5.7,2.05,6.525],[5.98,2.12,6.525],.008,6,{room:t.byId.bed.idx}).lathe(6.02,2.03,6.525,[[.07,0],[.05,.06],[.018,.1],[.001,.105]],14,{room:t.byId.bed.idx}),t.g("plain").ball(6.02,2.045,6.525,.03,.026,.03,10,{room:t.byId.bed.idx,glow:0}),t.lamp("stairs",10.7,3,{p:.7,w:.3,d:.3}),t.lamp("street",-5,5,{y:1.5,g:2,p:2,r:5,w:.4,d:.4}),t.byId.living.lv[1]=0,t.buildRooms();const n=t.byId.street.idx;t.g("asphalt").quad([-16,-6,19],[16,0,0],[0,0,-28],{room:n,seg:2}),t.g("skyline").quad([-13,-7,19],[0,0,-28],[0,13,0],{room:n,glow:2,fit:!0,tint:[.42,.42,.5]}),t.box("metalDark","street",-5,-6,5,.1,7.4,.1,{solid:!1});for(const d of[-3,1,8,12])t.g("tree").quad([-9,-6.2,d+1.5],[0,0,-3],[0,6.2,0],{fit:!0,room:n});NT(t),ku(new re(t,"living",2.6,6.45,Math.PI),1.95),ue(t,"sofa",2.6,.5,6.4,1.8,.5,.7,["Sofa","Sofa"],()=>L("Hier ist man schnell einmal zwei Stunden älter.","Sit down here and you are suddenly two hours older.")),aa(new re(t,"living",2.6,5.15),1,.55,.38,"woodDark"),t.g("plain").lathe(2.85,.38,5.1,[[.032,0],[.038,.01],[.038,.09],[.034,.09]],14,{room:t.byId.living.idx,tint:[.3,.42,.6]}),t.box("plain","living",2.4,.38,5.2,.24,.012,.3,{solid:!1,tint:[.8,.78,.7]}),t.box("woodDark","living",2.4,0,3.35,1.2,.45,.45);for(const d of[2.1,2.7])t.box("woodDark","living",d,.06,3.585,.55,.34,.02,{solid:!1,tint:[1.2,1.15,1.1]});ch(new re(t,"living",2.4,3.36,0,.45),[.32,.3,.3]),t.box("metalDark","living",2.4,.5,3.45,.72,.52,.24,{solid:!1,bev:.03});for(const d of[-1,1])t.g("metal").rod([2.4,1.02,3.36],[2.4+d*.28,1.5,3.3],.005,5,{room:t.byId.living.idx});t.data.tv={on:!1,prog:0},oh(t,2.36,.765,3.576,.54,.4,0,(d,f,m,p)=>h.sys.tv?.draw(d,f,m,p,t.data.tv),8),ue(t,"tv",2.4,.75,3.4,.75,.6,.45,()=>t.data.tv.on?["Umschalten / aus","Change channel / off"]:["Fernseher einschalten","Turn on TV"],()=>h.sys.tv?.toggle(t.data.tv),{on:()=>t.power>0}),Os(new re(t,"living",4.6,6.2,-Math.PI/2),1.3,.7,.74,"wood"),ch(new re(t,"living",4.74,6.2,-Math.PI/2,.74)),t.box("plain","living",4.42,.74,6.2,.16,.025,.44,{solid:!1,tint:[.8,.77,.68]}),t.g("plain").soft(4.4,.74,5.84,.1,.035,.065,{room:t.byId.living.idx,tint:[.8,.77,.68],e:.7}),oh(t,4.603,.965,6.2,.34,.27,-Math.PI/2,(d,f,m)=>{d.fillStyle=t.power>0?"#123":"#020202",d.fillRect(0,0,f,m),t.power>0&&(d.fillStyle="#9ab",d.fillRect(8,8,60,6),d.fillRect(8,20,74,3),d.fillRect(8,27,66,3),d.fillRect(8,34,70,3),d.fillStyle="#c33",d.fillRect(8,48,30,10))},1),ue(t,"homepc",4.6,.95,6.2,.45,.5,.5,["Computer","Computer"],()=>L("Fünf offene Tabs. Alle heissen «Jobs».",'Five open tabs. All of them say "jobs".'));const a=t.mesh([["wood",ho]],3.98,0,6.2,{ry:Math.PI/2});t.data.chair=a;{const d=t.block(3.98,6.2,.34),f=a.position;t.updaters.push(()=>{d.on=a.visible,d.x0=f.x-.17,d.x1=f.x+.17,d.z0=f.z-.17,d.z1=f.z+.17})}ue(t,"chair",4,.5,6.2,.5,1,.5,["Stuhl","Chair"],null);const i=T.ch>=4&&!T.flags.photoSeenRight?"fam2":"fam1",s={...yu,age:7,small:!0,tired:!1,seed:317,top:"#a33"},r={skin:"#cba88e",hair:"#5a3a24",hs:"long",fem:!0,age:40,top:"#47a",seed:61},o={skin:"#c49a7a",hair:"#2a211a",hs:"short",age:44,top:"#552",seed:97};rh(i,i==="fam2"?[r,s,{...s,seed:317},o]:[r,s,o]),t.box("woodDark","living",1.1,1.3,6.975,.56,.44,.03,{solid:!1}),t.poster("living",i,1.1,1.335,6.955,.48,.37,"n"),ue(t,"famphoto",1.1,1.5,6.95,.56,.45,.12,["Familienfoto","Family photo"],()=>h.sys.famPhoto?.());{const d=new re(t,"living",.5,6.5);d.lathe("metalDark",0,0,0,[[.15,0],[.15,.02],[.03,.04],[.014,.06],[.014,1.2]],[.8,.7,.5],18).lathe("fabric",0,1.18,0,[[.2,0],[.13,.3]],[1.6,1.4,1],22),d.solid(.28,.28,1.4)}ue(t,"lampL",.5,1.2,6.5,.35,.5,.35,["Stehlampe","Floor lamp"],()=>{const d=t.byId.living;d.lv[1]=d.lv[1]?0:1,S.play("key")}),t.data.clock=V0(t,4.66,1.95,3.02,0),T.upg.rug&&t.box("rug","living",2.6,.004,5.2,2.6,.01,1.7,{solid:!1,faces:"u",fit:!0}),T.upg.plant&&(aa(new re(t,"living",4.74,3.42),.44,.34,.62,"woodDark"),t.solid(4.74,3.42,.44,.34,0,.62),d1(new re(t,"living",4.74,3.42),.62),Yn(t,"bonsai",4.74,.85,3.42,.42,.5,.32,["Bonsai","Bonsai"],["Eine chinesische Ulme. Zwölf Jahre alt, sagt das Etikett. Giessen, drehen, in Ruhe lassen.","A Chinese elm. Twelve years old, says the label. Water it, turn it, leave it alone."],["Jemand hat einen Ast geschnitten. Sauber. Ich habe gar keine Schere.","Someone has cut a branch. Neatly. I do not own any shears."])),T.upg.radio&&(jl(new re(t,"living",3.36,3.3)),c1(new re(t,"living",3.36,3.32,0,.6)),ue(t,"homeradio",3.36,.74,3.32,.4,.32,.25,["Radio","Radio"],()=>h.sys.radio?.toggle())),T.upg.lamp&&(u1(new re(t,"hall",8.68,2.58)),t.lamp("hall",8.6,2.62,{y:1.1,g:2,p:.5,r:2,mesh:!1}),Yn(t,"nightlamp",8.68,.8,2.58,.26,1,.26,["Nachtlicht","Night light"],["Läuft mit eigenem Akku. Beruhigend.","Runs on its own battery. Reassuring."]));const l=new Jt(new wa(1.8,1.4),ba(ys("glass"),{opacity:.1,side:ua}));l.position.set(0,1.5,5),l.rotation.y=Math.PI/2,t.scene.add(l),t.box("wood","living",.02,.8,5,.06,1.4,.05,{solid:!1}),t.data.curtain=!1;const c=t.mesh([["fabric",d=>d.box(0,.55,0,.06,1.8,2.1,{tint:[.9,.75,.6]})]],.1,0,5);c.visible=!1,t.data.setCurtain=d=>{c.visible=d,t.data.curtain=d},ue(t,"window",.05,1.5,5,.25,1.4,1.8,()=>T.upg.curtains?t.data.curtain?["Vorhang öffnen","Open curtain"]:["Vorhang zuziehen","Close curtain"]:["Fenster","Window"],()=>{T.upg.curtains?(t.data.setCurtain(!t.data.curtain),S.play("paper"),T.flags.curtain=t.data.curtain):h.sys.window?.()}),h1(new re(t,"kitchen",3.2,.32),3),ue(t,"sink",4.2,.95,.35,.6,.2,.5,["Spüle","Sink"],()=>S.play("stepWet")),ue(t,"stove",2.4,.95,.35,.7,.2,.5,["Etwas kochen","Cook something"],null),ue(t,"drawerK",3.3,.7,.66,.6,.2,.1,["Schublade","Drawer"],()=>{T.items.includes("torch")?L("Gummibänder, Batterien ohne Strom, ein Geburtstagskerzenstummel.","Rubber bands, dead batteries, the stump of a birthday candle."):h.sys.giveTorch?.()}),l1(new re(t,"kitchen",1,.4)),ue(t,"fridgeH",1,1,.78,.7,1.6,.12,["Kühlschrank","Fridge"],()=>h.sys.homeFridge?.()),aa(new re(t,"kitchen",4.3,2.2),.8,.8);for(let d=0;d<4;d++)t.box("plain","kitchen",4.2+d*.07,.742+d*.003,2.15+d%2*.08,.11,.003,.22,{solid:!1,bev:0,tint:[.88,.86-d*.05,.78-d*.06]});t.mesh([["wood",ho]],3.62,0,2.2,{ry:Math.PI/2-.25}),t.block(3.62,2.2,.34),ue(t,"bills",4.3,.82,2.2,.6,.15,.6,["Rechnungen","Bills"],()=>h.sys.bills?.()),t.sign("kitchen",O("MAHNUNG","FINAL NOTICE"),4.99,1.4,1.4,.34,.42,"w","#e8e2d0","#a22",void 0,8),o1(new re(t,"bath",6.4,.28)),t.solid(6.4,.28,.6,.45,0,.9),t.box("rug","bath",6.4,.002,.95,.8,.014,.5,{solid:!1}),t.data.mirror=ih(t,6.4,1.55,.03,.7,.8,0),t.data.steam=_w(t,"bath",6.4,1.55,.03,.7,.8),ue(t,"bathmirror",6.4,1.55,.1,.7,.8,.15,["Spiegel","Mirror"],()=>h.sys.homeMirror?.()),Qd(new re(t,"bath",5.45,.9),.8,1.7),t.g("metal").rod([5.87,2.02,0],[5.87,2.02,1.8],.012,8,{room:t.byId.bath.idx});{const d={room:t.byId.bath.idx,tint:[1.25,1.3,1.25]},f=72,m=[.2,.23,.6,1.2,1.75,1.97],p=v=>m.map((M,I)=>Array.from({length:f+1},(E,x)=>[5.885+Math.sin(x*.56+Math.sin(x*.13)*.8)*(.014+.012*I/5)+v,M+(I<2?Math.sin(x*.21)*.008:0),1.77-x/f*.66])),b=(v,M)=>[v*2.4,M*3];t.g("fabric").grid(p(.003),b,{...d}).grid(p(-.003),b,{...d,flip:!0});for(let v=0;v<8;v++)t.g("metal").rod([5.87,2.035,1.76-v*.09],[5.882,1.955,1.76-v*.09],.005,6,{room:d.room});t.box("plain","bath",5.03,1.02,.16,.06,.02,.16,{solid:!1,tint:[.8,.82,.8]});const g=new re(t,"bath",5.3,.055);g.box("metal",0,1.05,0,.34,.012,.1),g.lathe("plain",-.09,1.062,0,[[.028,0],[.03,.01],[.03,.13],[.014,.15],[.014,.175]],[.35,.5,.42],14).lathe("plain",.02,1.062,.005,[[.024,0],[.024,.15],[.02,.16],[.001,.162]],[.78,.7,.5],14).soft("plain",.11,1.062,0,.08,.05,.06,[.85,.75,.35],{e:.5})}ue(t,"shower",5.45,.8,.9,.8,1,1.6,["Duschen","Take a shower"],null),r1(new re(t,"bath",7.42,1.5,-Math.PI/2)),_d(new re(t,"bed",7.95,6.1,-Math.PI/2),1.45,1.95),ue(t,"bed",7.8,.45,6.1,1.6,.3,1.4,["Bett","Bed"],null),$d(new re(t,"bed",5.36,6.2,Math.PI/2)),ue(t,"wardrobe",5.6,1,6.2,.3,1.9,1.2,["Schrank","Wardrobe"],null),t.box("woodDark","bed",5.704-.009,.27,6.525,.012,1.5,.5,{solid:!1,tint:[.7,.68,.66]}),t.data.wardrobe=ih(t,5.704,1.02,6.525,.46,1.44,Math.PI/2,4.2),t.box("woodDark","bed",8.7,0,4.9,.42,.5,.4);for(const d of[.06,.28])t.box("woodDark","bed",8.48,d,4.9,.02,.19,.35,{solid:!1,tint:[1.2,1.15,1.1]}),t.g("metal").ball(8.46,d+.1,4.9,.013,.013,.013,8,{room:t.byId.bed.idx});if(t.box("plain","bed",8.72,.5,4.9,.07,.08,.15,{solid:!1,tint:[.1,.1,.11]}),t.sign("bed","03:17",8.684,.515,4.9,.13,.05,"w","#100","#e02a1a",1,5),ue(t,"nightstand",8.7,.55,4.9,.4,.2,.4,["Nachttisch","Nightstand"],()=>L("Der Wecker, den Papa mir geschenkt hat. Er steht seit Jahren auf 03:17. Batterie leer, dachte ich immer.","The alarm clock Dad gave me. It has said 03:17 for years. Dead battery, I always assumed.")),t.door("homefront","z",9,3.1,.95,{tex:"door",locked:!0,dir:-1,sw:1.5}),t.door("bath","x",2.4,6.3,.85,{dir:-1,sw:1.45}),t.door("bedroom","x",3.8,7,.85,{dir:1}),T.upg.lock){const d=new Gn("metal");mT(d);const f=t.getD("homefront"),m=ba("metal"),p=new Jt(d.build(),m);p.position.set(.95-.1,1.32,-.03),f.mesh.children[0].add(p),f.mats.push(m)}ue(t,"peephole",8.93,1.58,3.1,.12,.16,.2,["Durch den Türspion schauen","Look through the peephole"],()=>h.sys.peephole?.(),{pri:1}),t.box("metalDark","stairs",12.25,1,2.2,.2,.7,1.5,{solid:!1,tint:[1.2,1.2,1.1]}),ue(t,"mailbox",12.2,1.35,2.2,.25,.7,1.5,["Briefkasten","Mailbox"],null),t.sign("stairs","BERGER",12.13,1.5,2.2,.3,.1,"w"),ue(t,"downstairs",10.7,1.2,5.05,1.5,2.2,.3,["Mit dem Lift hinunter","Take the lift down"],()=>h.sys.lift?.(!1),{reach:2.8});{const d=new re(t,"stairs",10.7,5.17,Math.PI);for(const f of[-1,1])d.box("metal",f*.33,.02,-.02,.65,2.1,.03,{tint:[.95,.98,1]}).box("metalDark",f*.72,0,.01,.13,2.24,.08);d.box("metalDark",0,2.12,.01,1.57,.14,.08).box("metalDark",0,0,0,.014,2.12,.012,{tint:[.1,.1,.1]}).box("metal",1,1.05,0,.12,.2,.03).lathe("metal",1,0,0,[[.001,0],[.001,.001]]),d.ball("plain",1,1.18,.02,.018,[2.2,1.6,.6],.018,.008).ball("plain",1,1.11,.02,.018,[.6,.6,.6],.018,.008),t.sign("stairs","3 ▼",10.7,2.3,5.12,.4,.16,"n","#120804","#ff7a30",1,9)}t.sign("stairs","3",9.02,1.9,4.5,.4,.4,"e","#5d7063","#dad6c0");const u=(d,f,m,p,b)=>{t.box("plain",d,f+p,1.15,m+b,.09,.13,.09,{solid:!1,tint:[.9,.9,.85]}),ue(t,"sw_"+d,f+p*2,1.2,m+b*2,.18,.2,.18,["Lichtschalter","Light switch"],()=>{const g=t.byId[d];g.lv[0]=g.lv[0]?0:1,S.play("key",{v:.5})})};return u("living",4.97,3.75,-.02,0),u("kitchen",.72,2.97,0,-.02),u("hall",5.03,3.7,.02,0),u("bath",6.95,2.37,0,-.02),u("bed",6.35,3.83,0,.02),t1(t,[[0,0,12.4,7]],260),Object.assign(t.spots,{bed:[6.7,5.2,0],sofa:[2.6,6.35,Math.PI],door:[8.4,3.1,Math.PI/2],outside:[9.9,3.1,-Math.PI/2],kitchen:[2.5,1.6,0],corner:[.6,3.6,0],hallend:[5.5,3.1,Math.PI/2],bedside:[6.5,5.9,Math.PI/2],tvfront:[2.4,4.4,0],lookout:[-5.4,5.6,Math.PI/2]}),t.fogIn=[8,40,460810],t.fogOut=[8,40,460810],t.finish(.2),t}function FT(){const t=new Zs("bus"),e=new gt(9);t.room({id:"road",r:[-30,-40,30,40],h:9,indoor:!1,color:[1,.8,.52],amb:[.08,.095,.13]}),t.room({id:"bus",r:[-1.25,-5,1.25,5],h:2.25,floor:"metalDark",wall:"busWall",ceil:"busWall",color:[1,.95,.7],step:"metal",reverb:.12});for(const s of[-2.6,-.6,1.4,3.4])t.open("z",-1.25,s,1.7,1.95,.95),s>-2&&t.open("z",1.25,s,1.7,1.95,.95);t.open("z",1.25,-3.6,1,2.05),t.open("x",-5,0,2.2,1.95,.95);for(const s of[-3.5,0,3.4])t.lamp("bus",0,s,{p:.7,w:.16,d:1,r:2.6});for(const s of[-9,9])t.lamp("road",s,0,{y:5,g:2,p:0,mesh:!1});t.buildRooms();const n=t.byId.road.idx;t.g("asphalt").quad([-4,-.5,40],[8,0,0],[0,0,-80],{room:n,seg:6}),t.g("grass").quad([-30,-.52,40],[26,0,0],[0,0,-80],{room:n,seg:6}),t.g("grass").quad([4,-.52,40],[26,0,0],[0,0,-80],{room:n,seg:6});for(const s of[-1,1])t.wall("z",s*1.25,-5,5,s,t.byId.road,"busWall",2.5,!1);const a=(s,r)=>{t.box("fabric","bus",s,.1,r,.38,.36,.44,{tint:[.7,.5,.45]}),t.box("fabric","bus",s,.46,r+.2,.38,.6,.07,{solid:!1,tint:[.7,.5,.45]})};for(const s of[-1.4,-.4,.6,1.6,2.6,3.6])a(-1.03,s),a(-.63,s),s>-1&&(a(1.03,s),a(.63,s));for(let s=0;s<5;s++)a(-.95+s*.47,4.6);t.box("metalDark","bus",-.7,0,-4.6,.9,.82,.4),t.mesh([["metalDark",s=>{for(let r=0;r<20;r++){const o=r/20*6.283,l=(r+1)/20*6.283;s.rod([Math.sin(o)*.2,Math.cos(o)*.06,Math.cos(o)*.19],[Math.sin(l)*.2,Math.cos(l)*.06,Math.cos(l)*.19],.014,6)}s.rod([0,0,0],[0,-.2,-.16],.02,6).rod([-.19,0,0],[.19,0,0],.012,5)}]],-.7,.98,-4.22),t.box("fabric","bus",-.7,0,-3.7,.5,.5,.5),t.box("fabric","bus",-.7,.5,-3.46,.5,.7,.08,{solid:!1}),t.box("busWall","bus",-.2,0,-3.3,.05,.85,1.2,{tint:[.7,.7,.6]});for(const s of[-2.4,.2,2.8])t.box("metal","bus",.25,0,s,.04,2.25,.04,{tint:[1.2,1,.4],solid:!1});t.sign("bus",O("NICHT MIT DEM FAHRER SPRECHEN","DO NOT TALK TO THE DRIVER"),-.16,.6,-3.3,.9,.18,"e","#ddd","#222",void 0,7),ue(t,"driver",-.7,1.1,-3.7,.8,1.4,.8,["Fahrer ansprechen","Talk to the driver"],null,{reach:2.8,pri:1});for(const[s,r]of[-.4,.6,1.6,2.6].entries())ue(t,"seat"+s,.95,.55,r,.5,.6,.5,["Hinsetzen","Sit down"],null);ue(t,"busdoor",1.2,1,-3.6,.3,2,1,["Aussteigen","Get off"],null),Yn(t,"tally",-1.2,1.4,-4.3,.1,.4,.5,["Strichliste am Fahrerplatz","Tally by the driver's seat"],["Zwei Spalten. «Hin»: viele Striche. «Zurück»: weniger.",'Two columns. "Out": many marks. "Back": fewer.']),t.solid(1.25,-3.6,.1,1,0,2,!0);const i=[];for(let s=0;s<34;s++){const r=s%2?1:-1;i.push({o:t.mesh([[s%7===0?"bare":"tree",o=>{o.quad([-1.6,0,0],[3.2,0,0],[0,7,0],{fit:!0}),o.quad([0,0,1.6],[0,0,-3.2],[0,7,0],{fit:!0})}]],r*e.r(5.4,13),-.6,e.r(-38,38),{alpha:!0,side:2})})}for(let s=0;s<3;s++)i.push({lamp:!0,o:t.mesh([["metalDark",r=>r.box(0,0,0,.1,5,.1).box(-.6,5,0,1.2,.08,.1)],["plain",r=>r.box(-1.1,4.92,0,.4,.07,.16,{tint:[3,2.6,1.7]})]],4.8,-.5,-30+s*26)});return t.data.speed=0,t.data.things=i,t.data.fig=null,t.updaters.push(s=>{const r=t.data.speed;for(const o of i)if(o.o.position.z+=r*s,o.o.position.z>38&&(o.o.position.z-=76),o.lamp&&r>1){const l=Math.abs(o.o.position.z);if(t.byId.bus.fl[1]=1,l<4)for(const c of o.o.mats)c.lit.value.set(.6,.5,.3)}t.data.fig&&(t.data.fig.root.position.z+=r*s),r>1&&(h.pl.shake=Math.max(h.pl.shake,.05))}),Object.assign(t.spots,{door:[.7,-3.4,0],driver:[-.7,-3.72,Math.PI],seat:[.95,.6]}),t.fogIn=[4,26,461069],t.fogOut=[4,26,461069],t.finish(.3),t}const Zn=[.12,.12,.13],cs=[.78,.75,.62],i0=[.46,.52,.47],lr=[1.2,.95,.5],tp=[.62,.1,.07],s0=[.8,.77,.64];function UT(t,e,n,a){la("akte",128,64,r=>{r.fillStyle="#d8cfae",r.fillRect(0,0,128,64),r.strokeStyle="#6b1d16",r.lineWidth=3,r.strokeRect(5,5,118,54),r.fillStyle="#2a2822",r.font="bold 20px monospace",r.textAlign="center",r.fillText("NB",64,28),r.fillRect(20,38,88,2),r.fillRect(20,47,62,2)});const i=new gt(a),s=t.lv.byId[t.rid].idx;t.solid(e,n,1.95);for(const r of[-1,1])for(const o of[-1,1])t.box("metalDark",r*(e/2-.02),0,o*(n/2-.02),.04,1.95,.04,{bev:.004,tint:i0});for(const r of[.1,.56,1.02,1.48,1.92])if(t.box("metalDark",0,r,0,e-.01,.025,n-.01,{tint:i0}),!(r>1.8))for(const o of[-1,1]){let l=-e/2+.07;for(;l<e/2-.14;){const c=i.chance(.6),u=c?i.r(.26,.36):i.r(.055,.085);if(l+u>e/2-.05)break;if(i.chance(c?.14:.06)){l+=u;continue}const d=c?i.r(.24,.3):i.r(.29,.32),f=o*(n/4+i.r(-.015,.02)),m=n/2-.07,p=i.r(.7,1.05),b=c?[p,p*.95,p*.84]:i.pick([[.2,.22,.2],[.34,.3,.22],[.16,.2,.24],[.36,.16,.12]]);t.box(c?"cardboard":"plain",l+u/2,r+.026,f,u-.008,d,m,{bev:.005,tint:b,fit:c});const g=f+o*(m/2+.003),v=c?.15:u*.66,M=c?.08:.11,I=r+.026+d*(c?.45:.55);t.lv.g("akte").quad(t.p(l+u/2-o*v/2,I,g),Lo(t.p(o*v,0,0),t.p(0,0,0)),[0,M,0],{fit:!0,room:s,tint:[p,p,p]}),c||t.ball("plain",l+u/2,r+.09,g,.012,Zn,.012,.003),l+=u+(c?i.r(.005,.03):.002)}}}const Lo=(t,e)=>[t[0]-e[0],t[1]-e[1],t[2]-e[2]];function z2(t,e,n,a,i=[.2,.34,.26]){t.lathe("metalDark",e,n,a,[[.001,0],[.08,0],[.08,.014],[.02,.024],[.001,.026]],Zn,18).rod("metal",[e,n+.02,a],[e-.05,n+.24,a-.05],.008,lr).rod("metal",[e-.05,n+.24,a-.05],[e+.05,n+.4,a+.03],.008,lr).ball("metal",e-.05,n+.24,a-.05,.014,lr).lathe("metal",e+.07,n+.3,a+.05,[[.09,0],[.07,.05],[.03,.1],[.012,.12]],i,18).ball("plain",e+.07,n+.325,a+.05,.03,cs)}function ir(t,e,n,a,i,s){const r=new gt(s),o=t.lv.byId[t.rid].idx,l=t.lv.g("plain");for(let c=0;c<i;c++){const u=r.r(-.5,.5),d=e+r.r(-.05,.05),f=a+r.r(-.04,.04),m=r.r(.8,1.02),p=(g,v,M=0)=>t.p(d+Math.cos(u)*g+Math.sin(u)*v,n+c*.0035+M,f-Math.sin(u)*g+Math.cos(u)*v),b=p(-.105,.148);if(l.quad(b,Lo(p(.105,.148),b),Lo(p(-.105,-.148),b),{room:o,tint:[s0[0]*m,s0[1]*m,s0[2]*m]}),c===i-1)for(let g=0;g<7;g++){const v=p(-.08,.11-g*.033,.0015),M=r.r(.08,.155);l.quad(v,Lo(p(-.08+M,.11-g*.033,.0015),v),Lo(p(-.08,.1-g*.033,.0015),v),{room:o,tint:[.2,.19,.17]})}}}const Cf=(t,e,n,a)=>{t.lathe("plain",e,n,a,[[.001,0],[.055,0],[.062,.026],[.05,.026],[.042,.009],[.001,.009]],[.24,.15,.08],16);for(const[i,s]of[.4,1.9,3.6].entries())t.rod("plain",[e+Math.cos(s)*.015,n+.015,a+Math.sin(s)*.015],[e+Math.cos(s)*.05,n+.026+i*.003,a+Math.sin(s)*.05],.0042,i?cs:[.75,.45,.2],6)},P2=(t,e,n,a,i)=>t.lathe("plain",e,n,a,[[.001,0],[.036,0],[.038,.09],[.033,.09],[.031,.07],[.001,.07]],i,16).rod("plain",[e+.036,n+.07,a],[e+.06,n+.045,a],.006,i,6).rod("plain",[e+.06,n+.045,a],[e+.036,n+.02,a],.006,i,6);function OT(t,e,n,a){t.box("plain",e,n,a,.34,.06,.32,{tint:[.2,.25,.23],bev:.014}).box("plain",e,n+.06,a-.07,.34,.07,.17,{tint:[.2,.25,.23],bev:.02}).rod("plain",[e-.2,n+.15,a-.1],[e+.2,n+.15,a-.1],.02,Zn,12).box("plain",e,n+.16,a-.115,.21,.16,.003,{tint:s0,bev:0});for(const i of[-1,1])t.rod("metal",[e+i*.2,n+.15,a-.1],[e+i*.22,n+.15,a-.1],.024,Zn,12);for(let i=0;i<4;i++)for(let s=0;s<9;s++)t.box("plain",e-.125+s*.031+i%2*.008,n+.062+(3-i)*.006,a+.04+i*.03,.02,.012,.02,{bev:.003,tint:cs})}function N2(t,e,n,a,i,s){const r=new re(t,e,n,i,s,a),o=[];r.box("metalDark",0,0,0,.66,.54,.16,{tint:[.8,.85,.82],bev:.012}).box("metal",0,.02,.083,.62,.5,.008,{tint:[.52,.55,.52],bev:0}).box("metalDark",0,.06,.1,.2,.09,.03).box("plain",0,.16,.088,.16,.05,.006,{tint:[.7,.66,.45],bev:0});for(let u=0;u<5;u++)r.box("plain",.14+u*.034,.06,.098,.026,.03,.024,{bev:.004,tint:u===4?tp:cs});for(const u of[0,1])r.rod("metal",[-.24+u*.07,.075,.085],[-.24+u*.07,.075,.115],.02,Zn,14);for(const u of[-1,1]){const[d,,f]=r.p(u*.155,0,.1),m=t.mesh([["plain",p=>{p.lathe(0,0,0,[[.001,0],[.09,0],[.09,.012],[.001,.012]],22,{tint:[.17,.11,.07]})}],["metal",p=>{for(let b=0;b<3;b++){const g=b*2.0944;for(const v of[-.002,.014])p.rod([0,v,0],[Math.cos(g)*.13,v,Math.sin(g)*.13],.012,6,{tint:[.9,.9,.86]})}for(let b=0;b<20;b++){const g=b/20*6.2832,v=(b+1)/20*6.2832;p.rod([Math.cos(g)*.13,.006,Math.sin(g)*.13],[Math.cos(v)*.13,.006,Math.sin(v)*.13],.006,5,{tint:[.9,.9,.86]})}p.lathe(0,0,0,[[.001,0],[.026,0],[.026,.022],[.001,.022]],14,{tint:Zn})}]],d,a+.37,f,{ry:s});m.rotation.order="YXZ",m.rotation.x=Math.PI/2,o.push(m)}r.rod("plain",[-.1,.24,.11],[-.06,.1,.125],.003,[.17,.11,.07],4).rod("plain",[.1,.24,.11],[.06,.1,.125],.003,[.17,.11,.07],4);let l=0;const c=o.map(u=>u.children);t.updaters.push(u=>{if(!(t.power<=0)){l+=u*1.3;for(const d of c)for(const f of d)f.rotation.y=-l}})}function C2(t,e,n=!1){const i=n?1.62:1.86,s=.36,r=n?[1.1,1.05,.9]:[.6,.66,.62],o=new gt(e),l=n?"wood":"metalDark";t.solid(.86,i,.5);for(const c of[-1,1]){const u=c<0?.86:.66;for(const d of[-1,1])t.rod(l,[d*(.86/2-.02),0,c*i/2],[d*(.86/2-.02),u,c*i/2],.02,r,8).ball(l,d*(.86/2-.02),u,c*i/2,.026,r);t.rod(l,[-.86/2+.02,u-.03,c*i/2],[.86/2-.02,u-.03,c*i/2],.016,r,8).rod(l,[-.86/2+.02,s-.04,c*i/2],[.86/2-.02,s-.04,c*i/2],.016,r,8);for(let d=1;d<6;d++)t.rod(l,[-.86/2+d*.86/6,s-.04,c*i/2],[-.86/2+d*.86/6,u-.03,c*i/2],.008,r,6)}for(const c of[-1,1])t.box(l,c*(.86/2-.03),s-.06,0,.03,.05,i-.02,{tint:r,bev:.004});for(let c=0;c<9;c++)t.box("metal",0,s-.045,-i/2+.12+c*(i-.24)/8,.86-.06,.008,.03,{bev:0,tint:[.5,.4,.3]});t.soft("plain",0,s-.03,0,.86-.04,.13,i-.06,[.6,.57,.46],{e:.16}),n?t.soft("bed",0,s+.045,.16,.86,.09,i-.5,[1,1,1],{e:.2}).soft("plain",0,s+.08,-i/2+.24,.5,.1,.32,[.82,.8,.7],{e:.5}):t.soft("fabric",o.r(-.06,.06),s+.06,.5,.86-.1,.1,.5,[.34,.36,.3],{e:.4}).soft("plain",o.r(-.05,.05),s+.075,-i/2+.22,.5,.09,.3,[.66,.63,.52],{e:.5})}function is(t,e,n,a,i,s,r="metalDark"){const o=t.g(r),l=Math.max(1,Math.round(Math.hypot(a[0]-n[0],a[1]-n[1],a[2]-n[2])/.9)),c=m=>[n[0]+(a[0]-n[0])*m,n[1]+(a[1]-n[1])*m,n[2]+(a[2]-n[2])*m],u={room:t.byId[e].idx,tint:s},d=Lo(c(1),c(0)),f=Math.hypot(...d);for(let m=0;m<l;m++)if(o.rod(c(m/l),c((m+1)/l),i,8,u),m%3===1){const p=c(m/l),b=.03/f;o.rod(p,[p[0]+d[0]*b,p[1]+d[1]*b,p[2]+d[2]*b],i*1.45,8,u)}}function nu(t,e,n,a,i,s){const r=t.g("metal"),o={room:t.byId[e].idx,tint:[.72,.56,.2]};for(const l of[-1,1]){r.rod([n,0,a+l*.22],[n,s,a+l*.22],.024,8,o);for(const c of[.35,1.3,2.25])r.rod([n,c,a+l*.22],[n-i*.14,c,a+l*.22],.014,6,o)}for(let l=.28;l<s;l+=.28)r.rod([n,l,a-.22],[n,l,a+.22],.015,8,{...o,tint:[.62,.56,.42]})}function L2(t,e,n,a,i,s,r,o){const l=new gt(r),c=t.g("plain"),u={room:t.byId[e].idx,tint:o};for(let d=0;d<i;d++){const f=d%5,m=Math.floor(d/5),p=Math.floor(m/s),b=m%s*.15+(f<4?f*.024:-.012)+l.r(-.004,.004),g=n[1]-p*.14+l.r(-.006,.006),v=(x,k)=>[n[0]+a[0]*x,k,n[2]+a[2]*x],M=v(b,g),I=f<4?v(b+l.r(-.008,.008),g+.09):v(b+.105,g+.085),E=.006;c.quad(M,[a[0]*E,f<4?0:-E,a[2]*E],Lo(I,M),u)}}function HT(t){const e=s=>({room:t.byId[s].idx}),n=(s,r,o,l,c,u=.95)=>t.sign(s,O(...r),o,2.32,l,u,.18,c,"#c9c3a4","#1b1d19");n("hallA",["BEOBACHTUNG","OBSERVATION"],7,2.975,"n"),n("hallA",["BÜRO","OFFICE"],7,1.025,"s",.7),n("hallA",["ARCHIV","ARCHIVE"],13,1.025,"s",.7),n("hallA",["KAMMER","CHAMBER"],14,2.975,"n",.8),n("hallB",["GENERATOR","GENERATOR"],17.975,6,"w"),n("hallB",["KONTROLLRAUM","CONTROL ROOM"],17.975,11.5,"w",1.1),n("hallB",["ZELLEN 1–4 · 7","CELLS 1–4 · 7"],16.025,15,"e",1.1),n("hallC",["AUSGANG","EXIT"],4.025,15,"e",.8);const a=[.62,.7,.64],i=[.6,.3,.18];is(t,"hallA",[4.1,2.56,1.12],[15.9,2.56,1.12],.055,a),is(t,"hallA",[4.1,2.6,1.28],[15.9,2.6,1.28],.028,i,"rust"),is(t,"hallB",[17.88,2.58,1.1],[17.88,2.58,15.9],.055,a),is(t,"hallB",[17.72,2.61,1.1],[17.72,2.61,15.9],.028,i,"rust"),is(t,"hallC",[4.1,2.58,15.88],[15.9,2.58,15.88],.055,a),is(t,"hallC",[4.1,2.61,15.7],[15.9,2.61,15.7],.028,i,"rust"),is(t,"hallD",[2.12,2.58,4.1],[2.12,2.58,15.9],.055,a),is(t,"hallD",[2.28,2.61,4.1],[2.28,2.61,15.9],.028,i,"rust"),is(t,"tunnel",[-8.9,2.3,14.14],[1.9,2.3,14.14],.1,i,"rust"),is(t,"tunnel",[-8.9,2.05,14.1],[1.9,2.05,14.1],.045,a);for(const s of[15.86,15.9])is(t,"tunnel",[-8.9,1.9+(s-15.86)*3,s],[1.9,1.9+(s-15.86)*3,s],.014,Zn,"plain");{const s=new re(t,"obs",9.4,5.5,-Math.PI/2,.8);ir(s,-.9,.002,.04,5,3),ir(s,-.45,.002,.08,3,8),ir(s,.55,.002,.05,4,5),Cf(s,.16,0,.16),P2(s,1.15,0,.12,[.5,.55,.5]),s.lathe("metalDark",1.42,0,-.02,[[.001,0],[.05,0],[.05,.012],[.001,.014]],Zn,14).rod("metal",[1.42,.01,-.02],[1.4,.22,.03],.006,lr).rod("metalDark",[1.4,.2,.02],[1.39,.27,.06],.018,Zn,10);for(const o of[-1,1])s.lathe("plain",-1.38+o*.075,0,.06,[[.001,0],[.04,0],[.045,.02],[.03,.04],[.001,.042]],Zn,14);for(let o=0;o<6;o++){const l=o/6*Math.PI,c=(o+1)/6*Math.PI;s.rod("plain",[-1.38-Math.cos(l)*.075,.03,.06-Math.sin(l)*.1],[-1.38-Math.cos(c)*.075,.03,.06-Math.sin(c)*.1],.006,Zn,6)}for(const o of[4.6,6.4]){const l=new re(t,"obs",8.62,o,Math.PI/2+(o>5?.35:-.2));n0(l,[.26,.24,.2]),l.solid(.46,.46,.45)}N2(t,"obs",6,1,7.9,Math.PI);const r=new re(t,"obs",6,7.72,Math.PI);aa(r,1,.5,.95,"metalDark")}{const s=new re(t,"chamber",15.55,6.8);s.solid(.66,1.9,.8);for(const r of[-1,1]){s.rod("metal",[r*.3,.62,-.92],[r*.3,.62,.92],.018,cs);for(const o of[-1,1])s.rod("metal",[r*.28,.09,o*.75],[r*-.28,.62,o*.6],.014,cs).lathe("plain",r*.28,0,o*.75,[[.02,0],[.045,.02],[.045,.07],[.02,.09]],Zn,10)}s.soft("plain",0,.62,.1,.6,.1,1.7,[.3,.32,.27],{e:.14}).soft("plain",0,.7,-.68,.42,.08,.26,[.7,.68,.56],{e:.5});for(const r of[-.25,.2,.62])s.box("plain",0,.712,r,.62,.014,.055,{tint:[.36,.2,.1],bev:.004}).box("metal",.12,.726,r,.05,.008,.065,{tint:lr,bev:0});for(const r of[-.25,.62])s.box("plain",.31,.4,r,.012,.32,.05,{tint:[.36,.2,.1],bev:.003});t.g("metalDark").lathe(13.9,.003,6.7,[[.001,.002],[.14,.002],[.15,0]],20,{...e("chamber"),tint:[.4,.4,.4]});for(let r=-3;r<4;r++)t.g("plain").box(13.9+r*.034,.004,6.7,.014,.004,.2-Math.abs(r)*.035,{...e("chamber"),tint:[.03,.03,.03]})}{const s=new re(t,"office",7.5,-3.8),r=new re(t,"office",7.5,-3.8,0,.74);Os(s,1.8,.8),OT(r,-.1,0,-.08),z2(r,-.68,0,-.16),ir(r,.42,.002,.06,6,11),ir(r,-.5,.002,.16,2,12),Cf(r,.74,0,.2),P2(r,.7,0,-.2,[.55,.5,.4]),r.box("woodDark",.4,0,-.3,.2,.15,.012,{bev:.003}).box("plain",.4,.015,-.293,.17,.12,.003,{tint:[.62,.56,.42],bev:0});const o=new re(t,"office",7.35,-4.42,-.25);n0(o,[.3,.17,.1]),o.solid(.46,.4,.45),t.box("rug","office",7.3,.004,-2.2,2.6,.01,1.8,{solid:!1,faces:"u",fit:!0});const l=new re(t,"office",4.45,-1.2,Math.PI/2);l.solid(.5,.62,1.32),l.box("metalDark",0,0,0,.5,1.32,.62,{tint:i0,bev:.01});for(let d=0;d<4;d++)l.box("metal",0,.04+d*.32,.312,.45,.29,.016,{tint:[.42,.48,.43],bev:.005}).rod("metal",[-.06,.18+d*.32,.335],[.06,.18+d*.32,.335],.008,lr).box("plain",0,.23+d*.32,.321,.12,.045,.004,{tint:s0,bev:0});ir(new re(t,"office",4.45,-1.2,Math.PI/2,1.32),0,.002,0,4,21);for(const[d,f]of[5.3,8.6].entries())t.box("woodDark","office",f,1.45,-4.975,.5,.38,.03,{solid:!1}),t.box("plain","office",f,1.48,-4.957,.44,.32,.006,{solid:!1,tint:d?[.5,.48,.4]:[.66,.62,.5]});const c=new re(t,"office",9.62,-.6,-Math.PI/2);c.solid(1.6,.6,1.8),c.box("woodDark",0,0,-.27,1.6,1.8,.03);for(const d of[-.785,0,.785])c.box("woodDark",d,0,0,.03,1.8,.56);const u=new gt(17);for(const d of[0,.42,.84,1.26,1.77]){if(c.box("woodDark",0,d,0,1.6,.03,.56),d>1.5)continue;let f=-.76;for(;f<.72;){const m=u.r(.025,.06),p=u.r(.22,.33);if(f<.02&&f+m>-.02){f=.021;continue}if(u.chance(.1)){f+=.09;continue}const b=u.pick([[.3,.12,.08],[.12,.18,.14],[.32,.27,.16],[.13,.14,.2],[.5,.46,.36]]);c.box("plain",f+m/2,d+.03,.13+u.r(-.02,.02),m-.003,p,.24,{tint:b,bev:.003}),c.box("plain",f+m/2,d+.03+p*.72,.256,m*.7,.03,.012,{tint:[.7,.58,.3],bev:0}),f+=m}}}for(const[s,r]of[11.6,13.6,15.6].entries())UT(new re(t,"archive",r,-3.6,Math.PI/2),2.2,.7,31+s*7);{const s=new re(t,"archive",11,.2);aa(s,1.2,.7,.74,"woodDark");const r=new re(t,"archive",11,.2,Math.PI,.74);z2(r,-.42,0,-.14),ir(r,.08,.002,.04,4,41),r.box("cardboard",.42,0,-.02,.28,.02,.34,{tint:[.95,.88,.7],bev:.003});const o=new re(t,"archive",11.1,-.42,.2);gy(o,"woodDark"),o.solid(.42,.42,.45)}{const s=t.g("rust"),r=t.g("metal"),o={...e("gen"),tint:[.7,.5,.4]},l=24.78,c=8;for(const[f,m]of[[0,.78],[1.3,2.7]])s.rod([l,f,c],[l,m,c],.085,14,o);s.rod([l,.78,c],[l,1.3,c],.125,16,{...o,tint:[.55,.5,.42]});for(const f of[.76,1.26])s.rod([l,f,c],[l,f+.05,c],.165,16,o);r.rod([l,1.04,c],[l-.24,1.04,c],.024,10,{...e("gen"),tint:cs});const u={...e("gen"),tint:[.85,.13,.08]},d=l-.25;for(let f=0;f<18;f++){const m=f/18*6.2832,p=(f+1)/18*6.2832;r.rod([d,1.04+Math.sin(m)*.2,c+Math.cos(m)*.2],[d,1.04+Math.sin(p)*.2,c+Math.cos(p)*.2],.016,7,u)}for(let f=0;f<5;f++){const m=f*1.2566;r.rod([d,1.04,c],[d,1.04+Math.sin(m)*.2,c+Math.cos(m)*.2],.011,6,u)}r.ball(d,1.04,c,.035,.035,.035,10,u),t.sign("gen",O("FLUTUNG – NUR VON HAND HALTEN","FLOODING – MUST BE HELD BY HAND"),24.975,1.52,7.1,1.15,.24,"w","#a2281c","#eee3c8",void 0,12)}{const s=new re(t,"control",24.4,11.4,-Math.PI/2),r=new gt(5);s.solid(3,.7,1.3),s.box("metalDark",0,0,-.02,3,.74,.62,{tint:i0}).box("metal",0,.74,0,3.04,.05,.72,{tint:[.5,.55,.5]});for(let o=0;o<4;o++)s.box("metalDark",-1.12+o*.75,.07,.292,.68,.6,.012,{tint:[.72,.8,.74],bev:.003}).box("metal",-1.12+o*.75,.54,.305,.16,.02,.02,{tint:lr,bev:.003});for(const o of[-1,0,1]){s.box("metalDark",o,.79,-.1,.74,.53,.4,{bev:.02,tint:[.7,.76,.7]});for(const l of[-1,1])s.rod("plain",[o+l*.3,.81,.1],[o+l*.3,.81,.125],.012,Zn,8)}for(const o of[-.5,.5])for(let l=0;l<3;l++)for(let c=0;c<4;c++){const u=o-.09+c*.06;l<2?s.box("plain",u,.79,.02+l*.07,.036,.022,.036,{bev:.005,tint:r.pick([cs,cs,cs,tp,[.7,.55,.12],[.12,.3,.16]])}):s.rod("plain",[u,.79,.2],[u,.825,.2],.016,Zn,12)}for(const o of[-1,0,1]){for(let l=0;l<9;l++)s.box("plain",o-.24+l*.06,.79,.19,.012,.03,.03,{bev:.003,tint:l%3?cs:Zn});s.box("plain",o,.79,.27,.6,.012,.05,{bev:.004,tint:[.16,.18,.16]})}s.lathe("metalDark",.52,.79,.28,[[.001,0],[.05,0],[.04,.02],[.001,.02]],Zn,14).rod("metal",[.52,.8,.28],[.5,1.02,.24],.006,lr).rod("metalDark",[.5,1,.245],[.49,1.08,.29],.017,Zn,10),ir(new re(t,"control",24.4,11.4,-Math.PI/2,.793),-.52,.002,.27,2,51),N2(t,"control",24.9,1.42,11.4,-Math.PI/2);for(const[o,l]of[[10.35,.3],[12.3,-.4]]){const c=new re(t,"control",23.55,o,Math.PI/2+l);n0(c),c.solid(.46,.46,.45)}la("labtafel"+O("","e"),512,256,o=>{o.fillStyle="#c3c6b4",o.fillRect(0,0,512,256),o.fillStyle="rgba(60,70,60,.12)";for(let l=0;l<40;l++)o.fillRect(r.r(0,460),r.r(0,240),r.r(20,120),r.r(4,16));o.strokeStyle="#1e2a3a",o.lineWidth=3,o.strokeRect(60,36,210,92);for(let l=0;l<4;l++)o.strokeRect(150+l*27,50,11,52);o.strokeRect(82,92,44,16),o.strokeStyle="#8c1f16",o.lineWidth=4,o.beginPath(),o.ellipse(104,100,36,20,0,0,7),o.stroke(),o.beginPath(),o.moveTo(104,122),o.lineTo(110,186),o.lineTo(100,176),o.moveTo(110,186),o.lineTo(117,174),o.stroke(),o.strokeStyle="#1e2a3a",o.lineWidth=3,o.strokeRect(60,190,210,42),Bc(o,O("MUND","MOUTH"),104,24,22,"#8c1f16"),Bc(o,O("OHR","EAR"),165,212,24,"#8c1f16");for(let l=0;l<7;l++)Bc(o,String(l+1),318,44+l*28,19,"#1e2a3a"),o.beginPath(),o.moveTo(338,48+l*28),o.lineTo(356+l*20,48+l*28),o.stroke();Bc(o,"= 1",400,238,24,"#8c1f16")}),t.poster("control","labtafel"+O("","e"),21,1,9.05,2.2,1.1,"s");for(const o of[.98,2.1])t.box("metal","control",21,o,9.04,2.28,.035,.05,{solid:!1});for(const o of[19.88,22.12])t.box("metal","control",o,.98,9.04,.035,1.15,.05,{solid:!1});for(const[o,l]of[20.5,20.7,21.3].entries())t.g("plain").rod([l,1.03,9.085],[l+.1,1.03,9.09],.008,8,{...e("control"),tint:o===1?tp:Zn})}for(const[s,r]of[5.5,8.5,11.5,14.5].entries()){const o="c"+(s+1);C2(new re(t,o,r-.95,11.05),61+s);const l=t.g("metal"),c={...e(o),tint:[.5,.52,.5]};l.lathe(r+1.2,0,10.35,[[.001,.02],[.11,.02],[.14,.28],[.15,.29],[.14,.29],[.105,.03],[.001,.03]],18,c),t.box("metalDark",o,r+.5,.55,10.13,.5,.03,.24,{solid:!1,tint:i0}),l.lathe(r+.4,.58,10.15,[[.001,0],[.035,0],[.04,.08],[.034,.08],[.03,.006],[.001,.006]],14,c)}L2(t,"c2",[8.05,2.02,10.022],[1,0,0],210,11,71,[.1,.1,.08]);{const s="ruth"+O("","e");la(s,512,96,r=>{const o=new gt(6);r.clearRect(0,0,512,96),r.fillStyle="#4a130c",r.textAlign="center",r.font="bold 50px sans-serif",[...O("ICH HEISSE RUTH","MY NAME IS RUTH")].forEach((l,c)=>{r.save(),r.translate(28+c*32.5,64+o.r(-6,6)),r.rotate(o.r(-.14,.14)),r.fillText(l,0,0),r.restore()})});for(const r of[1.55,1.2])t.mesh([[s,o=>o.quad([-.8,0,0],[1.6,0,0],[0,.3,0],{fit:!0})]],11.7,r,10.024,{alpha:!0})}{C2(new re(t,"c7",4.7,19),81,!0),t.box("rug","c7",6.4,.004,18,1.6,.01,1.4,{solid:!1,faces:"u",fit:!0});const s=new re(t,"c7",7.45,19.4,-Math.PI/2),r=new re(t,"c7",7.45,19.4,-Math.PI/2,.52);aa(s,.8,.55,.52),ir(r,.08,.002,.04,3,85);const o=new gt(8);for(let u=0;u<7;u++){const d=o.r(-.32,.3),f=o.r(-.18,.2),m=o.r(0,6.3);r.rod("plain",[d,.012,f],[d+Math.cos(m)*.07,.012,f+Math.sin(m)*.07],.006,o.pick([[.7,.12,.08],[.12,.22,.6],[.75,.6,.1],[.12,.45,.16],Zn]),6)}t.mesh([["wood",u=>{for(const[d,f,m]of[[-.14,.14,.28],[.14,.14,.28],[-.14,-.14,.58],[.14,-.14,.58]])u.rod([d,0,f],[d,m,f],.014,8);u.box(0,.27,0,.33,.025,.32,{bev:.008,faces:"unsewd"});for(const d of[.4,.5])u.box(0,d,-.14,.28,.045,.014,{bev:.004,faces:"unsewd"})}]],6.75,0,19.35,{ry:Math.PI/2+.3});const l=new re(t,"c7",4.86,18.5,-.5,.52),c=[.42,.3,.18];l.soft("fabric",0,0,0,.13,.11,.22,c,{e:.6}).ball("fabric",0,.13,.12,.06,c,.055,.062).ball("fabric",0,.115,.18,.028,[.5,.4,.28]).ball("plain",0,.125,.207,.009,Zn).ball("plain",.025,.15,.17,.008,Zn);for(const u of[-1,1])l.ball("fabric",u*.055,.12,.11,.018,[.3,.2,.12],.045,.026).rod("fabric",[u*.05,.03,.09],[u*.055,.012,.18],.024,c).rod("fabric",[u*.06,.03,-.07],[u*.075,.012,.02],.024,c);L2(t,"c7",[4.022,2.1,19.85],[0,0,-1],365,17,91,[.17,.13,.1]),la("kinderbild",256,160,u=>{u.fillStyle="#cfc7a8",u.fillRect(0,0,256,160),u.lineWidth=4,u.lineCap="round";const d=(f,m,p,b,g)=>{u.strokeStyle=b,u.beginPath(),u.arc(f,m,12*p,0,7),u.moveTo(f,m+12*p),u.lineTo(f,m+44*p),u.moveTo(f-16*p,m+24*p),u.lineTo(f+16*p,m+24*p),u.moveTo(f-12*p,m+68*p),u.lineTo(f,m+44*p),u.lineTo(f+12*p,m+68*p),u.stroke(),u.fillStyle=b,g&&(u.beginPath(),u.ellipse(f,m+4*p,4*p,6*p,0,0,7),u.fill())};d(60,60,1,"#27408a",!1),d(110,60,1,"#27408a",!1),u.strokeStyle="#555",u.beginPath(),u.moveTo(85,30),u.lineTo(85,134),u.stroke(),d(200,34,1.45,"#1c1a18",!0)}),t.poster("c7","kinderbild",7.97,1.25,18.4,.42,.27,"w")}nu(t,"shaft",.22,2,1,2.7),nu(t,"exit",-11.78,15,1,2.7);{const s=(o,l,c,u)=>{for(let d=0;d<3;d++)t.g("fabric").box(o,.06+d*.86,l,c,.84,u,{...e("talk"),bev:.025,faces:"unsewd",seg:.5,tint:[.24,.23,.2]})};for(let o=0;o<8;o++)s(18.5+o,14.04,.96,.1),s(18.5+o,19.96,.96,.1);for(let o=0;o<6;o++)s(25.96,14.5+o,.1,.96);const r=new re(t,"talk",22,17,0,.72);for(const o of[-1,1])r.lathe("metalDark",o*.22,0,.22,[[.001,0],[.045,0],[.04,.015],[.001,.016]],Zn,14).rod("metal",[o*.22,.01,.22],[o*.25,.13,.22],.005,lr).rod("metalDark",[o*.25,.12,.22],[o*.29,.17,.22],.015,Zn,10);Cf(r,0,0,-.24)}for(const[s,r,o]of[["hallA",11.4,1.1],["hallB",16.1,9.6],["hallC",8.2,15.9],["hallD",2.1,9.6]]){const l=t.g("metal"),c={...e(s),tint:[.6,.09,.06]};l.lathe(r,.75,o,[[.001,0],[.06,0],[.065,.02],[.065,.36],[.045,.42],[.018,.45],[.018,.48],[.001,.48]],16,c),t.g("plain").rod([r,1.22,o],[r+.05,1.25,o],.014,6,{...e(s),tint:Zn}).rod([r+.05,1.25,o],[r+.075,.95,o],.008,6,{...e(s),tint:Zn})}}function WT(t){const e=new re(t,"gen",22,6.2),n=d=>t.g(d),a={room:t.byId.gen.idx},i=[.45,.47,.45],s=[.75,.66,.3];t.solid(22,6.2,2.6,1.3,0,1.4);for(const d of[-.5,.5])e.box("metalDark",0,0,d,2.6,.14,.12);for(const d of[-1.2,-.4,.5,1.2])e.box("metalDark",d,.04,0,.1,.1,1);e.box("rust",-.1,.16,0,1.15,.62,.62).box("metalDark",-.1,.78,0,.95,.16,.42).box("metal",-.1,.94,0,.8,.06,.3,{tint:s});for(let d=0;d<4;d++){const f=-.44+d*.23;e.rod("metal",[f,.86,.2],[f,.72,.36],.035,i,8).rod("metal",[f,.72,.36],[-.1+.5,.7,.4],.03,[.5,.3,.2],8),e.box("metalDark",f,.97,0,.09,.05,.16)}n("metal").rod(e.p(.48,.52,0),e.p(1.12,.52,0),.33,18,{...a,tint:s}).rod(e.p(1.12,.52,0),e.p(1.2,.52,0),.33,18,{...a,tint:s,r2:.12}),n("metalDark").rod(e.p(1.2,.52,0),e.p(1.21,.52,0),.12,12,{...a,r2:.001});for(let d=0;d<9;d++)e.box("metalDark",.62+d*.05,.53,.325,.02,.2,.02,{bev:0});e.box("rust",-.86,.16,0,.2,.92,.86);for(let d=0;d<12;d++)e.box("metalDark",-.97,.24+d*.066,0,.02,.03,.76,{bev:0});e.rod("metal",[-1,.56,0],[-1.2,.56,0],.03,i,10).rod("metal",[-1.2,.56,0],[-1.2,.8,.12],.02,i,8).rod("plain",[-1.2,.8,.12],[-1.34,.8,.12],.024,[.5,.1,.08],10),e.box("metal",.75,.92,0,.85,.32,.6,{tint:[.55,.2,.16]}).rod("metalDark",[.75,1.24,.1],[.75,1.3,.1],.06,i,12),e.rod("rust",[-.35,1,-.2],[-.35,1.9,-.2],.055,void 0,12).rod("rust",[-.35,1.25,-.2],[-.35,1.75,-.2],.12,void 0,14).rod("rust",[-.35,1.9,-.2],[-.35,2.7,-.2],.055,void 0,12),e.box("metalDark",.75,.7,.38,.44,.34,.12,{tint:[1.1,1.1,1.1]});for(const d of[.64,.76,.88])e.ball("plain",d,.92,.445,.032,[.85,.83,.7],.032,.008);e.rod("metalDark",[1,.86,.4],[1.25,.06,.55],.022,i,8);const r=(d,f)=>n("plain").rod(d,f,.022,7,{...a,tint:[.12,.12,.13]});r([23.25,.03,6.75],[22.4,.025,7.5]),r([22.4,.025,7.5],[20.6,.025,7.7]),r([20.6,.025,7.7],[19,.025,8.15]),r([19,.025,8.15],[18.12,.03,8.2]),r([18.12,.03,8.2],[18.08,.95,8.2]);const o=new re(t,"gen",18.12,8.2,Math.PI/2);o.box("doorGrey",0,.92,0,1,1.02,.2,{tint:[.9,.95,.9]}).box("metalDark",0,.98,.1,.88,.9,.012,{bev:0,tint:[.6,.6,.6]});for(const d of[1.55,1.25]){o.box("metal",0,d-.02,.108,.8,.2,.01,{bev:0,tint:[.5,.52,.5]});for(let f=0;f<6;f++)o.box("plain",-.32+f*.128,d,.125,.07,.13,.03,{tint:[.13,.13,.14]}).box("plain",-.32+f*.128,d+(f%3?.02:.07),.146,.03,.045,.02,{tint:f%3?[.7,.7,.66]:[.75,.15,.1]})}o.box("metalDark",0,1.03,.125,.34,.12,.04).box("plain",.1,1.06,.16,.06,.16,.04,{tint:[.8,.12,.08]});for(const d of[-.46,.46])o.rod("metal",[d,1.94,0],[d,2.7,0],.025,i,8);t.sign("gen",O("VERTEILER","BREAKERS"),18.1,2.12,8.2,.8,.2,"e","#d8b23a","#15130f",void 0,16),t.sign("gen",O("NOTSTROM","BACKUP POWER"),24.97,1.9,6.2,1.2,.3,"w","#d8b23a","#15130f");const l=(d,f,m,p)=>t.mesh([["plain",b=>b.box(0,0,0,.03,.035,.035,{tint:p})]],d,f,m,{glow:!0}),c=[l(18.25,1.79,8.02,[1,.16,.08]),l(18.25,1.79,8.38,[1,.16,.08])],u=[l(18.25,1.79,8.02,[.2,1,.3]),l(18.25,1.79,8.38,[.2,1,.3])];t.updaters.push(()=>{const d=t.power>0,f=!!t.byId.gen.own;c.forEach((m,p)=>{m.visible=!d&&(!f||(h.time*2+p|0)%2===0)}),u.forEach(m=>{m.visible=d})})}function GT(){const t=new Zs("lab"),e=[.98,.97,.74],n=new gt(1997),a=[.022,.026,.024],i=(u,d,f={})=>t.room({id:u,r:d,h:2.7,floor:"concreteWet",wall:"lab",ceil:"concrete",color:e,amb:a,step:"concrete",reverb:.4,...f});i("shaft",[0,0,4,4]),i("hallA",[4,1,16,3]),i("obs",[4,3,10,8],{floor:"carpet",step:"carpet",reverb:.12}),i("chamber",[10,3,16,8],{floor:"bathTile",wall:"bathTile",step:"tile"}),i("office",[4,-5,10,1],{floor:"wood",step:"wood",reverb:.15}),i("archive",[10,-5,18,1],{reverb:.2}),i("hallB",[16,1,18,16]),i("gen",[18,3,25,9],{floor:"metal",wall:"rust",step:"metal"}),i("control",[18,9,25,14],{floor:"carpet",step:"carpet",reverb:.1}),i("hallC",[4,14,16,16]),i("c1",[4,10,7,14]),i("c2",[7,10,10,14]),i("c3",[10,10,13,14]),i("c4",[13,10,16,14]),i("c7",[4,16,8,20],{wall:"plaster",floor:"wood",step:"wood"}),i("hallD",[2,4,4,16]),i("tunnel",[-9,14,2,16],{wall:"brick",reverb:.6}),i("exit",[-12,13,-9,17],{wall:"brick",reverb:.5}),i("talk",[18,14,26,20],{wall:"metalDark",floor:"carpet",step:"carpet",reverb:.02});const s=(u,d,f=1)=>t.open("z",u,d,f),r=(u,d,f=1)=>t.open("x",u,d,f);s(4,2,2),r(3,7),r(1,7),r(1,13),s(10,-2),t.open("z",10,5.5,4,2.1,.9),r(3,14),s(16,2,2),s(18,6),s(18,11.5),s(16,15,2);for(const u of[5.5,8.5,11.5,14.5])r(14,u);r(16,6),r(4,3,2),s(4,15,2),s(2,15),s(-9,15,1.2),s(18,15.2);const o=(u,d,f,m=.7,p={})=>t.lamp(u,d,f,{p:m*1.45,r:3,w:1,...p});o("hallA",7,2,.7,{d:.2}),o("hallA",13,2),o("obs",7,5.5,.5),o("chamber",13,5.5,1.7,{w:.5,d:.5,g:1}),o("office",7,-2,.6),o("archive",12.5,-2,.5),o("archive",16,-2,.5),o("hallB",17,5,.6,{w:.2,d:1}),o("hallB",17,11,.6,{w:.2,d:1}),o("gen",20.2,7,1.1),o("control",21.5,11.5,.5),o("hallC",7,15,.6),o("hallC",13,15,.6),o("hallD",3,7,.5,{w:.2,d:1}),o("hallD",3,12,.5,{w:.2,d:1}),o("shaft",2,2,.6),o("talk",22,17,.8,{w:.5,d:.5,g:1}),o("c7",6,18,.5,{w:.3,d:.3});for(const[u,d]of[5.5,8.5,11.5,14.5].entries())o("c"+(u+1),d,12,.4,{w:.3,d:.3});t.buildRooms();const l=(u,d,f,m,p)=>{const b={n:[0,-.65],s:[0,.65],e:[.65,0],w:[-.65,0]}[p],g={n:0,s:Math.PI,e:-Math.PI/2,w:Math.PI/2}[p];f1(t,d,u,f,m,g),t.hides.push({id:u,x:f+b[0]*.1,z:m+b[1]*.1,h:g}),ue(t,"hide_"+u,f+b[0]*.4,1,m+b[1]*.4,b[0]?.55:.67,1.9,b[0]?.67:.55,["Im Spind verstecken","Hide in locker"],()=>h.sys.hide?.(u,f,m,g,f+b[0],m+b[1]))};l("A","hallA",10.6,2.74,"n"),l("O","office",4.3,-4.2,"e"),l("R","archive",17.7,.3,"w"),l("B","hallB",17.74,8.2,"w"),l("G","gen",24.7,3.6,"w"),l("C","hallC",10,15.74,"n"),l("K","control",24.7,13.4,"w"),Mu(t),ue(t,"ladder",.2,1.3,2,.4,2.6,.7,["Hinaufklettern","Climb up"],null),t.sign("shaft",O(`PROJEKT NACHBILD
+SUBSIDENCE`),f,1.25,7.4,1.5,.5,d<0?"e":"w","#d0aa18","#111")}md(t,"lane",60,31,[42,-5,88,9.8]);{const d=[.09,.085,.09],f=t.mesh([["fabric",p=>{p.ball(0,.13,0,.1,.14,.13,12,{tint:d}).ball(0,.3,.07,.062,.055,.06,12,{tint:d});for(const b of[-1,1])p.rod([b*.035,.33,.07],[b*.045,.385,.065],.02,6,{tint:d,r2:.002});p.rod([.05,.05,-.1],[.2,-.05,-.12],.018,6,{tint:d})}],["plain",p=>{for(const b of[-1,1])p.ball(b*.024,.31,.124,.009,.009,.004,8,{tint:[2.2,2,.5]})}]],58,.73,-4.6);let m=!1;Yn(t,"cat",58,.95,-4.6,.4,.5,.4,["Katze","Cat"],["Sie sieht nicht mich an. Sie sieht über meine Schulter.","It is not looking at me. It is looking over my shoulder."]),t.updaters.push(()=>{if(m||h.pl.x<40)return;qn(h.pl.x,h.pl.z,58,-4.6)<1.15&&(m=!0,f.visible=!1,t.rmI("cat"),S.play("twig",{at:{x:58,y:.5,z:-4.6},v:.4}))})}{const d=t.mesh($m([.13,.13,.15]),140,0,6.6,{ry:-Math.PI/2});d.visible=!1;let f=9,m=!1;const p=new Jt(new wa(7,3),new Vi({color:16769704,transparent:!0,opacity:.16,depthWrite:!1,blending:w0,map:CT()}));p.rotation.x=-Math.PI/2,p.visible=!1,t.scene.add(p),t.updaters.push(b=>{if(h.pl.x<40){m=!1,d.visible=p.visible=!1,S.stop("lanecar");return}if(!m){(f-=b)<0&&h.pl.z<4.8&&(m=!0,d.position.x=138,d.visible=p.visible=!0,S.loop("lanecar","engine",{v:.5,at:{x:138,y:.6,z:6.6}}));return}h.pl.z>4.6&&h.pl.z<9&&h.pl.x<d.position.x&&d.position.x-h.pl.x<14||(d.position.x-=b*13),p.position.set(d.position.x-5.4,.03,6.6),S.loops.get("lanecar")?.move({x:d.position.x,y:.6,z:6.6}),d.position.x<16&&(m=!1,d.visible=p.visible=!1,S.stop("lanecar"),f=ke.r(25,60))})}}let Nf;const CT=()=>{if(Nf)return Nf;const t=document.createElement("canvas");t.width=128,t.height=64;const e=t.getContext("2d"),n=e.createRadialGradient(112,32,2,80,32,60);return n.addColorStop(0,"#fff"),n.addColorStop(1,"#000"),e.fillStyle=n,e.fillRect(0,0,128,64),Nf=new Wp(t)};function LT(t){T.ch<1||h.nightActive||!ke.chance(.6)||me(async()=>{if(await y(ke.r(5,14)),h.pl.x<40||h.lv!==t)return;const e=h.pl.x+ke.pick([-9,9]),n=xe("watcher",Math.max(43,Math.min(87,e)),12,Math.PI,{npc:T.ch>=4?"double":"nameless",copy:!0});n.noBlink=!0,n.stiff=!0;let a=0;await Q(i=>{n.lookAt={x:h.pl.x,y:1.6,z:h.pl.z},n.faceTo(h.pl.x,h.pl.z);const s=qn(n.x,n.z,h.pl.x,h.pl.z),r=Math.cos(h.pl.yaw-Math.atan2(-(n.x-h.pl.x),-(n.z-h.pl.z)));return r>.9&&(a+=i),h.pl.x<40||s<7||a>2.2&&r<.3||a>9}),n.remove()})}function BT(){const t=new Zs("home"),e=[1,.82,.55];t.room({id:"street",r:[-16,-9,-0,19],h:9,indoor:!1,color:[1,.8,.5],amb:[.05,.06,.09]}),t.room({id:"living",r:[0,3,5,7],gain:2.5,h:2.6,floor:"wood",wall:"wallpaper",ceil:"plaster",color:e,step:"wood",reverb:.06}),t.room({id:"kitchen",r:[0,0,5,3],gain:2.5,h:2.6,floor:"floorTile",wall:"plaster",ceil:"plaster",color:[.95,1,.85],step:"tile",reverb:.1,walls:"nwe"}),t.room({id:"hall",r:[5,2.4,9,3.8],gain:2.5,h:2.6,floor:"wood",wall:"wallpaper",ceil:"plaster",color:e,step:"wood",reverb:.08}),t.room({id:"bath",r:[5,0,7.8,2.4],gain:2.5,h:2.6,floor:"bathTile",wall:"bathTile",ceil:"plaster",color:[.9,1,.95],step:"tile",reverb:.35}),t.room({id:"bed",r:[5,3.8,9,7],gain:2.5,h:2.6,floor:"carpet",wall:"plaster",ceil:"plaster",color:e,step:"carpet",reverb:.04}),t.room({id:"stairs",r:[9,1,12.4,5.2],gain:2.5,h:2.9,floor:"concrete",wall:"plasterGreen",ceil:"concrete",color:[.95,1,.8],step:"concrete",reverb:.4}),PT(t),t.byId.living.walls="nsew",t.open("x",3,2.85,4.3,2.3),t.open("z",0,5,1.8,2.2,.8),t.open("z",5,3.39,.76),t.open("x",2.4,6.3,.85),t.open("x",3.8,7,.85),t.open("z",9,3.1,.95),t.open("z",0,1.5,1,2.1,1.1),t.lamp("living",2.5,5,{p:.85,w:.3,d:.3,r:3}),t.lamp("living",.5,6.5,{y:1.35,g:1,p:.5,w:.1,d:.1,r:2}),t.lamp("kitchen",2.5,1.4,{p:.85,w:.9,r:3}),t.lamp("hall",7,3.1,{p:.7,w:.2,d:.2,r:2.4}),t.lamp("bath",6.4,1.2,{p:.9,w:.4,r:2.6}),t.lamp("bed",7,5.4,{p:.75,w:.25,d:.25,r:2.8}),t.lamp("bed",6.02,6.525,{y:2.02,p:.5,w:.08,d:.08,r:2,mesh:!1}),t.g("metalDark").rod([5.7,2.05,6.525],[5.98,2.12,6.525],.008,6,{room:t.byId.bed.idx}).lathe(6.02,2.03,6.525,[[.07,0],[.05,.06],[.018,.1],[.001,.105]],14,{room:t.byId.bed.idx}),t.g("plain").ball(6.02,2.045,6.525,.03,.026,.03,10,{room:t.byId.bed.idx,glow:0}),t.lamp("stairs",10.7,3,{p:.7,w:.3,d:.3}),t.lamp("street",-5,5,{y:1.5,g:2,p:2,r:5,w:.4,d:.4}),t.byId.living.lv[1]=0,t.buildRooms();const n=t.byId.street.idx;t.g("asphalt").quad([-16,-6,19],[16,0,0],[0,0,-28],{room:n,seg:2}),t.g("skyline").quad([-13,-7,19],[0,0,-28],[0,13,0],{room:n,glow:2,fit:!0,tint:[.42,.42,.5]}),t.box("metalDark","street",-5,-6,5,.1,7.4,.1,{solid:!1});for(const d of[-3,1,8,12])t.g("tree").quad([-9,-6.2,d+1.5],[0,0,-3],[0,6.2,0],{fit:!0,room:n});NT(t),ku(new re(t,"living",2.6,6.45,Math.PI),1.95),ue(t,"sofa",2.6,.5,6.4,1.8,.5,.7,["Sofa","Sofa"],()=>L("Hier ist man schnell einmal zwei Stunden älter.","Sit down here and you are suddenly two hours older.")),aa(new re(t,"living",2.6,5.15),1,.55,.38,"woodDark"),t.g("plain").lathe(2.85,.38,5.1,[[.032,0],[.038,.01],[.038,.09],[.034,.09]],14,{room:t.byId.living.idx,tint:[.3,.42,.6]}),t.box("plain","living",2.4,.38,5.2,.24,.012,.3,{solid:!1,tint:[.8,.78,.7]}),t.box("woodDark","living",2.4,0,3.35,1.2,.45,.45);for(const d of[2.1,2.7])t.box("woodDark","living",d,.06,3.585,.55,.34,.02,{solid:!1,tint:[1.2,1.15,1.1]});ch(new re(t,"living",2.4,3.36,0,.45),[.32,.3,.3]),t.box("metalDark","living",2.4,.5,3.45,.72,.52,.24,{solid:!1,bev:.03});for(const d of[-1,1])t.g("metal").rod([2.4,1.02,3.36],[2.4+d*.28,1.5,3.3],.005,5,{room:t.byId.living.idx});t.data.tv={on:!1,prog:0},oh(t,2.36,.765,3.576,.54,.4,0,(d,f,m,p)=>h.sys.tv?.draw(d,f,m,p,t.data.tv),8),ue(t,"tv",2.4,.75,3.4,.75,.6,.45,()=>t.data.tv.on?["Umschalten / aus","Change channel / off"]:["Fernseher einschalten","Turn on TV"],()=>h.sys.tv?.toggle(t.data.tv),{on:()=>t.power>0}),Os(new re(t,"living",4.6,6.2,-Math.PI/2),1.3,.7,.74,"wood"),ch(new re(t,"living",4.74,6.2,-Math.PI/2,.74)),t.box("plain","living",4.42,.74,6.2,.16,.025,.44,{solid:!1,tint:[.8,.77,.68]}),t.g("plain").soft(4.4,.74,5.84,.1,.035,.065,{room:t.byId.living.idx,tint:[.8,.77,.68],e:.7}),oh(t,4.603,.965,6.2,.34,.27,-Math.PI/2,(d,f,m)=>{d.fillStyle=t.power>0?"#123":"#020202",d.fillRect(0,0,f,m),t.power>0&&(d.fillStyle="#9ab",d.fillRect(8,8,60,6),d.fillRect(8,20,74,3),d.fillRect(8,27,66,3),d.fillRect(8,34,70,3),d.fillStyle="#c33",d.fillRect(8,48,30,10))},1),ue(t,"homepc",4.6,.95,6.2,.45,.5,.5,["Computer","Computer"],()=>L("Fünf offene Tabs. Alle heissen «Jobs».",'Five open tabs. All of them say "jobs".'));const a=t.mesh([["wood",ho]],3.98,0,6.2,{ry:Math.PI/2});t.data.chair=a;{const d=t.block(3.98,6.2,.34),f=a.position;t.updaters.push(()=>{d.on=a.visible,d.x0=f.x-.17,d.x1=f.x+.17,d.z0=f.z-.17,d.z1=f.z+.17})}ue(t,"chair",4,.5,6.2,.5,1,.5,["Stuhl","Chair"],null);const i=T.ch>=4&&!T.flags.photoSeenRight?"fam2":"fam1",s={...yu,age:7,small:!0,tired:!1,seed:317,top:"#a33"},r={skin:"#cba88e",hair:"#5a3a24",hs:"long",fem:!0,age:40,top:"#47a",seed:61},o={skin:"#c49a7a",hair:"#2a211a",hs:"short",age:44,top:"#552",seed:97};rh(i,i==="fam2"?[r,s,{...s,seed:317},o]:[r,s,o]),t.box("woodDark","living",1.1,1.3,6.975,.56,.44,.03,{solid:!1}),t.poster("living",i,1.1,1.335,6.955,.48,.37,"n"),ue(t,"famphoto",1.1,1.5,6.95,.56,.45,.12,["Familienfoto","Family photo"],()=>h.sys.famPhoto?.());{const d=new re(t,"living",.5,6.5);d.lathe("metalDark",0,0,0,[[.15,0],[.15,.02],[.03,.04],[.014,.06],[.014,1.2]],[.8,.7,.5],18).lathe("fabric",0,1.18,0,[[.2,0],[.13,.3]],[1.6,1.4,1],22),d.solid(.28,.28,1.4)}ue(t,"lampL",.5,1.2,6.5,.35,.5,.35,["Stehlampe","Floor lamp"],()=>{const d=t.byId.living;d.lv[1]=d.lv[1]?0:1,S.play("key")}),t.data.clock=V0(t,4.66,1.95,3.02,0),T.upg.rug&&t.box("rug","living",2.6,.004,5.2,2.6,.01,1.7,{solid:!1,faces:"u",fit:!0}),T.upg.plant&&(aa(new re(t,"living",1.3,6.7),.44,.34,.62,"woodDark"),t.solid(1.3,6.7,.44,.34,0,.62),d1(new re(t,"living",1.3,6.7),.62),Yn(t,"bonsai",1.3,.85,6.7,.42,.5,.32,["Bonsai","Bonsai"],["Eine chinesische Ulme. Zwölf Jahre alt, sagt das Etikett. Giessen, drehen, in Ruhe lassen.","A Chinese elm. Twelve years old, says the label. Water it, turn it, leave it alone."],["Jemand hat einen Ast geschnitten. Sauber. Ich habe gar keine Schere.","Someone has cut a branch. Neatly. I do not own any shears."])),T.upg.radio&&(jl(new re(t,"living",3.36,3.3)),c1(new re(t,"living",3.36,3.32,0,.6)),ue(t,"homeradio",3.36,.74,3.32,.4,.32,.25,["Radio","Radio"],()=>h.sys.radio?.toggle())),T.upg.lamp&&(u1(new re(t,"hall",8.68,2.58)),t.lamp("hall",8.6,2.62,{y:1.1,g:2,p:.5,r:2,mesh:!1}),Yn(t,"nightlamp",8.68,.8,2.58,.26,1,.26,["Nachtlicht","Night light"],["Läuft mit eigenem Akku. Beruhigend.","Runs on its own battery. Reassuring."]));const l=new Jt(new wa(1.8,1.4),ba(ys("glass"),{opacity:.1,side:ua}));l.position.set(0,1.5,5),l.rotation.y=Math.PI/2,t.scene.add(l),t.box("wood","living",.02,.8,5,.06,1.4,.05,{solid:!1}),t.data.curtain=!1;const c=t.mesh([["fabric",d=>d.box(0,.55,0,.06,1.8,2.1,{tint:[.9,.75,.6]})]],.1,0,5);c.visible=!1,t.data.setCurtain=d=>{c.visible=d,t.data.curtain=d},ue(t,"window",.05,1.5,5,.25,1.4,1.8,()=>T.upg.curtains?t.data.curtain?["Vorhang öffnen","Open curtain"]:["Vorhang zuziehen","Close curtain"]:["Fenster","Window"],()=>{T.upg.curtains?(t.data.setCurtain(!t.data.curtain),S.play("paper"),T.flags.curtain=t.data.curtain):h.sys.window?.()}),h1(new re(t,"kitchen",3.2,.32),3),ue(t,"sink",4.2,.95,.35,.6,.2,.5,["Spüle","Sink"],()=>S.play("stepWet")),ue(t,"stove",2.4,.95,.35,.7,.2,.5,["Etwas kochen","Cook something"],null),ue(t,"drawerK",3.3,.7,.66,.6,.2,.1,["Schublade","Drawer"],()=>{T.items.includes("torch")?L("Gummibänder, Batterien ohne Strom, ein Geburtstagskerzenstummel.","Rubber bands, dead batteries, the stump of a birthday candle."):h.sys.giveTorch?.()}),l1(new re(t,"kitchen",1,.4)),ue(t,"fridgeH",1,1,.78,.7,1.6,.12,["Kühlschrank","Fridge"],()=>h.sys.homeFridge?.()),aa(new re(t,"kitchen",4.3,2.2),.8,.8);for(let d=0;d<4;d++)t.box("plain","kitchen",4.2+d*.07,.742+d*.003,2.15+d%2*.08,.11,.003,.22,{solid:!1,bev:0,tint:[.88,.86-d*.05,.78-d*.06]});t.mesh([["wood",ho]],3.62,0,2.2,{ry:Math.PI/2-.25}),t.block(3.62,2.2,.34),ue(t,"bills",4.3,.82,2.2,.6,.15,.6,["Rechnungen","Bills"],()=>h.sys.bills?.()),t.sign("kitchen",O("MAHNUNG","FINAL NOTICE"),4.99,1.4,1.4,.34,.42,"w","#e8e2d0","#a22",void 0,8),o1(new re(t,"bath",6.4,.28)),t.solid(6.4,.28,.6,.45,0,.9),t.box("rug","bath",6.4,.002,.95,.8,.014,.5,{solid:!1}),t.data.mirror=ih(t,6.4,1.55,.03,.7,.8,0),t.data.steam=_w(t,"bath",6.4,1.55,.03,.7,.8),ue(t,"bathmirror",6.4,1.55,.1,.7,.8,.15,["Spiegel","Mirror"],()=>h.sys.homeMirror?.()),Qd(new re(t,"bath",5.45,.9),.8,1.7),t.g("metal").rod([5.87,2.02,0],[5.87,2.02,1.8],.012,8,{room:t.byId.bath.idx});{const d={room:t.byId.bath.idx,tint:[1.25,1.3,1.25]},f=72,m=[.2,.23,.6,1.2,1.75,1.97],p=v=>m.map((M,I)=>Array.from({length:f+1},(E,x)=>[5.885+Math.sin(x*.56+Math.sin(x*.13)*.8)*(.014+.012*I/5)+v,M+(I<2?Math.sin(x*.21)*.008:0),1.77-x/f*.66])),b=(v,M)=>[v*2.4,M*3];t.g("fabric").grid(p(.003),b,{...d}).grid(p(-.003),b,{...d,flip:!0});for(let v=0;v<8;v++)t.g("metal").rod([5.87,2.035,1.76-v*.09],[5.882,1.955,1.76-v*.09],.005,6,{room:d.room});t.box("plain","bath",5.03,1.02,.16,.06,.02,.16,{solid:!1,tint:[.8,.82,.8]});const g=new re(t,"bath",5.3,.055);g.box("metal",0,1.05,0,.34,.012,.1),g.lathe("plain",-.09,1.062,0,[[.028,0],[.03,.01],[.03,.13],[.014,.15],[.014,.175]],[.35,.5,.42],14).lathe("plain",.02,1.062,.005,[[.024,0],[.024,.15],[.02,.16],[.001,.162]],[.78,.7,.5],14).soft("plain",.11,1.062,0,.08,.05,.06,[.85,.75,.35],{e:.5})}ue(t,"shower",5.45,.8,.9,.8,1,1.6,["Duschen","Take a shower"],null),r1(new re(t,"bath",7.42,1.5,-Math.PI/2)),_d(new re(t,"bed",7.95,6.1,-Math.PI/2),1.45,1.95),ue(t,"bed",7.8,.45,6.1,1.6,.3,1.4,["Bett","Bed"],null),$d(new re(t,"bed",5.36,6.2,Math.PI/2)),ue(t,"wardrobe",5.6,1,6.2,.3,1.9,1.2,["Schrank","Wardrobe"],null),t.box("woodDark","bed",5.704-.009,.27,6.525,.012,1.5,.5,{solid:!1,tint:[.7,.68,.66]}),t.data.wardrobe=ih(t,5.704,1.02,6.525,.46,1.44,Math.PI/2,4.2),t.box("woodDark","bed",8.7,0,4.9,.42,.5,.4);for(const d of[.06,.28])t.box("woodDark","bed",8.48,d,4.9,.02,.19,.35,{solid:!1,tint:[1.2,1.15,1.1]}),t.g("metal").ball(8.46,d+.1,4.9,.013,.013,.013,8,{room:t.byId.bed.idx});if(t.box("plain","bed",8.72,.5,4.9,.07,.08,.15,{solid:!1,tint:[.1,.1,.11]}),t.sign("bed","03:17",8.684,.515,4.9,.13,.05,"w","#100","#e02a1a",1,5),ue(t,"nightstand",8.7,.55,4.9,.4,.2,.4,["Nachttisch","Nightstand"],()=>L("Der Wecker, den Papa mir geschenkt hat. Er steht seit Jahren auf 03:17. Batterie leer, dachte ich immer.","The alarm clock Dad gave me. It has said 03:17 for years. Dead battery, I always assumed.")),t.door("homefront","z",9,3.1,.95,{tex:"door",locked:!0,dir:-1,sw:1.5}),t.door("bath","x",2.4,6.3,.85,{dir:-1,sw:1.45}),t.door("bedroom","x",3.8,7,.85,{dir:1}),T.upg.lock){const d=new Gn("metal");mT(d);const f=t.getD("homefront"),m=ba("metal"),p=new Jt(d.build(),m);p.position.set(.95-.1,1.32,-.03),f.mesh.children[0].add(p),f.mats.push(m)}ue(t,"peephole",8.93,1.58,3.1,.12,.16,.2,["Durch den Türspion schauen","Look through the peephole"],()=>h.sys.peephole?.(),{pri:1}),t.box("metalDark","stairs",12.25,1,2.2,.2,.7,1.5,{solid:!1,tint:[1.2,1.2,1.1]}),ue(t,"mailbox",12.2,1.35,2.2,.25,.7,1.5,["Briefkasten","Mailbox"],null),t.sign("stairs","BERGER",12.13,1.5,2.2,.3,.1,"w"),ue(t,"downstairs",10.7,1.2,5.05,1.5,2.2,.3,["Mit dem Lift hinunter","Take the lift down"],()=>h.sys.lift?.(!1),{reach:2.8});{const d=new re(t,"stairs",10.7,5.17,Math.PI);for(const f of[-1,1])d.box("metal",f*.33,.02,-.02,.65,2.1,.03,{tint:[.95,.98,1]}).box("metalDark",f*.72,0,.01,.13,2.24,.08);d.box("metalDark",0,2.12,.01,1.57,.14,.08).box("metalDark",0,0,0,.014,2.12,.012,{tint:[.1,.1,.1]}).box("metal",1,1.05,0,.12,.2,.03).lathe("metal",1,0,0,[[.001,0],[.001,.001]]),d.ball("plain",1,1.18,.02,.018,[2.2,1.6,.6],.018,.008).ball("plain",1,1.11,.02,.018,[.6,.6,.6],.018,.008),t.sign("stairs","3 ▼",10.7,2.3,5.12,.4,.16,"n","#120804","#ff7a30",1,9)}t.sign("stairs","3",9.02,1.9,4.5,.4,.4,"e","#5d7063","#dad6c0");const u=(d,f,m,p,b)=>{t.box("plain",d,f+p,1.15,m+b,.09,.13,.09,{solid:!1,tint:[.9,.9,.85]}),ue(t,"sw_"+d,f+p*2,1.2,m+b*2,.18,.2,.18,["Lichtschalter","Light switch"],()=>{const g=t.byId[d];g.lv[0]=g.lv[0]?0:1,S.play("key",{v:.5})})};return u("living",4.97,3.75,-.02,0),u("kitchen",.72,2.97,0,-.02),u("hall",5.03,3.7,.02,0),u("bath",6.95,2.37,0,-.02),u("bed",6.35,3.83,0,.02),t1(t,[[0,0,12.4,7]],260),Object.assign(t.spots,{bed:[6.7,5.2,0],sofa:[2.6,6.35,Math.PI],door:[8.4,3.1,Math.PI/2],outside:[9.9,3.1,-Math.PI/2],kitchen:[2.5,1.6,0],corner:[.6,3.6,0],hallend:[5.5,3.1,Math.PI/2],bedside:[6.5,5.9,Math.PI/2],tvfront:[2.4,4.4,0],lookout:[-5.4,5.6,Math.PI/2]}),t.fogIn=[8,40,460810],t.fogOut=[8,40,460810],t.finish(.2),t}function FT(){const t=new Zs("bus"),e=new gt(9);t.room({id:"road",r:[-30,-40,30,40],h:9,indoor:!1,color:[1,.8,.52],amb:[.08,.095,.13]}),t.room({id:"bus",r:[-1.25,-5,1.25,5],h:2.25,floor:"metalDark",wall:"busWall",ceil:"busWall",color:[1,.95,.7],step:"metal",reverb:.12});for(const s of[-2.6,-.6,1.4,3.4])t.open("z",-1.25,s,1.7,1.95,.95),s>-2&&t.open("z",1.25,s,1.7,1.95,.95);t.open("z",1.25,-3.6,1,2.05),t.open("x",-5,0,2.2,1.95,.95);for(const s of[-3.5,0,3.4])t.lamp("bus",0,s,{p:.7,w:.16,d:1,r:2.6});for(const s of[-9,9])t.lamp("road",s,0,{y:5,g:2,p:0,mesh:!1});t.buildRooms();const n=t.byId.road.idx;t.g("asphalt").quad([-4,-.5,40],[8,0,0],[0,0,-80],{room:n,seg:6}),t.g("grass").quad([-30,-.52,40],[26,0,0],[0,0,-80],{room:n,seg:6}),t.g("grass").quad([4,-.52,40],[26,0,0],[0,0,-80],{room:n,seg:6});for(const s of[-1,1])t.wall("z",s*1.25,-5,5,s,t.byId.road,"busWall",2.5,!1);const a=(s,r)=>{t.box("fabric","bus",s,.1,r,.38,.36,.44,{tint:[.7,.5,.45]}),t.box("fabric","bus",s,.46,r+.2,.38,.6,.07,{solid:!1,tint:[.7,.5,.45]})};for(const s of[-1.4,-.4,.6,1.6,2.6,3.6])a(-1.03,s),a(-.63,s),s>-1&&(a(1.03,s),a(.63,s));for(let s=0;s<5;s++)a(-.95+s*.47,4.6);t.box("metalDark","bus",-.7,0,-4.6,.9,.82,.4),t.mesh([["metalDark",s=>{for(let r=0;r<20;r++){const o=r/20*6.283,l=(r+1)/20*6.283;s.rod([Math.sin(o)*.2,Math.cos(o)*.06,Math.cos(o)*.19],[Math.sin(l)*.2,Math.cos(l)*.06,Math.cos(l)*.19],.014,6)}s.rod([0,0,0],[0,-.2,-.16],.02,6).rod([-.19,0,0],[.19,0,0],.012,5)}]],-.7,.98,-4.22),t.box("fabric","bus",-.7,0,-3.7,.5,.5,.5),t.box("fabric","bus",-.7,.5,-3.46,.5,.7,.08,{solid:!1}),t.box("busWall","bus",-.2,0,-3.3,.05,.85,1.2,{tint:[.7,.7,.6]});for(const s of[-2.4,.2,2.8])t.box("metal","bus",.25,0,s,.04,2.25,.04,{tint:[1.2,1,.4],solid:!1});t.sign("bus",O("NICHT MIT DEM FAHRER SPRECHEN","DO NOT TALK TO THE DRIVER"),-.16,.6,-3.3,.9,.18,"e","#ddd","#222",void 0,7),ue(t,"driver",-.7,1.1,-3.7,.8,1.4,.8,["Fahrer ansprechen","Talk to the driver"],null,{reach:2.8,pri:1});for(const[s,r]of[-.4,.6,1.6,2.6].entries())ue(t,"seat"+s,.95,.55,r,.5,.6,.5,["Hinsetzen","Sit down"],null);ue(t,"busdoor",1.2,1,-3.6,.3,2,1,["Aussteigen","Get off"],null),Yn(t,"tally",-1.2,1.4,-4.3,.1,.4,.5,["Strichliste am Fahrerplatz","Tally by the driver's seat"],["Zwei Spalten. «Hin»: viele Striche. «Zurück»: weniger.",'Two columns. "Out": many marks. "Back": fewer.']),t.solid(1.25,-3.6,.1,1,0,2,!0);const i=[];for(let s=0;s<34;s++){const r=s%2?1:-1;i.push({o:t.mesh([[s%7===0?"bare":"tree",o=>{o.quad([-1.6,0,0],[3.2,0,0],[0,7,0],{fit:!0}),o.quad([0,0,1.6],[0,0,-3.2],[0,7,0],{fit:!0})}]],r*e.r(5.4,13),-.6,e.r(-38,38),{alpha:!0,side:2})})}for(let s=0;s<3;s++)i.push({lamp:!0,o:t.mesh([["metalDark",r=>r.box(0,0,0,.1,5,.1).box(-.6,5,0,1.2,.08,.1)],["plain",r=>r.box(-1.1,4.92,0,.4,.07,.16,{tint:[3,2.6,1.7]})]],4.8,-.5,-30+s*26)});return t.data.speed=0,t.data.things=i,t.data.fig=null,t.updaters.push(s=>{const r=t.data.speed;for(const o of i)if(o.o.position.z+=r*s,o.o.position.z>38&&(o.o.position.z-=76),o.lamp&&r>1){const l=Math.abs(o.o.position.z);if(t.byId.bus.fl[1]=1,l<4)for(const c of o.o.mats)c.lit.value.set(.6,.5,.3)}t.data.fig&&(t.data.fig.root.position.z+=r*s),r>1&&(h.pl.shake=Math.max(h.pl.shake,.05))}),Object.assign(t.spots,{door:[.7,-3.4,0],driver:[-.7,-3.72,Math.PI],seat:[.95,.6]}),t.fogIn=[4,26,461069],t.fogOut=[4,26,461069],t.finish(.3),t}const Zn=[.12,.12,.13],cs=[.78,.75,.62],i0=[.46,.52,.47],lr=[1.2,.95,.5],tp=[.62,.1,.07],s0=[.8,.77,.64];function UT(t,e,n,a){la("akte",128,64,r=>{r.fillStyle="#d8cfae",r.fillRect(0,0,128,64),r.strokeStyle="#6b1d16",r.lineWidth=3,r.strokeRect(5,5,118,54),r.fillStyle="#2a2822",r.font="bold 20px monospace",r.textAlign="center",r.fillText("NB",64,28),r.fillRect(20,38,88,2),r.fillRect(20,47,62,2)});const i=new gt(a),s=t.lv.byId[t.rid].idx;t.solid(e,n,1.95);for(const r of[-1,1])for(const o of[-1,1])t.box("metalDark",r*(e/2-.02),0,o*(n/2-.02),.04,1.95,.04,{bev:.004,tint:i0});for(const r of[.1,.56,1.02,1.48,1.92])if(t.box("metalDark",0,r,0,e-.01,.025,n-.01,{tint:i0}),!(r>1.8))for(const o of[-1,1]){let l=-e/2+.07;for(;l<e/2-.14;){const c=i.chance(.6),u=c?i.r(.26,.36):i.r(.055,.085);if(l+u>e/2-.05)break;if(i.chance(c?.14:.06)){l+=u;continue}const d=c?i.r(.24,.3):i.r(.29,.32),f=o*(n/4+i.r(-.015,.02)),m=n/2-.07,p=i.r(.7,1.05),b=c?[p,p*.95,p*.84]:i.pick([[.2,.22,.2],[.34,.3,.22],[.16,.2,.24],[.36,.16,.12]]);t.box(c?"cardboard":"plain",l+u/2,r+.026,f,u-.008,d,m,{bev:.005,tint:b,fit:c});const g=f+o*(m/2+.003),v=c?.15:u*.66,M=c?.08:.11,I=r+.026+d*(c?.45:.55);t.lv.g("akte").quad(t.p(l+u/2-o*v/2,I,g),Lo(t.p(o*v,0,0),t.p(0,0,0)),[0,M,0],{fit:!0,room:s,tint:[p,p,p]}),c||t.ball("plain",l+u/2,r+.09,g,.012,Zn,.012,.003),l+=u+(c?i.r(.005,.03):.002)}}}const Lo=(t,e)=>[t[0]-e[0],t[1]-e[1],t[2]-e[2]];function z2(t,e,n,a,i=[.2,.34,.26]){t.lathe("metalDark",e,n,a,[[.001,0],[.08,0],[.08,.014],[.02,.024],[.001,.026]],Zn,18).rod("metal",[e,n+.02,a],[e-.05,n+.24,a-.05],.008,lr).rod("metal",[e-.05,n+.24,a-.05],[e+.05,n+.4,a+.03],.008,lr).ball("metal",e-.05,n+.24,a-.05,.014,lr).lathe("metal",e+.07,n+.3,a+.05,[[.09,0],[.07,.05],[.03,.1],[.012,.12]],i,18).ball("plain",e+.07,n+.325,a+.05,.03,cs)}function ir(t,e,n,a,i,s){const r=new gt(s),o=t.lv.byId[t.rid].idx,l=t.lv.g("plain");for(let c=0;c<i;c++){const u=r.r(-.5,.5),d=e+r.r(-.05,.05),f=a+r.r(-.04,.04),m=r.r(.8,1.02),p=(g,v,M=0)=>t.p(d+Math.cos(u)*g+Math.sin(u)*v,n+c*.0035+M,f-Math.sin(u)*g+Math.cos(u)*v),b=p(-.105,.148);if(l.quad(b,Lo(p(.105,.148),b),Lo(p(-.105,-.148),b),{room:o,tint:[s0[0]*m,s0[1]*m,s0[2]*m]}),c===i-1)for(let g=0;g<7;g++){const v=p(-.08,.11-g*.033,.0015),M=r.r(.08,.155);l.quad(v,Lo(p(-.08+M,.11-g*.033,.0015),v),Lo(p(-.08,.1-g*.033,.0015),v),{room:o,tint:[.2,.19,.17]})}}}const Cf=(t,e,n,a)=>{t.lathe("plain",e,n,a,[[.001,0],[.055,0],[.062,.026],[.05,.026],[.042,.009],[.001,.009]],[.24,.15,.08],16);for(const[i,s]of[.4,1.9,3.6].entries())t.rod("plain",[e+Math.cos(s)*.015,n+.015,a+Math.sin(s)*.015],[e+Math.cos(s)*.05,n+.026+i*.003,a+Math.sin(s)*.05],.0042,i?cs:[.75,.45,.2],6)},P2=(t,e,n,a,i)=>t.lathe("plain",e,n,a,[[.001,0],[.036,0],[.038,.09],[.033,.09],[.031,.07],[.001,.07]],i,16).rod("plain",[e+.036,n+.07,a],[e+.06,n+.045,a],.006,i,6).rod("plain",[e+.06,n+.045,a],[e+.036,n+.02,a],.006,i,6);function OT(t,e,n,a){t.box("plain",e,n,a,.34,.06,.32,{tint:[.2,.25,.23],bev:.014}).box("plain",e,n+.06,a-.07,.34,.07,.17,{tint:[.2,.25,.23],bev:.02}).rod("plain",[e-.2,n+.15,a-.1],[e+.2,n+.15,a-.1],.02,Zn,12).box("plain",e,n+.16,a-.115,.21,.16,.003,{tint:s0,bev:0});for(const i of[-1,1])t.rod("metal",[e+i*.2,n+.15,a-.1],[e+i*.22,n+.15,a-.1],.024,Zn,12);for(let i=0;i<4;i++)for(let s=0;s<9;s++)t.box("plain",e-.125+s*.031+i%2*.008,n+.062+(3-i)*.006,a+.04+i*.03,.02,.012,.02,{bev:.003,tint:cs})}function N2(t,e,n,a,i,s){const r=new re(t,e,n,i,s,a),o=[];r.box("metalDark",0,0,0,.66,.54,.16,{tint:[.8,.85,.82],bev:.012}).box("metal",0,.02,.083,.62,.5,.008,{tint:[.52,.55,.52],bev:0}).box("metalDark",0,.06,.1,.2,.09,.03).box("plain",0,.16,.088,.16,.05,.006,{tint:[.7,.66,.45],bev:0});for(let u=0;u<5;u++)r.box("plain",.14+u*.034,.06,.098,.026,.03,.024,{bev:.004,tint:u===4?tp:cs});for(const u of[0,1])r.rod("metal",[-.24+u*.07,.075,.085],[-.24+u*.07,.075,.115],.02,Zn,14);for(const u of[-1,1]){const[d,,f]=r.p(u*.155,0,.1),m=t.mesh([["plain",p=>{p.lathe(0,0,0,[[.001,0],[.09,0],[.09,.012],[.001,.012]],22,{tint:[.17,.11,.07]})}],["metal",p=>{for(let b=0;b<3;b++){const g=b*2.0944;for(const v of[-.002,.014])p.rod([0,v,0],[Math.cos(g)*.13,v,Math.sin(g)*.13],.012,6,{tint:[.9,.9,.86]})}for(let b=0;b<20;b++){const g=b/20*6.2832,v=(b+1)/20*6.2832;p.rod([Math.cos(g)*.13,.006,Math.sin(g)*.13],[Math.cos(v)*.13,.006,Math.sin(v)*.13],.006,5,{tint:[.9,.9,.86]})}p.lathe(0,0,0,[[.001,0],[.026,0],[.026,.022],[.001,.022]],14,{tint:Zn})}]],d,a+.37,f,{ry:s});m.rotation.order="YXZ",m.rotation.x=Math.PI/2,o.push(m)}r.rod("plain",[-.1,.24,.11],[-.06,.1,.125],.003,[.17,.11,.07],4).rod("plain",[.1,.24,.11],[.06,.1,.125],.003,[.17,.11,.07],4);let l=0;const c=o.map(u=>u.children);t.updaters.push(u=>{if(!(t.power<=0)){l+=u*1.3;for(const d of c)for(const f of d)f.rotation.y=-l}})}function C2(t,e,n=!1){const i=n?1.62:1.86,s=.36,r=n?[1.1,1.05,.9]:[.6,.66,.62],o=new gt(e),l=n?"wood":"metalDark";t.solid(.86,i,.5);for(const c of[-1,1]){const u=c<0?.86:.66;for(const d of[-1,1])t.rod(l,[d*(.86/2-.02),0,c*i/2],[d*(.86/2-.02),u,c*i/2],.02,r,8).ball(l,d*(.86/2-.02),u,c*i/2,.026,r);t.rod(l,[-.86/2+.02,u-.03,c*i/2],[.86/2-.02,u-.03,c*i/2],.016,r,8).rod(l,[-.86/2+.02,s-.04,c*i/2],[.86/2-.02,s-.04,c*i/2],.016,r,8);for(let d=1;d<6;d++)t.rod(l,[-.86/2+d*.86/6,s-.04,c*i/2],[-.86/2+d*.86/6,u-.03,c*i/2],.008,r,6)}for(const c of[-1,1])t.box(l,c*(.86/2-.03),s-.06,0,.03,.05,i-.02,{tint:r,bev:.004});for(let c=0;c<9;c++)t.box("metal",0,s-.045,-i/2+.12+c*(i-.24)/8,.86-.06,.008,.03,{bev:0,tint:[.5,.4,.3]});t.soft("plain",0,s-.03,0,.86-.04,.13,i-.06,[.6,.57,.46],{e:.16}),n?t.soft("bed",0,s+.045,.16,.86,.09,i-.5,[1,1,1],{e:.2}).soft("plain",0,s+.08,-i/2+.24,.5,.1,.32,[.82,.8,.7],{e:.5}):t.soft("fabric",o.r(-.06,.06),s+.06,.5,.86-.1,.1,.5,[.34,.36,.3],{e:.4}).soft("plain",o.r(-.05,.05),s+.075,-i/2+.22,.5,.09,.3,[.66,.63,.52],{e:.5})}function is(t,e,n,a,i,s,r="metalDark"){const o=t.g(r),l=Math.max(1,Math.round(Math.hypot(a[0]-n[0],a[1]-n[1],a[2]-n[2])/.9)),c=m=>[n[0]+(a[0]-n[0])*m,n[1]+(a[1]-n[1])*m,n[2]+(a[2]-n[2])*m],u={room:t.byId[e].idx,tint:s},d=Lo(c(1),c(0)),f=Math.hypot(...d);for(let m=0;m<l;m++)if(o.rod(c(m/l),c((m+1)/l),i,8,u),m%3===1){const p=c(m/l),b=.03/f;o.rod(p,[p[0]+d[0]*b,p[1]+d[1]*b,p[2]+d[2]*b],i*1.45,8,u)}}function nu(t,e,n,a,i,s){const r=t.g("metal"),o={room:t.byId[e].idx,tint:[.72,.56,.2]};for(const l of[-1,1]){r.rod([n,0,a+l*.22],[n,s,a+l*.22],.024,8,o);for(const c of[.35,1.3,2.25])r.rod([n,c,a+l*.22],[n-i*.14,c,a+l*.22],.014,6,o)}for(let l=.28;l<s;l+=.28)r.rod([n,l,a-.22],[n,l,a+.22],.015,8,{...o,tint:[.62,.56,.42]})}function L2(t,e,n,a,i,s,r,o){const l=new gt(r),c=t.g("plain"),u={room:t.byId[e].idx,tint:o};for(let d=0;d<i;d++){const f=d%5,m=Math.floor(d/5),p=Math.floor(m/s),b=m%s*.15+(f<4?f*.024:-.012)+l.r(-.004,.004),g=n[1]-p*.14+l.r(-.006,.006),v=(x,k)=>[n[0]+a[0]*x,k,n[2]+a[2]*x],M=v(b,g),I=f<4?v(b+l.r(-.008,.008),g+.09):v(b+.105,g+.085),E=.006;c.quad(M,[a[0]*E,f<4?0:-E,a[2]*E],Lo(I,M),u)}}function HT(t){const e=s=>({room:t.byId[s].idx}),n=(s,r,o,l,c,u=.95)=>t.sign(s,O(...r),o,2.32,l,u,.18,c,"#c9c3a4","#1b1d19");n("hallA",["BEOBACHTUNG","OBSERVATION"],7,2.975,"n"),n("hallA",["BÜRO","OFFICE"],7,1.025,"s",.7),n("hallA",["ARCHIV","ARCHIVE"],13,1.025,"s",.7),n("hallA",["KAMMER","CHAMBER"],14,2.975,"n",.8),n("hallB",["GENERATOR","GENERATOR"],17.975,6,"w"),n("hallB",["KONTROLLRAUM","CONTROL ROOM"],17.975,11.5,"w",1.1),n("hallB",["ZELLEN 1–4 · 7","CELLS 1–4 · 7"],16.025,15,"e",1.1),n("hallC",["AUSGANG","EXIT"],4.025,15,"e",.8);const a=[.62,.7,.64],i=[.6,.3,.18];is(t,"hallA",[4.1,2.56,1.12],[15.9,2.56,1.12],.055,a),is(t,"hallA",[4.1,2.6,1.28],[15.9,2.6,1.28],.028,i,"rust"),is(t,"hallB",[17.88,2.58,1.1],[17.88,2.58,15.9],.055,a),is(t,"hallB",[17.72,2.61,1.1],[17.72,2.61,15.9],.028,i,"rust"),is(t,"hallC",[4.1,2.58,15.88],[15.9,2.58,15.88],.055,a),is(t,"hallC",[4.1,2.61,15.7],[15.9,2.61,15.7],.028,i,"rust"),is(t,"hallD",[2.12,2.58,4.1],[2.12,2.58,15.9],.055,a),is(t,"hallD",[2.28,2.61,4.1],[2.28,2.61,15.9],.028,i,"rust"),is(t,"tunnel",[-8.9,2.3,14.14],[1.9,2.3,14.14],.1,i,"rust"),is(t,"tunnel",[-8.9,2.05,14.1],[1.9,2.05,14.1],.045,a);for(const s of[15.86,15.9])is(t,"tunnel",[-8.9,1.9+(s-15.86)*3,s],[1.9,1.9+(s-15.86)*3,s],.014,Zn,"plain");{const s=new re(t,"obs",9.4,5.5,-Math.PI/2,.8);ir(s,-.9,.002,.04,5,3),ir(s,-.45,.002,.08,3,8),ir(s,.55,.002,.05,4,5),Cf(s,.16,0,.16),P2(s,1.15,0,.12,[.5,.55,.5]),s.lathe("metalDark",1.42,0,-.02,[[.001,0],[.05,0],[.05,.012],[.001,.014]],Zn,14).rod("metal",[1.42,.01,-.02],[1.4,.22,.03],.006,lr).rod("metalDark",[1.4,.2,.02],[1.39,.27,.06],.018,Zn,10);for(const o of[-1,1])s.lathe("plain",-1.38+o*.075,0,.06,[[.001,0],[.04,0],[.045,.02],[.03,.04],[.001,.042]],Zn,14);for(let o=0;o<6;o++){const l=o/6*Math.PI,c=(o+1)/6*Math.PI;s.rod("plain",[-1.38-Math.cos(l)*.075,.03,.06-Math.sin(l)*.1],[-1.38-Math.cos(c)*.075,.03,.06-Math.sin(c)*.1],.006,Zn,6)}for(const o of[4.6,6.4]){const l=new re(t,"obs",8.62,o,Math.PI/2+(o>5?.35:-.2));n0(l,[.26,.24,.2]),l.solid(.46,.46,.45)}N2(t,"obs",6,1,7.9,Math.PI);const r=new re(t,"obs",6,7.72,Math.PI);aa(r,1,.5,.95,"metalDark")}{const s=new re(t,"chamber",15.55,6.8);s.solid(.66,1.9,.8);for(const r of[-1,1]){s.rod("metal",[r*.3,.62,-.92],[r*.3,.62,.92],.018,cs);for(const o of[-1,1])s.rod("metal",[r*.28,.09,o*.75],[r*-.28,.62,o*.6],.014,cs).lathe("plain",r*.28,0,o*.75,[[.02,0],[.045,.02],[.045,.07],[.02,.09]],Zn,10)}s.soft("plain",0,.62,.1,.6,.1,1.7,[.3,.32,.27],{e:.14}).soft("plain",0,.7,-.68,.42,.08,.26,[.7,.68,.56],{e:.5});for(const r of[-.25,.2,.62])s.box("plain",0,.712,r,.62,.014,.055,{tint:[.36,.2,.1],bev:.004}).box("metal",.12,.726,r,.05,.008,.065,{tint:lr,bev:0});for(const r of[-.25,.62])s.box("plain",.31,.4,r,.012,.32,.05,{tint:[.36,.2,.1],bev:.003});t.g("metalDark").lathe(13.9,.003,6.7,[[.001,.002],[.14,.002],[.15,0]],20,{...e("chamber"),tint:[.4,.4,.4]});for(let r=-3;r<4;r++)t.g("plain").box(13.9+r*.034,.004,6.7,.014,.004,.2-Math.abs(r)*.035,{...e("chamber"),tint:[.03,.03,.03]})}{const s=new re(t,"office",7.5,-3.8),r=new re(t,"office",7.5,-3.8,0,.74);Os(s,1.8,.8),OT(r,-.1,0,-.08),z2(r,-.68,0,-.16),ir(r,.42,.002,.06,6,11),ir(r,-.5,.002,.16,2,12),Cf(r,.74,0,.2),P2(r,.7,0,-.2,[.55,.5,.4]),r.box("woodDark",.4,0,-.3,.2,.15,.012,{bev:.003}).box("plain",.4,.015,-.293,.17,.12,.003,{tint:[.62,.56,.42],bev:0});const o=new re(t,"office",7.35,-4.42,-.25);n0(o,[.3,.17,.1]),o.solid(.46,.4,.45),t.box("rug","office",7.3,.004,-2.2,2.6,.01,1.8,{solid:!1,faces:"u",fit:!0});const l=new re(t,"office",4.45,-1.2,Math.PI/2);l.solid(.5,.62,1.32),l.box("metalDark",0,0,0,.5,1.32,.62,{tint:i0,bev:.01});for(let d=0;d<4;d++)l.box("metal",0,.04+d*.32,.312,.45,.29,.016,{tint:[.42,.48,.43],bev:.005}).rod("metal",[-.06,.18+d*.32,.335],[.06,.18+d*.32,.335],.008,lr).box("plain",0,.23+d*.32,.321,.12,.045,.004,{tint:s0,bev:0});ir(new re(t,"office",4.45,-1.2,Math.PI/2,1.32),0,.002,0,4,21);for(const[d,f]of[5.3,8.6].entries())t.box("woodDark","office",f,1.45,-4.975,.5,.38,.03,{solid:!1}),t.box("plain","office",f,1.48,-4.957,.44,.32,.006,{solid:!1,tint:d?[.5,.48,.4]:[.66,.62,.5]});const c=new re(t,"office",9.62,-.6,-Math.PI/2);c.solid(1.6,.6,1.8),c.box("woodDark",0,0,-.27,1.6,1.8,.03);for(const d of[-.785,0,.785])c.box("woodDark",d,0,0,.03,1.8,.56);const u=new gt(17);for(const d of[0,.42,.84,1.26,1.77]){if(c.box("woodDark",0,d,0,1.6,.03,.56),d>1.5)continue;let f=-.76;for(;f<.72;){const m=u.r(.025,.06),p=u.r(.22,.33);if(f<.02&&f+m>-.02){f=.021;continue}if(u.chance(.1)){f+=.09;continue}const b=u.pick([[.3,.12,.08],[.12,.18,.14],[.32,.27,.16],[.13,.14,.2],[.5,.46,.36]]);c.box("plain",f+m/2,d+.03,.13+u.r(-.02,.02),m-.003,p,.24,{tint:b,bev:.003}),c.box("plain",f+m/2,d+.03+p*.72,.256,m*.7,.03,.012,{tint:[.7,.58,.3],bev:0}),f+=m}}}for(const[s,r]of[11.6,13.6,15.6].entries())UT(new re(t,"archive",r,-3.6,Math.PI/2),2.2,.7,31+s*7);{const s=new re(t,"archive",11,.2);aa(s,1.2,.7,.74,"woodDark");const r=new re(t,"archive",11,.2,Math.PI,.74);z2(r,-.42,0,-.14),ir(r,.08,.002,.04,4,41),r.box("cardboard",.42,0,-.02,.28,.02,.34,{tint:[.95,.88,.7],bev:.003});const o=new re(t,"archive",11.1,-.42,.2);gy(o,"woodDark"),o.solid(.42,.42,.45)}{const s=t.g("rust"),r=t.g("metal"),o={...e("gen"),tint:[.7,.5,.4]},l=24.78,c=8;for(const[f,m]of[[0,.78],[1.3,2.7]])s.rod([l,f,c],[l,m,c],.085,14,o);s.rod([l,.78,c],[l,1.3,c],.125,16,{...o,tint:[.55,.5,.42]});for(const f of[.76,1.26])s.rod([l,f,c],[l,f+.05,c],.165,16,o);r.rod([l,1.04,c],[l-.24,1.04,c],.024,10,{...e("gen"),tint:cs});const u={...e("gen"),tint:[.85,.13,.08]},d=l-.25;for(let f=0;f<18;f++){const m=f/18*6.2832,p=(f+1)/18*6.2832;r.rod([d,1.04+Math.sin(m)*.2,c+Math.cos(m)*.2],[d,1.04+Math.sin(p)*.2,c+Math.cos(p)*.2],.016,7,u)}for(let f=0;f<5;f++){const m=f*1.2566;r.rod([d,1.04,c],[d,1.04+Math.sin(m)*.2,c+Math.cos(m)*.2],.011,6,u)}r.ball(d,1.04,c,.035,.035,.035,10,u),t.sign("gen",O("FLUTUNG – NUR VON HAND HALTEN","FLOODING – MUST BE HELD BY HAND"),24.975,1.52,7.1,1.15,.24,"w","#a2281c","#eee3c8",void 0,12)}{const s=new re(t,"control",24.4,11.4,-Math.PI/2),r=new gt(5);s.solid(3,.7,1.3),s.box("metalDark",0,0,-.02,3,.74,.62,{tint:i0}).box("metal",0,.74,0,3.04,.05,.72,{tint:[.5,.55,.5]});for(let o=0;o<4;o++)s.box("metalDark",-1.12+o*.75,.07,.292,.68,.6,.012,{tint:[.72,.8,.74],bev:.003}).box("metal",-1.12+o*.75,.54,.305,.16,.02,.02,{tint:lr,bev:.003});for(const o of[-1,0,1]){s.box("metalDark",o,.79,-.1,.74,.53,.4,{bev:.02,tint:[.7,.76,.7]});for(const l of[-1,1])s.rod("plain",[o+l*.3,.81,.1],[o+l*.3,.81,.125],.012,Zn,8)}for(const o of[-.5,.5])for(let l=0;l<3;l++)for(let c=0;c<4;c++){const u=o-.09+c*.06;l<2?s.box("plain",u,.79,.02+l*.07,.036,.022,.036,{bev:.005,tint:r.pick([cs,cs,cs,tp,[.7,.55,.12],[.12,.3,.16]])}):s.rod("plain",[u,.79,.2],[u,.825,.2],.016,Zn,12)}for(const o of[-1,0,1]){for(let l=0;l<9;l++)s.box("plain",o-.24+l*.06,.79,.19,.012,.03,.03,{bev:.003,tint:l%3?cs:Zn});s.box("plain",o,.79,.27,.6,.012,.05,{bev:.004,tint:[.16,.18,.16]})}s.lathe("metalDark",.52,.79,.28,[[.001,0],[.05,0],[.04,.02],[.001,.02]],Zn,14).rod("metal",[.52,.8,.28],[.5,1.02,.24],.006,lr).rod("metalDark",[.5,1,.245],[.49,1.08,.29],.017,Zn,10),ir(new re(t,"control",24.4,11.4,-Math.PI/2,.793),-.52,.002,.27,2,51),N2(t,"control",24.9,1.42,11.4,-Math.PI/2);for(const[o,l]of[[10.35,.3],[12.3,-.4]]){const c=new re(t,"control",23.55,o,Math.PI/2+l);n0(c),c.solid(.46,.46,.45)}la("labtafel"+O("","e"),512,256,o=>{o.fillStyle="#c3c6b4",o.fillRect(0,0,512,256),o.fillStyle="rgba(60,70,60,.12)";for(let l=0;l<40;l++)o.fillRect(r.r(0,460),r.r(0,240),r.r(20,120),r.r(4,16));o.strokeStyle="#1e2a3a",o.lineWidth=3,o.strokeRect(60,36,210,92);for(let l=0;l<4;l++)o.strokeRect(150+l*27,50,11,52);o.strokeRect(82,92,44,16),o.strokeStyle="#8c1f16",o.lineWidth=4,o.beginPath(),o.ellipse(104,100,36,20,0,0,7),o.stroke(),o.beginPath(),o.moveTo(104,122),o.lineTo(110,186),o.lineTo(100,176),o.moveTo(110,186),o.lineTo(117,174),o.stroke(),o.strokeStyle="#1e2a3a",o.lineWidth=3,o.strokeRect(60,190,210,42),Bc(o,O("MUND","MOUTH"),104,24,22,"#8c1f16"),Bc(o,O("OHR","EAR"),165,212,24,"#8c1f16");for(let l=0;l<7;l++)Bc(o,String(l+1),318,44+l*28,19,"#1e2a3a"),o.beginPath(),o.moveTo(338,48+l*28),o.lineTo(356+l*20,48+l*28),o.stroke();Bc(o,"= 1",400,238,24,"#8c1f16")}),t.poster("control","labtafel"+O("","e"),21,1,9.05,2.2,1.1,"s");for(const o of[.98,2.1])t.box("metal","control",21,o,9.04,2.28,.035,.05,{solid:!1});for(const o of[19.88,22.12])t.box("metal","control",o,.98,9.04,.035,1.15,.05,{solid:!1});for(const[o,l]of[20.5,20.7,21.3].entries())t.g("plain").rod([l,1.03,9.085],[l+.1,1.03,9.09],.008,8,{...e("control"),tint:o===1?tp:Zn})}for(const[s,r]of[5.5,8.5,11.5,14.5].entries()){const o="c"+(s+1);C2(new re(t,o,r-.95,11.05),61+s);const l=t.g("metal"),c={...e(o),tint:[.5,.52,.5]};l.lathe(r+1.2,0,10.35,[[.001,.02],[.11,.02],[.14,.28],[.15,.29],[.14,.29],[.105,.03],[.001,.03]],18,c),t.box("metalDark",o,r+.5,.55,10.13,.5,.03,.24,{solid:!1,tint:i0}),l.lathe(r+.4,.58,10.15,[[.001,0],[.035,0],[.04,.08],[.034,.08],[.03,.006],[.001,.006]],14,c)}L2(t,"c2",[8.05,2.02,10.022],[1,0,0],210,11,71,[.1,.1,.08]);{const s="ruth"+O("","e");la(s,512,96,r=>{const o=new gt(6);r.clearRect(0,0,512,96),r.fillStyle="#4a130c",r.textAlign="center",r.font="bold 50px sans-serif",[...O("ICH HEISSE RUTH","MY NAME IS RUTH")].forEach((l,c)=>{r.save(),r.translate(28+c*32.5,64+o.r(-6,6)),r.rotate(o.r(-.14,.14)),r.fillText(l,0,0),r.restore()})});for(const r of[1.55,1.2])t.mesh([[s,o=>o.quad([-.8,0,0],[1.6,0,0],[0,.3,0],{fit:!0})]],11.7,r,10.024,{alpha:!0})}{C2(new re(t,"c7",4.7,19),81,!0),t.box("rug","c7",6.4,.004,18,1.6,.01,1.4,{solid:!1,faces:"u",fit:!0});const s=new re(t,"c7",7.45,19.4,-Math.PI/2),r=new re(t,"c7",7.45,19.4,-Math.PI/2,.52);aa(s,.8,.55,.52),ir(r,.08,.002,.04,3,85);const o=new gt(8);for(let u=0;u<7;u++){const d=o.r(-.32,.3),f=o.r(-.18,.2),m=o.r(0,6.3);r.rod("plain",[d,.012,f],[d+Math.cos(m)*.07,.012,f+Math.sin(m)*.07],.006,o.pick([[.7,.12,.08],[.12,.22,.6],[.75,.6,.1],[.12,.45,.16],Zn]),6)}t.mesh([["wood",u=>{for(const[d,f,m]of[[-.14,.14,.28],[.14,.14,.28],[-.14,-.14,.58],[.14,-.14,.58]])u.rod([d,0,f],[d,m,f],.014,8);u.box(0,.27,0,.33,.025,.32,{bev:.008,faces:"unsewd"});for(const d of[.4,.5])u.box(0,d,-.14,.28,.045,.014,{bev:.004,faces:"unsewd"})}]],6.75,0,19.35,{ry:Math.PI/2+.3});const l=new re(t,"c7",4.86,18.5,-.5,.52),c=[.42,.3,.18];l.soft("fabric",0,0,0,.13,.11,.22,c,{e:.6}).ball("fabric",0,.13,.12,.06,c,.055,.062).ball("fabric",0,.115,.18,.028,[.5,.4,.28]).ball("plain",0,.125,.207,.009,Zn).ball("plain",.025,.15,.17,.008,Zn);for(const u of[-1,1])l.ball("fabric",u*.055,.12,.11,.018,[.3,.2,.12],.045,.026).rod("fabric",[u*.05,.03,.09],[u*.055,.012,.18],.024,c).rod("fabric",[u*.06,.03,-.07],[u*.075,.012,.02],.024,c);L2(t,"c7",[4.022,2.1,19.85],[0,0,-1],365,17,91,[.17,.13,.1]),la("kinderbild",256,160,u=>{u.fillStyle="#cfc7a8",u.fillRect(0,0,256,160),u.lineWidth=4,u.lineCap="round";const d=(f,m,p,b,g)=>{u.strokeStyle=b,u.beginPath(),u.arc(f,m,12*p,0,7),u.moveTo(f,m+12*p),u.lineTo(f,m+44*p),u.moveTo(f-16*p,m+24*p),u.lineTo(f+16*p,m+24*p),u.moveTo(f-12*p,m+68*p),u.lineTo(f,m+44*p),u.lineTo(f+12*p,m+68*p),u.stroke(),u.fillStyle=b,g&&(u.beginPath(),u.ellipse(f,m+4*p,4*p,6*p,0,0,7),u.fill())};d(60,60,1,"#27408a",!1),d(110,60,1,"#27408a",!1),u.strokeStyle="#555",u.beginPath(),u.moveTo(85,30),u.lineTo(85,134),u.stroke(),d(200,34,1.45,"#1c1a18",!0)}),t.poster("c7","kinderbild",7.97,1.25,18.4,.42,.27,"w")}nu(t,"shaft",.22,2,1,2.7),nu(t,"exit",-11.78,15,1,2.7);{const s=(o,l,c,u)=>{for(let d=0;d<3;d++)t.g("fabric").box(o,.06+d*.86,l,c,.84,u,{...e("talk"),bev:.025,faces:"unsewd",seg:.5,tint:[.24,.23,.2]})};for(let o=0;o<8;o++)s(18.5+o,14.04,.96,.1),s(18.5+o,19.96,.96,.1);for(let o=0;o<6;o++)s(25.96,14.5+o,.1,.96);const r=new re(t,"talk",22,17,0,.72);for(const o of[-1,1])r.lathe("metalDark",o*.22,0,.22,[[.001,0],[.045,0],[.04,.015],[.001,.016]],Zn,14).rod("metal",[o*.22,.01,.22],[o*.25,.13,.22],.005,lr).rod("metalDark",[o*.25,.12,.22],[o*.29,.17,.22],.015,Zn,10);Cf(r,0,0,-.24)}for(const[s,r,o]of[["hallA",11.4,1.1],["hallB",16.1,9.6],["hallC",8.2,15.9],["hallD",2.1,9.6]]){const l=t.g("metal"),c={...e(s),tint:[.6,.09,.06]};l.lathe(r,.75,o,[[.001,0],[.06,0],[.065,.02],[.065,.36],[.045,.42],[.018,.45],[.018,.48],[.001,.48]],16,c),t.g("plain").rod([r,1.22,o],[r+.05,1.25,o],.014,6,{...e(s),tint:Zn}).rod([r+.05,1.25,o],[r+.075,.95,o],.008,6,{...e(s),tint:Zn})}}function WT(t){const e=new re(t,"gen",22,6.2),n=d=>t.g(d),a={room:t.byId.gen.idx},i=[.45,.47,.45],s=[.75,.66,.3];t.solid(22,6.2,2.6,1.3,0,1.4);for(const d of[-.5,.5])e.box("metalDark",0,0,d,2.6,.14,.12);for(const d of[-1.2,-.4,.5,1.2])e.box("metalDark",d,.04,0,.1,.1,1);e.box("rust",-.1,.16,0,1.15,.62,.62).box("metalDark",-.1,.78,0,.95,.16,.42).box("metal",-.1,.94,0,.8,.06,.3,{tint:s});for(let d=0;d<4;d++){const f=-.44+d*.23;e.rod("metal",[f,.86,.2],[f,.72,.36],.035,i,8).rod("metal",[f,.72,.36],[-.1+.5,.7,.4],.03,[.5,.3,.2],8),e.box("metalDark",f,.97,0,.09,.05,.16)}n("metal").rod(e.p(.48,.52,0),e.p(1.12,.52,0),.33,18,{...a,tint:s}).rod(e.p(1.12,.52,0),e.p(1.2,.52,0),.33,18,{...a,tint:s,r2:.12}),n("metalDark").rod(e.p(1.2,.52,0),e.p(1.21,.52,0),.12,12,{...a,r2:.001});for(let d=0;d<9;d++)e.box("metalDark",.62+d*.05,.53,.325,.02,.2,.02,{bev:0});e.box("rust",-.86,.16,0,.2,.92,.86);for(let d=0;d<12;d++)e.box("metalDark",-.97,.24+d*.066,0,.02,.03,.76,{bev:0});e.rod("metal",[-1,.56,0],[-1.2,.56,0],.03,i,10).rod("metal",[-1.2,.56,0],[-1.2,.8,.12],.02,i,8).rod("plain",[-1.2,.8,.12],[-1.34,.8,.12],.024,[.5,.1,.08],10),e.box("metal",.75,.92,0,.85,.32,.6,{tint:[.55,.2,.16]}).rod("metalDark",[.75,1.24,.1],[.75,1.3,.1],.06,i,12),e.rod("rust",[-.35,1,-.2],[-.35,1.9,-.2],.055,void 0,12).rod("rust",[-.35,1.25,-.2],[-.35,1.75,-.2],.12,void 0,14).rod("rust",[-.35,1.9,-.2],[-.35,2.7,-.2],.055,void 0,12),e.box("metalDark",.75,.7,.38,.44,.34,.12,{tint:[1.1,1.1,1.1]});for(const d of[.64,.76,.88])e.ball("plain",d,.92,.445,.032,[.85,.83,.7],.032,.008);e.rod("metalDark",[1,.86,.4],[1.25,.06,.55],.022,i,8);const r=(d,f)=>n("plain").rod(d,f,.022,7,{...a,tint:[.12,.12,.13]});r([23.25,.03,6.75],[22.4,.025,7.5]),r([22.4,.025,7.5],[20.6,.025,7.7]),r([20.6,.025,7.7],[19,.025,8.15]),r([19,.025,8.15],[18.12,.03,8.2]),r([18.12,.03,8.2],[18.08,.95,8.2]);const o=new re(t,"gen",18.12,8.2,Math.PI/2);o.box("doorGrey",0,.92,0,1,1.02,.2,{tint:[.9,.95,.9]}).box("metalDark",0,.98,.1,.88,.9,.012,{bev:0,tint:[.6,.6,.6]});for(const d of[1.55,1.25]){o.box("metal",0,d-.02,.108,.8,.2,.01,{bev:0,tint:[.5,.52,.5]});for(let f=0;f<6;f++)o.box("plain",-.32+f*.128,d,.125,.07,.13,.03,{tint:[.13,.13,.14]}).box("plain",-.32+f*.128,d+(f%3?.02:.07),.146,.03,.045,.02,{tint:f%3?[.7,.7,.66]:[.75,.15,.1]})}o.box("metalDark",0,1.03,.125,.34,.12,.04).box("plain",.1,1.06,.16,.06,.16,.04,{tint:[.8,.12,.08]});for(const d of[-.46,.46])o.rod("metal",[d,1.94,0],[d,2.7,0],.025,i,8);t.sign("gen",O("VERTEILER","BREAKERS"),18.1,2.12,8.2,.8,.2,"e","#d8b23a","#15130f",void 0,16),t.sign("gen",O("NOTSTROM","BACKUP POWER"),24.97,1.9,6.2,1.2,.3,"w","#d8b23a","#15130f");const l=(d,f,m,p)=>t.mesh([["plain",b=>b.box(0,0,0,.03,.035,.035,{tint:p})]],d,f,m,{glow:!0}),c=[l(18.25,1.79,8.02,[1,.16,.08]),l(18.25,1.79,8.38,[1,.16,.08])],u=[l(18.25,1.79,8.02,[.2,1,.3]),l(18.25,1.79,8.38,[.2,1,.3])];t.updaters.push(()=>{const d=t.power>0,f=!!t.byId.gen.own;c.forEach((m,p)=>{m.visible=!d&&(!f||(h.time*2+p|0)%2===0)}),u.forEach(m=>{m.visible=d})})}function GT(){const t=new Zs("lab"),e=[.98,.97,.74],n=new gt(1997),a=[.022,.026,.024],i=(u,d,f={})=>t.room({id:u,r:d,h:2.7,floor:"concreteWet",wall:"lab",ceil:"concrete",color:e,amb:a,step:"concrete",reverb:.4,...f});i("shaft",[0,0,4,4]),i("hallA",[4,1,16,3]),i("obs",[4,3,10,8],{floor:"carpet",step:"carpet",reverb:.12}),i("chamber",[10,3,16,8],{floor:"bathTile",wall:"bathTile",step:"tile"}),i("office",[4,-5,10,1],{floor:"wood",step:"wood",reverb:.15}),i("archive",[10,-5,18,1],{reverb:.2}),i("hallB",[16,1,18,16]),i("gen",[18,3,25,9],{floor:"metal",wall:"rust",step:"metal"}),i("control",[18,9,25,14],{floor:"carpet",step:"carpet",reverb:.1}),i("hallC",[4,14,16,16]),i("c1",[4,10,7,14]),i("c2",[7,10,10,14]),i("c3",[10,10,13,14]),i("c4",[13,10,16,14]),i("c7",[4,16,8,20],{wall:"plaster",floor:"wood",step:"wood"}),i("hallD",[2,4,4,16]),i("tunnel",[-9,14,2,16],{wall:"brick",reverb:.6}),i("exit",[-12,13,-9,17],{wall:"brick",reverb:.5}),i("talk",[18,14,26,20],{wall:"metalDark",floor:"carpet",step:"carpet",reverb:.02});const s=(u,d,f=1)=>t.open("z",u,d,f),r=(u,d,f=1)=>t.open("x",u,d,f);s(4,2,2),r(3,7),r(1,7),r(1,13),s(10,-2),t.open("z",10,5.5,4,2.1,.9),r(3,14),s(16,2,2),s(18,6),s(18,11.5),s(16,15,2);for(const u of[5.5,8.5,11.5,14.5])r(14,u);r(16,6),r(4,3,2),s(4,15,2),s(2,15),s(-9,15,1.2),s(18,15.2);const o=(u,d,f,m=.7,p={})=>t.lamp(u,d,f,{p:m*1.45,r:3,w:1,...p});o("hallA",7,2,.7,{d:.2}),o("hallA",13,2),o("obs",7,5.5,.5),o("chamber",13,5.5,1.7,{w:.5,d:.5,g:1}),o("office",7,-2,.6),o("archive",12.5,-2,.5),o("archive",16,-2,.5),o("hallB",17,5,.6,{w:.2,d:1}),o("hallB",17,11,.6,{w:.2,d:1}),o("gen",20.2,7,1.1),o("control",21.5,11.5,.5),o("hallC",7,15,.6),o("hallC",13,15,.6),o("hallD",3,7,.5,{w:.2,d:1}),o("hallD",3,12,.5,{w:.2,d:1}),o("shaft",2,2,.6),o("talk",22,17,.8,{w:.5,d:.5,g:1}),o("c7",6,18,.5,{w:.3,d:.3});for(const[u,d]of[5.5,8.5,11.5,14.5].entries())o("c"+(u+1),d,12,.4,{w:.3,d:.3});t.buildRooms();const l=(u,d,f,m,p)=>{const b={n:[0,-.65],s:[0,.65],e:[.65,0],w:[-.65,0]}[p],g={n:0,s:Math.PI,e:-Math.PI/2,w:Math.PI/2}[p];f1(t,d,u,f,m,g),t.hides.push({id:u,x:f+b[0]*.1,z:m+b[1]*.1,h:g}),ue(t,"hide_"+u,f+b[0]*.4,1,m+b[1]*.4,b[0]?.55:.67,1.9,b[0]?.67:.55,["Im Spind verstecken","Hide in locker"],()=>h.sys.hide?.(u,f,m,g,f+b[0],m+b[1]))};l("A","hallA",10.6,2.74,"n"),l("O","office",4.3,-4.2,"e"),l("R","archive",17.7,.3,"w"),l("B","hallB",17.74,8.2,"w"),l("G","gen",24.7,3.6,"w"),l("C","hallC",10,15.74,"n"),l("K","control",24.7,13.4,"w"),Mu(t),ue(t,"ladder",.2,1.3,2,.4,2.6,.7,["Hinaufklettern","Climb up"],null),t.sign("shaft",O(`PROJEKT NACHBILD
 EBENE −1`,`PROJECT NACHBILD
 LEVEL −1`),2,1.5,.02,1.8,.55,"s","#c4c8b4","#1c2a20"),t.sign("hallA",O("SPRECHEN VERBOTEN","NO TALKING"),9,1.8,1.02,1.8,.32,"s","#c4b83c","#111"),t.solid(9.4,5.5,.7,3.4,0,.8),aa(new re(t,"obs",9.4,5.5),.7,3.4,.8,"metalDark"),t.box("metalDark","obs",9.7,.12,5.5,.03,.62,3.2,{solid:!1}),$w(t,10,5.5,.92,3.98,1.17),ue(t,"obsdesk",9.4,.9,5.5,.7,.3,3,["Beobachtungsprotokolle","Observation logs"],null),Yn(t,"glass",10,1.5,5.5,.15,1.1,3.6,["Spiegelscheibe","One-way mirror"],["Von hier sieht man hinein. Von drinnen sieht man nur sich.","From here you can see in. From in there you only see yourself."]),t.solid(13,5.5,.5,.5,0,.45),t.mesh([["metal",ho]],13,0,5.5,{ry:-Math.PI/2}),t.solid(11.6,5.5,.6,1,0,.72),aa(new re(t,"chamber",11.6,5.5),.6,1,.72,"metalDark");{const u=t.g("metalDark"),d={room:t.byId.chamber.idx};u.lathe(11.6,.72,5.5,[[.07,0],[.07,.012],[.02,.025],[.001,.026]],16,d).rod([11.6,.74,5.5],[11.62,.96,5.5],.008,7,d).rod([11.62,.96,5.5],[11.7,1.02,5.5],.008,7,d).rod([11.69,1.01,5.5],[11.77,1.05,5.5],.024,12,{...d,r2:.026})}ue(t,"mic",11.6,.85,5.5,.4,.3,.4,["Mikrofon","Microphone"],null),t.sign("chamber",O("BITTE ERZÄHLEN SIE","PLEASE TELL US"),13,1.8,7.98,2,.35,"n","#d8dcd0","#233"),ue(t,"sturmdesk",7.5,.85,-3.8,1.6,.3,.7,["Schreibtisch H. Sturm","Desk of H. Sturm"],null),ue(t,"offshelf",9.3,1,-.6,.2,1.5,1.4,["Regal","Shelf"],null),t.data.clock=V0(t,7,2.1,-4.97,0),t.data.clock.stopped=1637,ue(t,"arch1",11.95,1,-3.6,.15,1.6,2,["Akten 1971–1986","Files 1971–1986"],null),ue(t,"arch2",13.95,1,-3.6,.15,1.6,2,["Akten 1987–1996","Files 1987–1996"],null),ue(t,"arch3",15.95,1,-3.6,.15,1.6,2,["Akten 1997–1998","Files 1997–1998"],null),ue(t,"archtable",11,.85,.2,1.1,.3,.6,["Lesetisch","Reading table"],null),WT(t),ue(t,"generator",22,1,6.2,2.7,1.6,1.4,["Generator","Generator"],null),ue(t,"breakers",18.2,1.4,8.2,.4,1.3,1.2,["Verteilerkasten","Breaker panel"],null),ue(t,"valve",24.8,1,8,.3,.6,.6,["Flutventil","Flood valve"],null);for(const[u,d]of[10.4,11.4,12.4].entries())oh(t,24.28,1.05,d,.56,.4,-Math.PI/2,(f,m,p,b)=>{if(f.fillStyle="#020403",f.fillRect(0,0,m,p),!(t.power<=0))if(u===1){f.strokeStyle="#4e8",f.beginPath();for(let g=0;g<m;g++)f.lineTo(g,p/2+Math.sin(g*.3+b*9)*12*Math.sin(g*.05+b)*(T.flags.taped?1:.2));f.stroke()}else f.fillStyle="#4e8",f.font="10px monospace",f.fillText(u?"03:17":"NACHBILD",8,20),f.fillText(u?O("ZÄHLT","COUNTS"):O("HÖRT ZU","LISTENS"),8,40)},5);ue(t,"tapedeck",24.3,1,11.4,.5,.5,.8,["Bandgerät","Tape deck"],null),ue(t,"console",24.3,1,10.4,.5,.5,.8,["Steuerpult","Control desk"],null),ue(t,"ctrlboard",21,1.5,9.1,2,1,.2,["Tafel","Whiteboard"],null);for(const[u,d]of[5.5,8.5,11.5,14.5].entries())t.sign("hallC",String(u+1),d+.85,1.7,14.02,.3,.3,"s","#c4b83c","#111");t.sign("hallC","7",6.9,1.7,15.98,.3,.3,"n","#c4b83c","#111"),ue(t,"cell2wall",8.5,1.4,10.05,2,1,.1,["Kratzer an der Wand","Scratches on the wall"],null),ue(t,"cell3",11.5,1.2,10.05,2,1,.1,["Wandschrift","Writing on the wall"],null),t.block(6.62,19.45,.22),t.block(24.55,8.05,.16,.5),ue(t,"c7table",7.5,.7,19.4,.7,.3,.5,["Kindertisch","Child's table"],null),ue(t,"c7bed",4.7,.5,19,1,.3,1.6,["Bett","Bed"],null),HT(t),t.g("water").quad([-9,.015,15.9],[11,0,0],[0,0,-1.8],{room:t.byId.tunnel.idx,seg:1.5}),ue(t,"exitladder",-11.7,1.3,15,.4,2.6,.7,["Leiter zum Pförtnerhaus","Ladder to the gatehouse"],null);for(const[u,d]of[[20.8,1],[23.2,-1]])t.solid(u,17,.5,.5,0,.45),t.mesh([["metal",ho]],u,0,17,{ry:d*Math.PI/2});t.solid(22,17,.9,.8,0,.72),aa(new re(t,"talk",22,17),.9,.8,.72,"metalDark"),ue(t,"talkchair",20.8,.7,17,.6,1,.6,["Sich setzen","Sit down"],null);for(let u=0;u<22;u++){const d=t.rooms[n.i(1,14)],f=n.r(d.r[0]+.3,d.r[2]-.3),m=n.r(d.r[1]+.3,d.r[3]-.3);t.box("plain",d.id,f,.004,m,.21,.008,.29,{solid:!1,faces:"u",tint:[.6,.58,.48]})}const c=(u,d)=>[u,d];t.door("d_obs","x",3,7,1,{tex:"doorGrey"}),t.door("d_office","x",1,7,1,{dir:-1,tex:"door"}),t.door("d_arch","x",1,13,1,{dir:-1,tex:"doorGrey",locked:!0,key:"card1",lockMsg:c("Kartenleser, Stufe 1.","Card reader, level 1.")}),t.door("d_arch2","z",10,-2,1,{tex:"doorGrey"}),t.door("d_cham","x",3,14,1,{tex:"doorSteel",heavy:!0,locked:!0,lockMsg:c("Die Tür wird vom Kontrollraum gesteuert.","This door is controlled from the control room.")}),t.door("d_gen","z",18,6,1,{tex:"doorSteel",heavy:!0}),t.door("d_ctrl","z",18,11.5,1,{tex:"doorGrey",locked:!0,key:"card1",lockMsg:c("Kartenleser, Stufe 1. Ohne Strom tot.","Card reader, level 1. Dead without power.")}),t.door("d_cells","z",16,15,2,{slide:!0,tex:"doorSteel",locked:!0,heavy:!0,key:"card2",lockMsg:c("Sicherheitstür. Stufe 2.","Security door. Level 2.")}),t.door("d_hallD","z",4,15,2,{slide:!0,tex:"doorSteel",locked:!0,heavy:!0,key:"card2",lockMsg:c("Sicherheitstür. Stufe 2.","Security door. Level 2.")});for(const[u,d]of[5.5,8.5,11.5,14.5].entries())t.door("cell"+(u+1),"x",14,d,1,{tex:"doorSteel",locked:u!==1&&u!==2,dir:-1,lockMsg:c("Riegel von aussen, Schloss von aussen.","Bolted and locked from the outside.")});return t.door("cell7","x",16,6,1,{tex:"doorSteel",locked:!0,key:"cell7",lockMsg:c("Vier Ziffern. Jemand hat die Drei und die Sieben blank gescheuert.","Four digits. Someone has worn the three and the seven bright.")}),t.door("d_tunnel","z",2,15,1,{tex:"doorSteel",heavy:!0,locked:!0,lockMsg:c("Verriegelt. Das Rad lässt sich nur mit einem Hebel drehen.","Bolted. The wheel will not turn without a lever.")}),t.door("d_talk","z",18,15.2,1,{tex:"doorSteel",heavy:!0,locked:!0,lockMsg:c("«Sprechzimmer». Kein Schloss. Keine Klinke. Sie geht nur auf, wenn sie will.",'"Consulting room". No lock. No handle. It only opens if it wants to.')}),Object.assign(t.spots,{start:[1.6,2,-Math.PI/2],ladder:[.9,2],p0:[14,2],p1:[17,5],p2:[17,13],p3:[21,7.8],p4:[21,12],p5:[7,2],p6:[7,-1.5],p7:[14.5,-1],p8:[3,9],p9:[13,15],p10:[6.5,15],p11:[7,6],chair:[13,5.5,-Math.PI/2],c4:[14.5,12,0],c1:[5.5,12.6,0],talkA:[20.8,17,Math.PI/2],talkB:[23.2,17,-Math.PI/2],exit:[-10.6,15]}),t.power=0,t.emerg=1,t.fogIn=[3,20,329478],t.fogOut=t.fogIn,Tu(t,[["shaft",0],["hallA",2],["archive",1],["gen",3],["cells",0]]),t.finish(.4),t}function VT(){const t=new Zs("stage"),e=[.8,1,.85],n=new gt(41),a=[1.05,.95,.8];t.room({id:"gang",r:[0,0,3,6],h:2.7,floor:"concreteWet",wall:"lab",ceil:"concrete",color:e,amb:[.02,.024,.022],step:"concrete",reverb:.4}),t.room({id:"halle",r:[-11,6,16,27],h:5,floor:"concrete",wall:"concreteWet",ceil:"concrete",color:[1,.86,.62],amb:[.02,.022,.022],step:"concrete",reverb:.55,gain:1.6}),t.room({id:"aus",r:[6,27,9,32],h:2.7,floor:"concreteWet",wall:"lab",ceil:"concrete",color:e,amb:[.03,.035,.032],step:"concrete",reverb:.4}),t.open("x",6,1.5,1.5,2.2),t.open("x",27,7.5,1.1),t.lamp("gang",1.5,3,{p:.8,r:3}),t.lamp("aus",7.5,30,{p:1,r:3});for(const[d,f,m]of[[0,-6.2,10.6],[1,9,11],[2,-5.6,21]])t.lamp("halle",f,m,{g:d,y:4.1,p:1.35,r:5.5,w:.5,d:.5});t.lamp("halle",7.5,25.6,{g:3,y:3.2,p:.7,r:4,w:.3,d:.3}),t.lamp("halle",2,16,{g:3,y:4.6,p:.5,r:7,w:.3,d:.3}),t.buildRooms();const i=(d,f,m,p,b,g=2.5)=>{t.box(d,"halle",f,.04,m,p,g,b)},s=(d,f,m,p)=>{const b=t.g("wood"),g={room:t.byId.halle.idx,tint:a};t.block(d+m*.55,f+p*.55,.1+Math.abs(m)*.9,.1+Math.abs(p)*.9,1.4),b.rod([d,2.3,f],[d+m*1.1,.02,f+p*1.1],.03,5,g).rod([d,.05,f],[d+m*1.1,.05,f+p*1.1],.03,5,g)},r=(d,f,m,p)=>{const b=new re(t,"halle",f,m,p);aa(b,.7,.5,.72,"metalDark"),b.solid(.7,.5,.72),b.box("metal",0,.72,0,.46,.16,.34,{tint:[.7,.72,.68]});for(const M of[-1,1])b.lathe("plain",M*.11,.885,-.03,[[.001,0],[.085,0],[.085,.012],[.001,.012]],[.16,.12,.09],20).lathe("metal",M*.11,.89,-.03,[[.001,0],[.02,0],[.02,.016],[.001,.016]],void 0,12);b.box("plain",.16,.885,.12,.05,.014,.03,{tint:[.8,.12,.08]});const[g,,v]=b.p(0,0,0);ue(t,d,g,.9,v,.6,.4,.6,["Bandgerät","Tape machine"],null,{reach:2.4})};t.g("wood").quad([-9,.012,13.4],[5.6,0,0],[0,0,-5],{room:t.byId.halle.idx,seg:.8}),i("wallpaper",-6.2,8.3,5.7,.1),i("wallpaper",-9.05,10.4,.1,4.2);for(const d of[-8.4,-6.2,-4])s(d,8.22,0,-1);for(const d of[9.4,11.6])s(-9.13,d,-1,0);{const d=new re(t,"halle",-6.3,9.15);ku(d,1.9),d.solid(1.9,.84,.75);const f=new re(t,"halle",-6.3,10.45);aa(f,1,.55,.38,"woodDark"),f.solid(1,.55,.38),t.box("woodDark","halle",-6.3,0,12.6,1.2,.45,.45),ch(new re(t,"halle",-6.3,12.6,Math.PI,.45),[.32,.3,.3]);const m=new re(t,"halle",-8.55,12.1,Math.PI/2);jl(m),m.solid(.44,.34,.6),d1(new re(t,"halle",-8.55,12.1),.6,9),t.box("woodDark","halle",-7.6,1.35,8.37,.5,.4,.03,{solid:!1}),t.box("plain","halle",-7.6,1.39,8.39,.42,.32,.014,{solid:!1,tint:[.75,.74,.68]})}r("deckA",-3.2,12.9,-.6*0),t.g("floorTile").quad([6,.012,13.6],[6,0,0],[0,0,-5.2],{room:t.byId.halle.idx,seg:1}),i("plaster",9,8.2,6.1,.1);for(const d of[6.6,9,11.4])s(d,8.12,0,-1);{const d=new re(t,"halle",9,11.4,Math.PI);py(d),t.solid(9,11.4,3.4,.8,0,1),Yl(new re(t,"halle",9,8.65),4.4,.5,6),t.solid(9,8.65,4.4,.5,0,2.1)}r("deckB",12.6,13,0),t.g("metalDark").quad([-9,.012,24.4],[6.6,0,0],[0,0,-4.6],{room:t.byId.halle.idx,seg:1}),i("busWall",-5.7,24.5,6.7,.1,.95),t.box("busWall","halle",-5.7,2,24.5,6.7,.5,.1);for(const d of[-9,-6.8,-4.6,-2.4])t.box("metalDark","halle",d,.95,24.5,.07,1.1,.1,{solid:!1});for(const d of[-8.6,-5.7,-2.8])s(d,24.58,0,1);for(const d of[-7.4,-6.4,-5.4,-4.4])t.box("fabric","halle",d,.1,23.6,.44,.36,.8,{tint:[.7,.5,.45]}),t.box("fabric","halle",d-.2,.46,23.6,.07,.6,.8,{solid:!1,tint:[.7,.5,.45]});t.box("fabric","halle",-3,0,23.3,.5,.5,.5,{tint:[.4,.4,.45]}),t.mesh([["metalDark",d=>{for(let f=0;f<20;f++){const m=f/20*6.283,p=(f+1)/20*6.283;d.rod([Math.sin(m)*.2,Math.cos(m)*.06,Math.cos(m)*.19],[Math.sin(p)*.2,Math.cos(p)*.06,Math.cos(p)*.19],.014,6)}d.rod([0,0,0],[.05,-.75,0],.02,6)}]],-2.35,.98,23.3),t.block(-2.35,23.3,.4),r("deckC",-8.7,19.2,0);const o=[];for(const d of[16.2,17.6])for(const f of[.2,1.4,2.6,3.8]){const m=(n.f()-.5)*.3;t.mesh([["wood",ho]],f,0,d,{ry:Math.PI+m}),t.solid(f,d,.42,.42,0,.45),o.push([f,d,Math.PI+m])}t.data.seats=o;{const d=new re(t,"halle",2,21.4,Math.PI);aa(d,1.6,.7,.74,"metalDark"),d.solid(1.6,.7,.74),d.rod("metalDark",[.3,.74,0],[.3,.8,0],.05).rod("metal",[.3,.8,0],[.24,1.1,.1],.008).ball("plain",.24,1.12,.1,.028,[.12,.12,.13]),d.box("plain",-.25,.742,.05,.3,.012,.21,{tint:[.8,.78,.7]}),ue(t,"regie",2,.85,21.4,1.4,.35,.7,["Regiebuch","Prompt book"],null)}for(const[d,f,m,p]of[[-2.6,9.4,-6,10.5],[5.2,14.2,9,11],[-9.9,17.6,-6,22],[13.6,15,9.5,11]]){const b={room:t.byId.halle.idx},g=t.g("metalDark");for(let E=0;E<3;E++){const x=E*2.094;g.rod([d,.7,f],[d+Math.sin(x)*.38,.02,f+Math.cos(x)*.38],.014,5,b)}g.rod([d,.6,f],[d,2,f],.018,6,b);const v=Math.hypot(m-d,p-f),M=(m-d)/v,I=(p-f)/v;g.rod([d-M*.14,2.12,f-I*.14],[d+M*.14,2.04,f+I*.14],.12,14,b),t.solid(d,f,.3,.3,0,2)}const l=(d,f,m,p,b,g,v)=>t.sign("halle",O(...d),f,m,p,b,g,v,"#c4c8b4","#1c2a20");t.sign("gang",O(`ÜBUNGSBEREICH
 NUR FERTIGE BILDER`,`REHEARSAL AREA
